@@ -376,6 +376,120 @@
       letter-spacing: 0.8px;
     }
 
+    .history-panel {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--panel-border);
+    }
+
+    .history-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .history-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-count {
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 216, 255, 0.35);
+      color: var(--cyan-bright);
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      background: #101c2b;
+      border: 1px solid #223a54;
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+      background: rgba(0, 216, 255, 0.12);
+    }
+
+    .btn-mini.danger:hover {
+      border-color: #f87171;
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 112px;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+
+    .history-empty {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .history-item {
+      background: #08101a;
+      border: 1px solid #1d3249;
+      border-radius: 4px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.84rem;
+    }
+
+    .history-item:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 216, 255, 0.1);
+    }
+
+    .history-callsign {
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+
+    .history-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+
     footer {
       text-align: center;
       padding: 16px;
@@ -495,6 +609,23 @@
       <div class="meta-bar">
         <span>Pure Black (#000000) Background &bull; Emblem 2/3 Screen Height &bull; Centered Callsign</span>
         <span class="status-pill" id="renderStatus">&#9679; Ready for Export</span>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-header">
+          <div class="history-title">
+            <span>Generated Callsigns Log</span>
+            <span class="history-count" id="historyCount">0</span>
+          </div>
+          <div class="history-actions">
+            <button type="button" class="btn-mini" id="copyHistoryBtn">Copy List</button>
+            <button type="button" class="btn-mini" id="exportHistoryBtn">Export .CSV</button>
+            <button type="button" class="btn-mini danger" id="clearHistoryBtn">Clear</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList">
+          <span class="history-empty">No wallpapers downloaded yet. Export a .PNG or .JPG to log it here.</span>
+        </div>
       </div>
     </section>
   </main>
@@ -1409,6 +1540,166 @@
       return `${raw}_${vTag}_${w}x${h}.${ext}`;
     }
 
+    // Callsign History Log (localStorage) + Optional Discord Webhook Logger
+    // Paste your Discord channel webhook URL below to log every generated wallpaper to Discord:
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1576278472093999264/18wkyaFY7HNC8I3LP9-Z1QaV-o4HWNyDoy9mCyvB96_w5gl7C9reZNF7XFd8-8DHcLy-';
+    const HISTORY_STORAGE_KEY = 'wtr_wallpaper_callsign_log';
+    const historyListEl = document.getElementById('historyList');
+    const historyCountEl = document.getElementById('historyCount');
+    const copyHistoryBtn = document.getElementById('copyHistoryBtn');
+    const exportHistoryBtn = document.getElementById('exportHistoryBtn');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+    const VARIANT_EMBED_COLORS = {
+      ice: 0x00d8ff,
+      fire: 0xff6a00,
+      electric: 0x60a5fa,
+      toxic: 0x22c55e,
+      void: 0xc084fc,
+      gold: 0xf5c542
+    };
+
+    function loadCallsignHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCallsignHistory(entries) {
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(entries.slice(0, 200)));
+      } catch (e) {}
+    }
+
+    function renderCallsignHistory() {
+      const entries = loadCallsignHistory();
+      historyCountEl.textContent = String(entries.length);
+      if (!entries.length) {
+        historyListEl.innerHTML = '<span class="history-empty">No wallpapers downloaded yet. Export a .PNG or .JPG to log it here.</span>';
+        return;
+      }
+      historyListEl.innerHTML = '';
+      entries.forEach((entry) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'history-item';
+        item.title = `Reload ${entry.callsign} (${entry.variants.join(' + ').toUpperCase()}, ${entry.resolution})`;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'history-callsign';
+        nameSpan.textContent = entry.callsign;
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'history-meta';
+        metaSpan.textContent = `${entry.variants.join('+').toUpperCase()} · ${entry.resolution}`;
+        item.appendChild(nameSpan);
+        item.appendChild(metaSpan);
+        item.addEventListener('click', () => {
+          callsignInput.value = entry.callsign;
+          if (Array.isArray(entry.variants) && entry.variants.length) {
+            const valid = entry.variants.filter(k => FX_VARIANTS[k]);
+            if (valid.length) activeVariants = valid;
+          }
+          if (entry.resolution && entry.resolution.includes('x')) {
+            const [rw, rh] = entry.resolution.split('x').map(Number);
+            if (rw && rh) {
+              widthInput.value = rw;
+              heightInput.value = rh;
+              presetSelect.value = Array.from(presetSelect.options).some(o => o.value === `${rw}x${rh}`) ? `${rw}x${rh}` : 'custom';
+            }
+          }
+          syncVariantUi();
+    renderCallsignHistory();
+          scheduleRender();
+          renderStatus.textContent = `● Loaded ${entry.callsign}`;
+        });
+        historyListEl.appendChild(item);
+      });
+    }
+
+    function logCallsignToDiscord(entry) {
+      if (!DISCORD_WEBHOOK_URL) return;
+      const primaryKey = entry.variants[0] || 'ice';
+      const embedColor = VARIANT_EMBED_COLORS[primaryKey] || 0x00d8ff;
+      const payload = {
+        username: 'WatchToweR Wallpaper Forge',
+        embeds: [{
+          title: `🎨 Callsign Generated: ${entry.callsign}`,
+          color: embedColor,
+          fields: [
+            { name: 'Commander Callsign', value: `\`${entry.callsign}\``, inline: true },
+            { name: 'Elemental FX', value: entry.variants.map(k => (FX_VARIANTS[k]?.name || k).toUpperCase()).join(' + '), inline: true },
+            { name: 'Resolution', value: `${entry.resolution} (${entry.format.toUpperCase()})`, inline: true }
+          ],
+          footer: { text: 'WatchToweR Data Hub • Wallpaper Forge' },
+          timestamp: entry.timestamp
+        }]
+      };
+      try {
+        fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function recordGeneratedCallsign(ext, w, h) {
+      const entry = {
+        callsign: callsignInput.value.trim().toUpperCase() || 'HIGHANXIETY LABS',
+        variants: [...activeVariants],
+        resolution: `${w}x${h}`,
+        format: ext,
+        timestamp: new Date().toISOString()
+      };
+      const entries = loadCallsignHistory();
+      entries.unshift(entry);
+      saveCallsignHistory(entries);
+      renderCallsignHistory();
+      logCallsignToDiscord(entry);
+    }
+
+    copyHistoryBtn.addEventListener('click', () => {
+      const entries = loadCallsignHistory();
+      if (!entries.length) return;
+      const uniqueNames = [...new Set(entries.map(e => e.callsign))];
+      const text = uniqueNames.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          renderStatus.textContent = `● Copied ${uniqueNames.length} callsign(s)`;
+        }).catch(() => {});
+      }
+    });
+
+    exportHistoryBtn.addEventListener('click', () => {
+      const entries = loadCallsignHistory();
+      if (!entries.length) return;
+      const rows = ['Timestamp,Callsign,Variants,Resolution,Format'];
+      entries.forEach(e => {
+        const safeName = `"${String(e.callsign).replace(/"/g, '""')}"`;
+        rows.push(`${e.timestamp},${safeName},"${e.variants.join('+')}",${e.resolution},${e.format}`);
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `WTR_Generated_Callsigns_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      renderStatus.textContent = `● Exported ${entries.length} log entries (.CSV)`;
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+      saveCallsignHistory([]);
+      renderCallsignHistory();
+      renderStatus.textContent = '● Callsign log cleared';
+    });
+
     function exportImage(mimeType, ext, quality) {
       const { w, h } = getTargetDimensions();
       renderStatus.textContent = `● Rendering ${w} × ${h} ${ext.toUpperCase()}...`;
@@ -1425,6 +1716,7 @@
           link.click();
           document.body.removeChild(link);
           setTimeout(() => URL.revokeObjectURL(url), 3000);
+          recordGeneratedCallsign(ext, w, h);
           renderStatus.textContent = `● Saved ${getSafeFilename(ext)}`;
         }, mimeType, quality);
       });
@@ -1458,6 +1750,7 @@
           activeVariants.push(key);
         }
         syncVariantUi();
+    renderCallsignHistory();
         scheduleRender();
       });
     });
@@ -1528,6 +1821,7 @@
       }
     } catch (e) {}
     syncVariantUi();
+    renderCallsignHistory();
 
     // Ensure webfont is loaded before initial render so canvas text uses Orbitron
     document.fonts.ready.then(() => {
