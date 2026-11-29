@@ -355,9 +355,21 @@
       text-transform: uppercase;
       color: #ffffff;
       line-height: 1.12;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .header-main-title .accent-word {
       color: var(--mode-accent);
+    }
+    .title-calc-icon {
+      height: 1.05em;
+      width: auto;
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+      filter: drop-shadow(0 0 6px var(--mode-glow, rgba(0, 216, 255, 0.45)));
     }
     .header-sub-pills {
       display: flex;
@@ -1378,9 +1390,20 @@
             <span id="headerModeChip" style="background:var(--mode-tint); border:1px solid var(--mode-accent); padding:1px 7px; border-radius:3px;">MODE: HOLDOUT</span>
           </div>
           <h1 class="header-main-title">
-            <span id="headerEventPrefix">NOV 2026</span>
-            <span class="accent-word" id="headerEventName">HOLDOUT</span>
-            <span>CALCULATOR</span>
+            <span id="headerEventPrefix">DEC 2026</span>
+            <span class="accent-word" id="headerEventName">OPERATION: COLD FRONT</span>
+            <svg class="title-calc-icon" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calculator" title="XP & Store Calculator">
+              <rect x="2" y="2" width="32" height="38" rx="5" fill="#0b1420" stroke="var(--mode-accent)" stroke-width="2.4"/>
+              <rect x="6.5" y="6.5" width="23" height="9" rx="2" fill="#041018" stroke="var(--mode-accent)" stroke-width="1.4" stroke-opacity="0.75"/>
+              <line x1="18" y1="11" x2="26.5" y2="11" stroke="var(--mode-accent)" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="6.5" y="19" width="5.5" height="4.5" rx="1.2" fill="#1e324a" stroke="#64748b" stroke-width="0.8"/>
+              <rect x="15.25" y="19" width="5.5" height="4.5" rx="1.2" fill="#1e324a" stroke="#64748b" stroke-width="0.8"/>
+              <rect x="24" y="19" width="5.5" height="4.5" rx="1.2" fill="var(--mode-accent)" fill-opacity="0.3" stroke="var(--mode-accent)" stroke-width="0.9"/>
+              <rect x="6.5" y="26" width="5.5" height="4.5" rx="1.2" fill="#1e324a" stroke="#64748b" stroke-width="0.8"/>
+              <rect x="15.25" y="26" width="5.5" height="4.5" rx="1.2" fill="#1e324a" stroke="#64748b" stroke-width="0.8"/>
+              <rect x="24" y="26" width="5.5" height="10.5" rx="1.2" fill="var(--mode-accent)"/>
+              <rect x="6.5" y="32.5" width="14.25" height="4" rx="1.2" fill="#1e324a" stroke="#64748b" stroke-width="0.8"/>
+            </svg>
           </h1>
           <div class="header-sub-pills">
             <span class="meta-pill green" id="masterDbStatusPill" onclick="syncMasterDbFromSheet(true)" style="cursor:pointer;" title="Click to Re-Sync Live MASTER_DB Sheet">🗄️ MASTER_DB: Syncing...</span>
@@ -1405,10 +1428,10 @@
       <div class="mode-tabs-grid">
         <button type="button" class="mode-card-btn" id="modeBtn-operations" style="--tab-color:#e11d48;" onclick="switchEventMode('operations')">
           <div class="mode-card-top">
-            <span class="mode-card-name">🎯 MAIN EVENT</span>
+            <span class="mode-card-name">❄️ COLD FRONT</span>
             <span class="mode-live-tag" id="modeStatus-operations">OPS</span>
           </div>
-          <div class="mode-card-sub" id="modeSub-operations">Operation: Blue Baron • Incursion &amp; Tactical</div>
+          <div class="mode-card-sub" id="modeSub-operations">DEC 2026 • OPERATION: COLD FRONT (13 Prizes)</div>
         </button>
 
         <button type="button" class="mode-card-btn active" id="modeBtn-holdout" style="--tab-color:#00bf63;" onclick="switchEventMode('holdout')">
@@ -1880,7 +1903,7 @@
       operations: {
         bankedXp: 0,
         paceDays: 6,
-        btStages: 5,
+        btStages: 4,
         activeTrack: "BOTH",
         incB1: true, incB2: true,
         tacB1: true, tacHvt1: true, tacB2: true, tacHvt2: true,
@@ -2191,6 +2214,16 @@
       return m ? parseInt(m[1], 10) : null;
     }
 
+    function stripDuplicatePrefix(prefix, title) {
+      const p = String(prefix || "").trim();
+      let t = String(title || "").trim();
+      if (!p || !t) return t;
+      const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`^${esc}\\s*[-—:•|]*\\s*`, "i");
+      t = t.replace(re, "").trim();
+      return t || title.trim();
+    }
+
     function parseEventBriefHtmlIntoProfile(html, fileName, mode) {
       if (!html) return false;
       const profile = EVENT_PROFILES[mode];
@@ -2233,7 +2266,7 @@
       if (sEnd)   profile.schedEnd   = sEnd.trim();
       if (sStore) profile.schedStore = sStore.trim();
       if (stamp)  profile.prefix     = stamp.trim();
-      if (mTitle) profile.eventName  = mTitle.trim();
+      if (mTitle) profile.eventName  = stripDuplicatePrefix(profile.prefix, mTitle);
       if (srcUrl) profile.sourceUrl  = srcUrl.trim();
       if (evDays) profile.eventDays  = evDays;
 
@@ -2271,9 +2304,8 @@
         const l = f.toLowerCase();
         const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
         const m = l.match(/(20\d\d)-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
-        let sc = m ? (parseInt(m[1], 10) * 100 + (months[m[2]] || 0)) : (isVault ? 202600 : 202611);
+        let sc = m ? (parseInt(m[1], 10) * 100 + (months[m[2]] || 0)) : (l === "operation-blue-baron.html" ? 202610 : (isVault ? 202600 : 202611));
         if (!isVault) sc += 1000;
-        if (l === "operation-blue-baron.html") sc += 5;
         return sc;
       };
 
@@ -2492,18 +2524,20 @@
           stEl.textContent = lc.label;
         }
         if (subEl) {
+          const cleanName = stripDuplicatePrefix(mp.prefix, mp.eventName || mp.modeLabel);
           subEl.textContent = (mp.isPreReleaseFallback || !mp.storeCatalog.length)
-            ? `${mp.prefix} • ${mp.eventName} (Awaiting Brief)`
-            : `${mp.prefix} • ${mp.eventName} (${mp.storeCatalog.length} Prizes)`;
+            ? `${mp.prefix} • ${cleanName} (Awaiting Brief)`
+            : `${mp.prefix} • ${cleanName} (${mp.storeCatalog.length} Prizes)`;
         }
       });
 
+      const cleanHeaderName = stripDuplicatePrefix(p.prefix, p.eventName || p.modeLabel);
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt("topCornerStamp", p.prefix || "2026");
       setTxt("topClassCenter", `UNCLASSIFIED // ${p.modeLabel} XP & REQUISITION CALCULATOR`);
       setTxt("headerModeChip", `MODE: ${p.modeLabel}`);
       setTxt("headerEventPrefix", p.prefix || "2026");
-      setTxt("headerEventName", p.eventName || p.modeLabel);
+      setTxt("headerEventName", cleanHeaderName);
       setTxt("schedStartTxt", p.schedStart || "TBD");
       setTxt("schedEndTxt", p.schedEnd || "TBD");
       setTxt("schedStoreTxt", p.schedStore || "TBD");
