@@ -3818,7 +3818,26 @@
       const startMode = detectInitialMode();
       switchEventMode(startMode, true);
       syncMasterDbFromSheet(false);
-      autoSyncAllEventCatalogsOverHttp();
+      autoSyncAllEventCatalogsOverHttp().then(() => {
+        try {
+          const reqBrief = new URLSearchParams(window.location.search).get("brief");
+          if (reqBrief) {
+            const normPath = reqBrief.startsWith("./") ? reqBrief : `./${reqBrief.replace(/^\/+/, "")}`;
+            const sel = document.getElementById("briefSourceSelect");
+            if (sel) {
+              const hasOpt = Array.from(sel.options).some(o => o.value === normPath);
+              if (!hasOpt) {
+                const opt = document.createElement("option");
+                opt.value = normPath;
+                opt.textContent = `📂 Archived: ${normPath.replace(/^\.\/(vault\/)?/, "")}`;
+                sel.appendChild(opt);
+              }
+              sel.value = normPath;
+            }
+            handleBriefSourceSelection(normPath);
+          }
+        } catch (e) {}
+      });
       setInterval(updateLiveCountdownTick, 1000);
     })();
   </script>

@@ -838,6 +838,333 @@
     }
   </style>
   <script src="./wtr-social-share.js?v=1.2" data-wtr-auto-share="true"></script>
+
+  <!-- WTR Unified Briefs Embed Slim Mode (?embed=1 hides duplicate top header in-page; full header kept in pop-out) -->
+  <style id="wtrBriefEmbedSlimCss">
+    html.wtr-brief-embed .classification-bar,
+    html.wtr-brief-embed header.event-header { display: none !important; }
+    html.wtr-brief-embed body { padding: 0 !important; }
+    html.wtr-brief-embed .report-card, html.wtr-brief-embed .brief-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border-left: none !important; border-right: none !important; border-radius: 0 !important; overflow: visible !important; }
+    html.wtr-brief-embed .locked-top-hud, html.wtr-brief-embed .file-tabs-rail { position: sticky !important; top: 0 !important; z-index: 70 !important; }
+    html.wtr-brief-embed body.tabs-unlocked .locked-top-hud, html.wtr-brief-embed body.tabs-unlocked .file-tabs-rail, html.wtr-brief-embed .tabs-unlocked .locked-top-hud, html.wtr-brief-embed .tabs-unlocked .file-tabs-rail { position: static !important; }
+    html.wtr-brief-embed img { height: auto; }
+    html.wtr-brief-embed #displayCalcJumpLink, html.wtr-brief-embed .side-rail-btn.gold, html.wtr-brief-embed .calc-link-btn, html.wtr-brief-embed a[href*='event-calculator.html'] { display: none !important; }
+  </style>
+  <script>
+    if(/(?:[?&])embed=1(?:&|$)/.test(window.location.search)){
+      document.documentElement.classList.add('wtr-brief-embed');
+      window.addEventListener('DOMContentLoaded', function(){
+        function clampNative(img){
+          if(!img || !img.naturalWidth || img.naturalWidth < 80) return;
+          if(img.classList.contains('header-logo-img')) return;
+          img.style.maxWidth = 'min(100%, ' + img.naturalWidth + 'px)';
+          if(!img.style.marginLeft && !img.style.marginRight){ img.style.marginInline = 'auto'; }
+        }
+        document.querySelectorAll('img').forEach(function(img){
+          if(img.complete){ clampNative(img); } else { img.addEventListener('load', function(){ clampNative(img); }); }
+        });
+      });
+    }
+  
+    // Swap bottom Clock & Status corners into the top classification bar (and move top corners to bottom)
+    window.addEventListener('DOMContentLoaded', function(){
+      function swapNodes(a, b){
+        if(!a || !b || a === b || !a.parentNode || !b.parentNode) return;
+        var pA = a.parentNode, nA = a.nextSibling;
+        var pB = b.parentNode, nB = b.nextSibling;
+        pA.insertBefore(b, nA);
+        pB.insertBefore(a, nB);
+      }
+      var tl = document.querySelector('.classification-bar .corner-top-left');
+      var tr = document.querySelector('.classification-bar .corner-top-right');
+      var bl = document.querySelector('.corner-bottom-left');
+      var br = document.querySelector('.corner-bottom-right');
+      swapNodes(tl, bl);
+      swapNodes(tr, br);
+    });
+  </script>
+
+  <!-- WTR Video Recon YouTube Red Tab & Below-Store Placement -->
+  <style id="wtrYoutubeReconStyle">
+    #tabBtnVideo, .file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video'] {
+      background: linear-gradient(135deg, #ff0000 0%, #c40000 100%) !important;
+      border-color: #ff4d4d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(255, 0, 0, 0.35) !important;
+      font-weight: 800 !important;
+    }
+    #tabBtnVideo:hover, .file-tab-btn[onclick*='sec-video']:hover, .file-tab-btn[href='#sec-video']:hover {
+      filter: brightness(1.14);
+      box-shadow: 0 0 16px rgba(255, 0, 0, 0.55) !important;
+    }
+    #tabBtnVideo .tab-idx, .file-tab-btn[onclick*='sec-video'] .tab-idx, .file-tab-btn[href='#sec-video'] .tab-idx {
+      color: rgba(255, 255, 255, 0.92) !important;
+      background: rgba(0, 0, 0, 0.28) !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var vid = document.getElementById('secVideoRecon') || document.getElementById('sec-video');
+      var store = document.getElementById('integratedStoreCalcSection') || document.getElementById('sec-store');
+      if (vid && store && store.parentNode) {
+        store.insertAdjacentElement('afterend', vid);
+      }
+    });
+  </script>
+
+  <!-- WTR Standardized Angled File-Folder Tab Rail & Exact Top-to-Bottom Tab Order -->
+  <style id="wtrUniformFolderTabs">
+    .file-tabs-rail {
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding: 8px 14px 0 14px !important;
+      background: #070d15 !important;
+      border-bottom: 2px solid rgba(0, 230, 118, 0.55) !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      display: flex !important;
+      align-items: flex-end !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+    }
+    .file-tab-btn, .so-tab-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 6px 13px 6px 11px !important;
+      border: none !important;
+      border-radius: 0 !important;
+      clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%) !important;
+      background: #101b29 !important;
+      color: #cbd5e1 !important;
+      font-family: 'Courier New', Consolas, monospace !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      line-height: 1.15 !important;
+      cursor: pointer !important;
+      transition: background 0.15s, color 0.15s, filter 0.15s !important;
+      margin-bottom: 0 !important;
+    }
+    .file-tab-btn:hover, .so-tab-btn:hover {
+      background: #1a2d44 !important;
+      color: #ffffff !important;
+    }
+    .file-tab-btn.active, .so-tab-btn.active {
+      background: #00bf63 !important;
+      color: #03110a !important;
+    }
+    .file-tab-btn .tab-idx {
+      font-size: 10px !important;
+      font-weight: 900 !important;
+      opacity: 0.78 !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .file-tab-btn.calc-tab, .file-tab-btn[href='#sec-store'], .file-tab-btn[onclick*='sec-store'] {
+      background: linear-gradient(135deg, #2d2308 0%, #1d1706 100%) !important;
+      color: #facc15 !important;
+    }
+    .file-tab-btn.calc-tab:hover, .file-tab-btn[href='#sec-store']:hover, .file-tab-btn[onclick*='sec-store']:hover {
+      background: #42330c !important;
+      color: #fef08a !important;
+    }
+    #tabBtnVideo, .file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video'] {
+      background: linear-gradient(135deg, #ff0000 0%, #c40000 100%) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    #tabBtnVideo:hover, .file-tab-btn[onclick*='sec-video']:hover, .file-tab-btn[href='#sec-video']:hover {
+      filter: brightness(1.16) !important;
+    }
+    .file-tabs-rail .wtr-sbtn, .file-tabs-rail .sb-lock-btn {
+      margin-bottom: 5px !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var vidTab = document.getElementById('tabBtnVideo') || document.querySelector(".file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video']");
+      var storeTab = document.getElementById('tabBtnStore') || document.querySelector(".file-tab-btn[onclick*='sec-store'], .file-tab-btn[href='#sec-store']");
+      if (vidTab && storeTab && storeTab.parentNode === vidTab.parentNode) {
+        storeTab.insertAdjacentElement('afterend', vidTab);
+      }
+      var group = document.querySelector('.file-tabs-group');
+      if (group) {
+        var tabs = Array.from(group.querySelectorAll('.file-tab-btn')).filter(function(el){ return el.style.display !== 'none'; });
+        tabs.forEach(function(tab, i){
+          var idxEl = tab.querySelector('.tab-idx');
+          if (idxEl) idxEl.textContent = String(i + 1).padStart(2, '0');
+        });
+      }
+    });
+  </script>
+
+  <!-- WTR Polish: Centered Section Tabs, Matching Bottom Bar, Single Title Bar When Embedded+Compressed -->
+  <style id="wtrFinalTabAndBarPolish">
+    .file-tabs-rail {
+      justify-content: space-between !important;
+      gap: 8px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      justify-content: flex-start !important;
+      margin-right: auto !important;
+    }
+    .file-tabs-rail > :last-child {
+      justify-content: flex-end !important;
+      margin-left: auto !important;
+    }
+    html.wtr-brief-embed .report-card.archive-collapsed header.event-header {
+      display: none !important;
+    }
+    .bottom-clock-bar-m1 {
+      background: #05080d !important;
+      border-top: 1px solid rgba(0, 230, 118, 0.45) !important;
+      padding: 0 !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      position: relative !important;
+    }
+    .bottom-clock-bar-m1 > :first-child { justify-self: start !important; }
+    .bottom-clock-bar-m1 > :last-child  { justify-self: end !important; }
+    .bottom-clock-bar-m1 .bar-solid-label { justify-self: center !important; }
+    .bottom-clock-bar-m1 .bar-solid-label {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      padding: 7px 28px !important;
+      white-space: nowrap !important;
+      margin: 0 auto !important;
+      text-align: center !important;
+      font-size: 11.5px !important;
+      letter-spacing: 1px !important;
+    }
+    .bottom-clock-bar-m1 .corner-block-4 {
+      background: transparent !important;
+      clip-path: none !important;
+      padding: 6px 14px !important;
+      white-space: nowrap !important;
+    }
+  </style>
+
+  <!-- WTR Standardized Bottom Bar -->
+  <style id="wtrStdBottomBarCss">
+    .wtr-std-bottom-bar {
+      background: #05080d !important;
+      border-top: 1px solid #0f766e !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      padding: 0 !important;
+      font-family: "Courier New", Consolas, monospace !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+    }
+    .wtr-sb-home {
+      justify-self: start !important;
+      padding: 7px 14px !important;
+      color: #facc15 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      transition: color 0.15s !important;
+    }
+    .wtr-sb-home:hover { color: #ffffff !important; }
+    .wtr-sb-center {
+      justify-self: center !important;
+      background: #0f766e !important;
+      color: #ffffff !important;
+      padding: 7px 28px !important;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+    }
+    .wtr-sb-date {
+      justify-self: end !important;
+      padding: 7px 14px !important;
+      color: #e2e8f0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var bar = document.querySelector('.bottom-clock-bar-m1');
+      if (bar) {
+        bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#0f766e;">■</span> NOV 2026</span>' + '<span class="wtr-sb-center">UNCLASSIFIED // SKIRMISH BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+      }
+    });
+  </script>
+
+  <!-- WTR Skirmish Collapse Support (keeps section tabs + bottom framing bar visible when collapsed) -->
+  <style id="wtrSkirmishArchiveCollapse">
+    .brief-card.archive-collapsed main,
+    .brief-card.archive-collapsed .brief-section { display: none !important; }
+    .brief-card.archive-collapsed .bottom-clock-bar-m1 { display: grid !important; }
+  </style>
+  <script>
+    function toggleBriefArchiveMode() {
+      var card = document.querySelector('.brief-card');
+      if (card) card.classList.toggle('archive-collapsed');
+    }
+    window.addEventListener('DOMContentLoaded', function(){
+      var card = document.querySelector('.brief-card');
+      document.querySelectorAll('.file-tab-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (card && card.classList.contains('archive-collapsed')) {
+            card.classList.remove('archive-collapsed');
+            if (window.__wtrReportEmbedHeight) window.__wtrReportEmbedHeight();
+          }
+        }, true);
+      });
+    });
+  </script>
+
+  <!-- WTR Parent Frame Height-Hugging & Remote Collapse Bridge -->
+  <script id="wtrHeightBridge">
+    (function(){
+      if (!/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) return;
+      function getCard() {
+        return document.querySelector('.report-card, .brief-card, .terminal-frame');
+      }
+      function reportHeight() {
+        var card = getCard();
+        if (!card) return;
+        var collapsed = card.classList.contains('archive-collapsed');
+        var h = collapsed ? Math.max(card.offsetHeight, card.scrollHeight) : 0;
+        try { window.parent.postMessage({ type: 'wtrBriefHeight', collapsed: collapsed, height: h }, '*'); } catch (e) {}
+      }
+      window.__wtrReportEmbedHeight = reportHeight;
+      window.addEventListener('message', function(evt){
+        if (!evt || !evt.data || evt.data.type !== 'wtrToggleCollapse') return;
+        if (typeof toggleBriefArchiveMode === 'function') {
+          toggleBriefArchiveMode();
+        } else if (typeof toggleCalendarArchiveCollapse === 'function') {
+          toggleCalendarArchiveCollapse();
+        } else {
+          var card = getCard();
+          if (card) card.classList.toggle('archive-collapsed');
+        }
+        setTimeout(reportHeight, 40);
+      });
+      window.addEventListener('DOMContentLoaded', function(){
+        setTimeout(reportHeight, 120);
+        setTimeout(reportHeight, 450);
+        var card = getCard();
+        if (card && window.MutationObserver) {
+          new MutationObserver(function(){ setTimeout(reportHeight, 30); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+      });
+    })();
+  </script>
 </head>
 <body>
   <div class="brief-card">
@@ -876,7 +1203,7 @@
             <span style="opacity:0.45;">|</span>
             <a class="data-source-link" href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1079-skirmish-december-2026/" target="_blank" rel="noopener">Official KIXEYE FAQ #1079 ↗</a>
           </div>
-          <h1 class="event-main-title">NOV 2026 SKIRMISH</h1>
+          <h1 class="event-main-title">NOV SKIRMISH</h1>
           <div class="event-sub-hero">🔥 FEATURING NEW ARC 3 RANGERS HERO — MAMA BURNES</div>
         </div>
       </div>

@@ -1,3 +1,47 @@
+<script>if(/(?:[?&])embed=1(?:&|$)/.test(window.location.search)){document.documentElement.classList.add('wtr-brief-embed');}</script>
+<style>
+  html.wtr-brief-embed body { padding: 0 !important; }
+  html.wtr-brief-embed .report-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border-left: none !important; border-right: none !important; border-radius: 0 !important; }
+  html.wtr-brief-embed .classification-bar:first-child, html.wtr-brief-embed .wtr-warpath-bottom-bar:first-child,
+  html.wtr-brief-embed header.event-header { display: none !important; }
+  .wtr-warpath-bottom-bar {
+    background: #05080d;
+    border-top: 1px solid rgba(249, 115, 22, 0.55);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 36px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+  }
+  .wtr-wp-left { justify-self: start; padding: 7px 14px; color: #e2e8f0; white-space: nowrap; }
+  .wtr-wp-center {
+    justify-self: center;
+    background: #c2410c;
+    color: #ffffff;
+    min-width: 390px;
+    padding: 7px 32px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%);
+    white-space: nowrap;
+  }
+  .wtr-wp-right {
+    justify-self: end;
+    padding: 6px 14px;
+    color: #fde047;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+  }
+  .wtr-wp-right:hover { color: #ffffff; }
+</style>
 <script src="../wtr-view-mode.js"></script>
 <style>
   :root {
@@ -150,7 +194,7 @@
 
 <div id="report-view" style="width: 100%;">
   <div id="main-export-report" class="report-card">
-    <div class="classification-bar">Unclassified</div>
+    <div class="wtr-warpath-bottom-bar"><span class="wtr-wp-left" style="color:#e2e8f0;"><span style="color:#f97316;">■</span> OCT 2026</span><span class="wtr-wp-center">UNCLASSIFIED // WARPATH BRIEF</span><a class="wtr-wp-right" href="../index.html" target="_top" style="color:#facc15; text-decoration:none;">🏠 MAIN PAGE ↗</a></div>
 
     <!-- Header (Always Visible in Archive Mode) -->
     <header class="event-header">
@@ -181,7 +225,7 @@
         <a href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1050-warpath-october-2026/" style="color: var(--text-cyan); text-decoration: none;" target="_blank" rel="noopener">Data Source</a>
       </div>
       <div class="event-title-row">
-        <h1 class="event-main-title" onclick="toggleBriefArchiveMode()" title="Click to Collapse / Expand Brief">WARPATH (OCT 2026)</h1>
+        <h1 class="event-main-title" onclick="toggleBriefArchiveMode()" title="Click to Collapse / Expand Brief">OCT WARPATH</h1>
         <button type="button" class="archive-collapse-btn" id="archiveToggleBtn" onclick="toggleBriefArchiveMode()">
           <span id="archiveToggleIcon">▼</span>
           <span id="archiveToggleText">COLLAPSE BRIEF (ARCHIVE)</span>
@@ -468,7 +512,7 @@
       </footer>
     </div>
 
-    <div class="classification-bar">Unclassified</div>
+    <div class="wtr-warpath-bottom-bar"><span class="wtr-wp-left" style="color:#e2e8f0;"><span style="color:#f97316;">■</span> OCT 2026</span><span class="wtr-wp-center">UNCLASSIFIED // WARPATH BRIEF</span><a class="wtr-wp-right" href="../index.html" target="_top" style="color:#facc15; text-decoration:none;">🏠 MAIN PAGE ↗</a></div>
   </div>
 </div>
 
@@ -590,3 +634,41 @@
     autoCollapseIfStoreClosed();
   }
 </script>
+
+  <!-- WTR Parent Frame Height-Hugging & Remote Collapse Bridge -->
+  <script id="wtrHeightBridge">
+    (function(){
+      if (!/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) return;
+      function getCard() {
+        return document.querySelector('.report-card, .brief-card, .terminal-frame');
+      }
+      function reportHeight() {
+        var card = getCard();
+        if (!card) return;
+        var collapsed = card.classList.contains('archive-collapsed');
+        var h = collapsed ? Math.max(card.offsetHeight, card.scrollHeight) : 0;
+        try { window.parent.postMessage({ type: 'wtrBriefHeight', collapsed: collapsed, height: h }, '*'); } catch (e) {}
+      }
+      window.__wtrReportEmbedHeight = reportHeight;
+      window.addEventListener('message', function(evt){
+        if (!evt || !evt.data || evt.data.type !== 'wtrToggleCollapse') return;
+        if (typeof toggleBriefArchiveMode === 'function') {
+          toggleBriefArchiveMode();
+        } else if (typeof toggleCalendarArchiveCollapse === 'function') {
+          toggleCalendarArchiveCollapse();
+        } else {
+          var card = getCard();
+          if (card) card.classList.toggle('archive-collapsed');
+        }
+        setTimeout(reportHeight, 40);
+      });
+      window.addEventListener('DOMContentLoaded', function(){
+        setTimeout(reportHeight, 120);
+        setTimeout(reportHeight, 450);
+        var card = getCard();
+        if (card && window.MutationObserver) {
+          new MutationObserver(function(){ setTimeout(reportHeight, 30); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+      });
+    })();
+  </script>

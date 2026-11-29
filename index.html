@@ -2159,6 +2159,7 @@
       cards: [
         { enabled: true, isSubPage: false, order: 1, symbol: "CALCULATOR", title: "2026 EVENT CALENDAR", url: "./2026-calendar.html", embedCode: "", openInIframe: true, isPinnedCalendar: true },
         { enabled: true, isSubPage: false, order: 2, symbol: "CALCULATOR", title: "MULTI-EVENT XP CALCULATOR", url: "./event-calculator.html", embedCode: "", openInIframe: true, isPinnedCalculator: true },
+        { enabled: true, isSubPage: false, order: 2.5, symbol: "LIVE", title: "UNIFIED EVENT BRIEFS & ARCHIVES", url: "./event-briefs.html", embedCode: "", openInIframe: true, isPinnedUnifiedBriefs: true },
         { enabled: true, isSubPage: false, order: 3, symbol: "LIVE", title: "DEC 2026 • OPERATION: COLD FRONT", url: "./2026-dec-operation-brief.html", embedCode: "", openInIframe: true, eventCategory: "OPERATIONS" },
         { enabled: true, isSubPage: false, order: 4, symbol: "LIVE", title: "NOV–DEC 2026 • PVP SEASON 60 BRIEF", url: "./2026-pvp-season-60-brief.html", embedCode: "", openInIframe: true, eventCategory: "PVP_SEASON" },
         { enabled: true, isSubPage: false, order: 5, symbol: "LIVE", title: "NOV 2026 • HOLDOUT BRIEF", url: "./2026-nov-holdout-brief.html", embedCode: "", openInIframe: true, eventCategory: "HOLDOUT" },
@@ -5179,10 +5180,30 @@ function formatOpBriefStackedTitleHtml(rawName) {
 
     if (activeCommandKey === "opBriefs") {
       gridEl.classList.add("opbriefs-lineup-grid");
-      gridEl.innerHTML = renderOpBriefsHorizontalLineup(sortedGroups, parentColor, isMasterStudio);
-      attachOpBriefsStageObserver();
+      gridEl.innerHTML = `
+        <div id="wtrEmbeddedEventBriefsWrap" style="width:100%; border-radius:6px; overflow:hidden; background:#05080d;">
+          <iframe
+            id="wtrEmbeddedEventBriefsFrame"
+            src="./event-briefs.html?event=calendar&embed=1"
+            title="WatchToweR Unified Event Briefs & 2026 Calendar"
+            style="width:100%; height:1180px; border:none; display:block; background:#05080d; transition:height 0.18s ease;"
+            loading="eager"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `;
+      if (!window.__wtrEventHubHeightListenerAttached) {
+        window.__wtrEventHubHeightListenerAttached = true;
+        window.addEventListener("message", function (evt) {
+          const d = evt && evt.data;
+          if (!d || d.type !== "wtrEventHubHeight") return;
+          const fr = document.getElementById("wtrEmbeddedEventBriefsFrame");
+          if (fr && d.height > 120) {
+            fr.style.height = Math.ceil(d.height) + "px";
+          }
+        });
+      }
       updateTabToCenterConduitLine();
-      requestAnimationFrame(updateOpBriefsConduitLines);
       return;
     }
 

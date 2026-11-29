@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<!-- WATCHTOWER UNIFIED EVENT BRIEFS HUB // RELEASE: v1.2-UNIFIED-BRIEFS-ARCHIVES -->
+<html lang="en" data-event-mode="skirmish">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[-WTR-] Data Hub — Unified Event Briefs &amp; Archive Hub</title>
+  <meta property="og:title" content="[-WTR-] Data Hub — Unified Event Briefs &amp; Archive Hub">
+  <meta property="og:description" content="All active &amp; archived War Commander Event Briefs unified in one WatchToweR Command Deck with direct XP Calculator integration.">
+  <link rel="icon" type="image/png" href="./assets/images/wtr-logo.png">
+  <script src="./directory-manifest.js"></script>
+  <style>
+    :root {
+      --bg-dark: #070b10;
+      --panel-bg: #0c131d;
+      --panel-border: #1d2d42;
+      --text-main: #e6eef8;
+      --text-muted: #8ea4be;
+      --text-cyan: #22d3ee;
+      --text-gold: #facc15;
+      --text-orange: #fb923c;
+      --mode-accent: #14b8a6;
+      --mode-border: rgba(20, 184, 166, 0.58);
+      --mode-tint: rgba(20, 184, 166, 0.14);
+      --mode-glow: rgba(20, 184, 166, 0.35);
+      --mode-bar: #0f766e;
+    }
+
+    html[data-event-mode="operations"] {
+      --mode-accent: #f43f5e;
+      --mode-border: rgba(244, 63, 94, 0.58);
+      --mode-tint: rgba(244, 63, 94, 0.14);
+      --mode-glow: rgba(244, 63, 94, 0.35);
+      --mode-bar: #be123c;
+    }
+    html[data-event-mode="holdout"] {
+      --mode-accent: #00e676;
+      --mode-border: rgba(0, 230, 118, 0.55);
+      --mode-tint: rgba(0, 230, 118, 0.13);
+      --mode-glow: rgba(0, 230, 118, 0.32);
+      --mode-bar: #047857;
+    }
+    html[data-event-mode="breach"] {
+      --mode-accent: #f59e0b;
+      --mode-border: rgba(245, 158, 11, 0.58);
+      --mode-tint: rgba(245, 158, 11, 0.14);
+      --mode-glow: rgba(245, 158, 11, 0.35);
+      --mode-bar: #b45309;
+    }
+    html[data-event-mode="skirmish"] {
+      --mode-accent: #14b8a6;
+      --mode-border: rgba(20, 184, 166, 0.58);
+      --mode-tint: rgba(20, 184, 166, 0.14);
+      --mode-glow: rgba(20, 184, 166, 0.35);
+      --mode-bar: #0f766e;
+    }
+    html[data-event-mode="shadowops"] {
+      --mode-accent: #a855f7;
+      --mode-border: rgba(168, 85, 247, 0.58);
+      --mode-tint: rgba(168, 85, 247, 0.14);
+      --mode-glow: rgba(168, 85, 247, 0.35);
+      --mode-bar: #7e22ce;
+    }
+    html[data-event-mode="pvp"] {
+      --mode-accent: #ec4899;
+      --mode-border: rgba(236, 72, 153, 0.58);
+      --mode-tint: rgba(236, 72, 153, 0.14);
+      --mode-glow: rgba(236, 72, 153, 0.35);
+      --mode-bar: #be185d;
+    }
+    html[data-event-mode="warpath"] {
+      --mode-accent: #f97316;
+      --mode-border: rgba(249, 115, 22, 0.58);
+      --mode-tint: rgba(249, 115, 22, 0.14);
+      --mode-glow: rgba(249, 115, 22, 0.35);
+      --mode-bar: #c2410c;
+    }
+    html[data-event-mode="calendar"] {
+      --mode-accent: #38bdf8;
+      --mode-border: rgba(56, 189, 248, 0.58);
+      --mode-tint: rgba(56, 189, 248, 0.14);
+      --mode-glow: rgba(56, 189, 248, 0.35);
+      --mode-bar: #0369a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 90% 35% at 50% 0%, var(--mode-tint), transparent 70%),
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 34px 34px, 34px 34px;
+      color: var(--text-main);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 14px 16px 24px;
+    }
+
+    .hub-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: #090f18;
+      border: 1px solid var(--mode-border);
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 28px var(--mode-tint);
+      overflow: visible;
+    }
+
+    /* TOP CLASSIFICATION BAR (True 3-Column Grid -> Center Title Mathematically Dead-Center of Page!) */
+    .classification-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: #05080d;
+      border-top: 1px solid var(--mode-border);
+      border-bottom: 1px solid var(--mode-border);
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      min-height: 36px;
+    }
+
+    .corner-left-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 6px;
+      padding: 7px 14px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .corner-right-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-self: end;
+      gap: 10px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+
+    .expand-brief-btn {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .expand-brief-btn:hover {
+      background: rgba(250, 204, 21, 0.25);
+      color: #ffffff;
+    }
+
+    .bar-center-label {
+      background: var(--mode-bar);
+      color: #ffffff;
+      min-width: 390px;
+      padding: 7px 32px;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+      text-align: center;
+      justify-self: center;
+      white-space: nowrap;
+    }
+
+    /* FULL UNIFIED HEADER BANNER (Non-wrapping on desktop: Title wraps cleanly if needed; Schedule box stays locked!) */
+    .hub-header {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.22));
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .header-title-col {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .header-logo-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .header-logo-link::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 250deg, var(--mode-accent) 335deg, #ffffff 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: wtrRadarOrbit 3.4s linear infinite;
+      pointer-events: none;
+    }
+
+    .header-logo-link::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 1.5px, #ffffff 0%, var(--mode-accent) 4px, transparent 6px);
+      animation: wtrRadarOrbit 3.4s linear infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px var(--mode-accent));
+    }
+
+    @keyframes wtrRadarOrbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .header-logo-link img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid var(--mode-accent);
+      box-shadow: 0 0 20px var(--mode-glow);
+      display: block;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--mode-accent);
+      margin-bottom: 4px;
+    }
+
+    .notes-chip-link {
+      background: var(--mode-tint);
+      border: 1px solid var(--mode-accent);
+      padding: 2px 9px;
+      border-radius: 3px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      transition: all 0.15s ease;
+    }
+    .notes-chip-link:hover {
+      background: var(--mode-accent);
+      color: #05080d;
+    }
+
+    .archive-back-pill {
+      display: none;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid #facc15;
+      color: #fef08a;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .archive-back-pill:hover { background: rgba(250, 204, 21, 0.28); color: #ffffff; }
+
+    .header-main-title {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(31px, 3.6vw, 42px);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.08;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-main-title .accent-word { color: var(--mode-accent); }
+
+    .title-brief-icon {
+      height: 1.02em;
+      width: auto;
+      display: inline-block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px var(--mode-glow));
+    }
+
+    .header-actions-box {
+      background: #060b12;
+      border: 1px solid var(--mode-border);
+      border-radius: 7px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 310px;
+    }
+
+    .sched-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .header-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .mini-link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--mode-border);
+      color: #f1f5f9;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mini-link-btn:hover {
+      background: var(--mode-tint);
+      border-color: var(--mode-accent);
+      color: #ffffff;
+    }
+
+    .mini-link-btn.primary {
+      background: var(--mode-tint);
+      border-color: var(--mode-accent);
+      color: #ffffff;
+    }
+
+    /* FILING-CABINET 2-ROW FOLDER DECK AT THE VERY TOP (Like Browser/Folder Tabs Above the Active Brief!) */
+    .mode-selector-strip {
+      padding: 12px 20px 10px;
+      background: #060b13;
+      border-radius: 9px 9px 0 0;
+      position: relative;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* BACK ROW (peeks centered above front row like rear file-folder tabs: equal width, colored top bar + Title + Status ONLY) */
+    .folder-back-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .folder-back-row:empty { display: none; }
+
+    /* FRONT ROW (full active drawer closest to the brief: centered equal-width cards + ARCHIVED ▾ + CALC ↗) */
+    .folder-front-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      align-items: start;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: #070d16;
+      position: relative;
+      z-index: 2;
+    }
+
+    .folder-front-row .event-tab-unit {
+      flex: 1 1 0;
+      min-width: 210px;
+      max-width: 345px;
+    }
+
+    .event-tab-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* When an event sits in the BACK ROW: centered equal-width slim folder tab with colored top bar + Title + Status ONLY */
+    .folder-back-row .event-tab-unit {
+      flex: 1 1 0;
+      min-width: 195px;
+      max-width: 280px;
+    }
+
+    .folder-back-row .mode-card-btn {
+      width: 100%;
+      padding: 7px 14px 7px;
+      border-radius: 7px 7px 0 0;
+      border-bottom: none;
+      background: #09101b;
+      opacity: 0.78;
+      box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .folder-back-row .mode-card-btn:hover {
+      opacity: 1;
+      background: #101b2c;
+      transform: translateY(-2px);
+    }
+
+    .folder-back-row .mode-card-name {
+      font-size: 12px;
+    }
+
+    .folder-back-row .mode-live-tag {
+      font-size: 9.5px;
+      padding: 1px 6px;
+    }
+
+    .folder-back-row .mode-card-sub,
+    .folder-back-row .event-subtabs,
+    .folder-back-row .archive-dropdown {
+      display: none !important;
+    }
+
+    .mode-card-btn {
+      width: 100%;
+      background: #0c1420;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 3px solid var(--tab-color, #22d3ee);
+      border-radius: 7px 7px 0 0;
+      padding: 13px 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Rich gradient fills for LIVE NOW and UPCOMING cards */
+    .folder-front-row .event-tab-unit.is-live-card .mode-card-btn {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--tab-color, #14b8a6) 32%, #0a1420) 0%, color-mix(in srgb, var(--tab-color, #14b8a6) 13%, #080f18) 100%);
+      border-color: color-mix(in srgb, var(--tab-color, #14b8a6) 55%, rgba(255,255,255,0.15));
+      border-top: 3px solid var(--tab-color, #14b8a6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 16px color-mix(in srgb, var(--tab-color, #14b8a6) 16%, transparent);
+    }
+
+    .folder-front-row .event-tab-unit.is-soon-card .mode-card-btn {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--tab-color, #f43f5e) 22%, #0c1624) 0%, rgba(9, 17, 28, 0.96) 100%);
+      border-color: color-mix(in srgb, var(--tab-color, #f43f5e) 42%, rgba(255,255,255,0.12));
+      border-top: 3px solid var(--tab-color, #f43f5e);
+    }
+
+    .folder-front-row .event-tab-unit.is-live-card .mode-card-btn.active {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--tab-color, #14b8a6) 44%, #0b1522) 0%, color-mix(in srgb, var(--tab-color, #14b8a6) 20%, #09121d) 100%);
+      border-color: var(--tab-color, #14b8a6);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--tab-color, #14b8a6) 40%, transparent);
+    }
+
+    .folder-front-row .event-tab-unit.is-soon-card .mode-card-btn.active {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--tab-color, #f43f5e) 36%, #0c1624) 0%, color-mix(in srgb, var(--tab-color, #f43f5e) 16%, #09111c) 100%);
+      border-color: var(--tab-color, #f43f5e);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--tab-color, #f43f5e) 35%, transparent);
+    }
+
+    .mode-card-btn:hover {
+      filter: brightness(1.12);
+      border-color: var(--tab-color, #22d3ee);
+    }
+
+    .mode-card-btn.active {
+      background: color-mix(in srgb, var(--tab-color, #22d3ee) 18%, #0b131f);
+      border-color: var(--tab-color, #22d3ee);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--tab-color, #22d3ee) 32%, transparent);
+    }
+
+    .mode-card-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tab-live-clock {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .folder-back-row .tab-live-clock,
+    .folder-back-row .mode-card-sub-row {
+      display: none !important;
+    }
+
+    .mode-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-card-name {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .mode-card-btn.active .mode-card-name {
+      color: var(--tab-color, #ffffff);
+    }
+
+    .mode-live-tag {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .mode-live-tag.is-live {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+
+    .mode-live-tag.is-soon {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+
+    .mode-card-sub {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11.5px;
+      color: #a6bbd1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* COMPACT SUB-TABS DIRECTLY BELOW EACH EVENT CARD (ARCHIVED ▾ + CALC) */
+    .event-subtabs {
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      overflow: hidden;
+      background: #060b12;
+    }
+
+    .subtab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      color: #a6bbd1;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .subtab-btn:last-child { border-right: none; }
+
+    .subtab-btn:hover, .subtab-btn.open {
+      background: color-mix(in srgb, var(--tab-color, #22d3ee) 18%, #0b131f);
+      color: #ffffff;
+    }
+
+    .subtab-btn.calc-sub {
+      color: var(--tab-color, #38bdf8);
+      background: color-mix(in srgb, var(--tab-color, #22d3ee) 7%, #060b12);
+    }
+
+    .subtab-btn.calc-sub:hover {
+      background: color-mix(in srgb, var(--tab-color, #22d3ee) 24%, #0b131f);
+      color: #ffffff;
+    }
+
+    /* ARCHIVED DROPDOWN MENU (Shows up to 6 past events, scrollable if >6) */
+    .archive-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 245px;
+      max-width: 290px;
+      background: #0a121e;
+      border: 1px solid var(--tab-color, #38bdf8);
+      border-radius: 7px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 16px color-mix(in srgb, var(--tab-color, #38bdf8) 25%, transparent);
+      z-index: 250;
+      overflow: hidden;
+    }
+
+    .archive-dropdown.align-right {
+      left: auto;
+      right: 0;
+    }
+
+    .archive-dropdown.open { display: block; }
+
+    .archive-dd-hdr {
+      padding: 6px 10px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--tab-color, #38bdf8);
+      background: #060b12;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .archive-dd-list {
+      max-height: 222px; /* ~6 items visible; scrollbar automatically appears if > 6 */
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--tab-color, #38bdf8) #060b12;
+    }
+
+    .archive-dd-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.12s;
+    }
+
+    .archive-dd-item:last-child { border-bottom: none; }
+
+    .archive-dd-item:hover {
+      background: color-mix(in srgb, var(--tab-color, #38bdf8) 18%, #0f1b2d);
+    }
+
+    .archive-dd-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.25;
+    }
+
+    .archive-dd-file {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.5px;
+      color: #7e9bb5;
+    }
+
+    .archive-dd-empty {
+      padding: 12px 10px;
+      font-size: 11px;
+      color: #7e9bb5;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* ARCHIVE BANNER BAR (Appears ONLY when viewing an archived brief -> gives 1-click Calc for THAT archive's prize list!) */
+    .archive-context-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 20px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(10, 18, 30, 0.96));
+      border-bottom: 1px solid rgba(250, 204, 21, 0.38);
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11.5px;
+      color: #fef08a;
+    }
+
+    .archive-context-bar.visible { display: flex; }
+
+    .archive-context-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* SEAMLESS EMBEDDED BRIEF VIEWPORT */
+    .brief-viewport-wrap {
+      position: relative;
+      background: #060a10;
+      overflow: hidden;
+    }
+
+    /* UNIFIED BOTTOM FRAMING BAR (Always present on ALL 8 tabs + Archives: Date Left | Inverted Trapezoid Center | Main Page Right) */
+    .bottom-framing-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: #05080d;
+      border-top: 1px solid var(--mode-border);
+      border-radius: 0 0 9px 9px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      min-height: 36px;
+    }
+
+    .bottom-date-slot {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .bottom-center-label {
+      justify-self: center;
+      background: var(--mode-bar);
+      color: #ffffff;
+      min-width: 390px;
+      padding: 7px 32px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .bottom-home-link {
+      justify-self: end;
+      padding: 7px 14px;
+      color: var(--text-gold);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .bottom-home-link:hover { color: #ffffff; }
+
+    .brief-loading-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--mode-accent), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 5;
+    }
+
+    .brief-loading-bar.active {
+      opacity: 1;
+      animation: scanBar 1.1s linear infinite;
+    }
+
+    @keyframes scanBar {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(60%); }
+    }
+
+    #briefFrame {
+      width: 100%;
+      height: calc(100vh - 410px);
+      min-height: 260px;
+      border: none;
+      display: block;
+      background: #060a10;
+    }
+
+    .toast-pill {
+      display: none;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      padding: 2px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* CELLPHONE / MOBILE RESPONSIVE LAYOUT */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      body { padding: 4px 4px 12px; }
+      .hub-shell { width: 100%; max-width: 100%; }
+      .classification-bar { font-size: 10px; letter-spacing: 0.4px; padding: 0 2px; }
+      .corner-block-4 { padding: 6px 8px; }
+      .bar-center-label { display: none; }
+      .hub-header { padding: 10px 10px; gap: 10px; }
+      .header-left { width: 100%; gap: 10px; }
+      .header-logo-link img { width: 64px; height: 64px; }
+      .header-kicker { font-size: 9px; letter-spacing: 0.5px; }
+      .header-main-title { font-size: 24px; }
+      .header-actions-box { width: 100%; min-width: 0; padding: 8px 10px; gap: 4px; }
+      .sched-line { font-size: 10px; gap: 6px; flex-wrap: wrap; }
+      .header-quick-links { gap: 6px; }
+      .mini-link-btn { font-size: 10px; padding: 5px 7px; }
+      .mode-selector-strip { padding: 8px 10px; }
+      .folder-front-row {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .folder-back-row {
+        padding: 0 4px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+      .event-tab-unit { flex: 0 0 170px; }
+      #briefFrame {
+        height: 74vh;
+        min-height: 500px;
+      }
+    }
+    /* Embedded inside index.html (?embed=1) — flush width, no outer padding/margin */
+    html.wtr-hub-embed,
+    html.wtr-hub-embed body {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      overflow: hidden !important;
+    }
+    html.wtr-hub-embed .hub-shell {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+  </style>
+  <script>
+    if (/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) {
+      document.documentElement.classList.add("wtr-hub-embed");
+    }
+  </script>
+</head>
+<body>
+
+  <div class="hub-shell">
+    <!-- FILING-CABINET 2-ROW EVENT DECK (Back Row peeks ABOVE Front Row; clicking any Back tab brings its group to Front!) -->
+    <div class="mode-selector-strip">
+      <div class="folder-back-row" id="folderBackRow"></div>
+      <div class="folder-front-row" id="folderFrontRow">
+
+        <!-- 1. COLD FRONT (MAIN EVENT) -->
+        <div class="event-tab-unit" style="--tab-color:#f43f5e;">
+          <button type="button" class="mode-card-btn" id="tab-operations" onclick="switchBrief('operations')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">❄️ COLD FRONT</span>
+              <span class="mode-live-tag" id="tag-operations">UPCOMING</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">DEC 2026 • Main Event</div>
+              <span class="tab-live-clock" id="tclk-operations"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-operations" onclick="toggleArchiveMenu('operations', event)">📂 ARCHIVED <span id="archCnt-operations"></span> ▾</button>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=operations" title="Open Cold Front XP Calculator">🧮 CALC ↗</a>
+          </div>
+          <div class="archive-dropdown" id="archMenu-operations"></div>
+        </div>
+
+        <!-- 2. HOLDOUT -->
+        <div class="event-tab-unit" style="--tab-color:#00e676;">
+          <button type="button" class="mode-card-btn" id="tab-holdout" onclick="switchBrief('holdout')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">🛡️ HOLDOUT</span>
+              <span class="mode-live-tag" id="tag-holdout">CONCLUDED</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">NOV 2026 • Holdout Brief</div>
+              <span class="tab-live-clock" id="tclk-holdout"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-holdout" onclick="toggleArchiveMenu('holdout', event)">📂 ARCHIVED <span id="archCnt-holdout"></span> ▾</button>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=holdout" title="Open Holdout XP Calculator">🧮 CALC ↗</a>
+          </div>
+          <div class="archive-dropdown" id="archMenu-holdout"></div>
+        </div>
+
+        <!-- 3. SECTOR BREACH -->
+        <div class="event-tab-unit" style="--tab-color:#f59e0b;">
+          <button type="button" class="mode-card-btn" id="tab-breach" onclick="switchBrief('breach')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">💥 SECTOR BREACH</span>
+              <span class="mode-live-tag" id="tag-breach">CONCLUDED</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">NOV 2026 • Breach Brief</div>
+              <span class="tab-live-clock" id="tclk-breach"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-breach" onclick="toggleArchiveMenu('breach', event)">📂 ARCHIVED <span id="archCnt-breach"></span> ▾</button>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=breach" title="Open Sector Breach XP Calculator">🧮 CALC ↗</a>
+          </div>
+          <div class="archive-dropdown" id="archMenu-breach"></div>
+        </div>
+
+        <!-- 4. SKIRMISH -->
+        <div class="event-tab-unit" style="--tab-color:#14b8a6;">
+          <button type="button" class="mode-card-btn active" id="tab-skirmish" onclick="switchBrief('skirmish')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">⚔️ SKIRMISH</span>
+              <span class="mode-live-tag" id="tag-skirmish">LIVE NOW</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">NOV 2026 • Mama Burnes</div>
+              <span class="tab-live-clock" id="tclk-skirmish"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-skirmish" onclick="toggleArchiveMenu('skirmish', event)">📂 ARCHIVED <span id="archCnt-skirmish"></span> ▾</button>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=skirmish" title="Open Skirmish XP Calculator">🧮 CALC ↗</a>
+          </div>
+          <div class="archive-dropdown" id="archMenu-skirmish"></div>
+        </div>
+
+        <!-- 5. SHADOW OPS -->
+        <div class="event-tab-unit" style="--tab-color:#a855f7;">
+          <button type="button" class="mode-card-btn" id="tab-shadowops" onclick="switchBrief('shadowops')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">🐉 SHADOW OPS</span>
+              <span class="mode-live-tag" id="tag-shadowops">LIVE NOW</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">Drifting Dragon • Ch.1–3</div>
+              <span class="tab-live-clock" id="tclk-shadowops"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-shadowops" onclick="toggleArchiveMenu('shadowops', event)">📂 ARCHIVED <span id="archCnt-shadowops"></span> ▾</button>
+          </div>
+          <div class="archive-dropdown align-right" id="archMenu-shadowops"></div>
+        </div>
+
+        <!-- 6. PVP SEASON 60 -->
+        <div class="event-tab-unit" style="--tab-color:#ec4899;">
+          <button type="button" class="mode-card-btn" id="tab-pvp" onclick="switchBrief('pvp')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">🏆 PVP S60</span>
+              <span class="mode-live-tag" id="tag-pvp">LIVE NOW</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">NOV 12 – DEC 30, 2026</div>
+              <span class="tab-live-clock" id="tclk-pvp"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-pvp" onclick="toggleArchiveMenu('pvp', event)">📂 ARCHIVED <span id="archCnt-pvp"></span> ▾</button>
+          </div>
+          <div class="archive-dropdown align-right" id="archMenu-pvp"></div>
+        </div>
+
+        <!-- 7. WARPATH -->
+        <div class="event-tab-unit" id="unit-warpath" style="--tab-color:#f97316;">
+          <button type="button" class="mode-card-btn" id="tab-warpath" onclick="switchBrief('warpath')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">🔥 WARPATH</span>
+              <span class="mode-live-tag" id="tag-warpath">CONCLUDED</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">OCT 2026 • Latest Brief</div>
+              <span class="tab-live-clock" id="tclk-warpath"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <button type="button" class="subtab-btn" id="archBtn-warpath" onclick="toggleArchiveMenu('warpath', event)">📂 ARCHIVED <span id="archCnt-warpath"></span> ▾</button>
+          </div>
+          <div class="archive-dropdown align-right" id="archMenu-warpath"></div>
+        </div>
+
+        <!-- 8. 2026 EVENT CALENDAR TAB -->
+        <div class="event-tab-unit" id="unit-calendar" style="--tab-color:#38bdf8;">
+          <button type="button" class="mode-card-btn" id="tab-calendar" onclick="switchBrief('calendar')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">📅 2026 CALENDAR</span>
+              <span class="mode-live-tag is-soon" id="tag-calendar">SCHEDULE</span>
+            </div>
+            <div class="mode-card-sub-row">
+              <div class="mode-card-sub">Full 2026 Event Timeline</div>
+              <span class="tab-live-clock" id="tclk-calendar" style="display:none;"></span>
+            </div>
+          </button>
+          <div class="event-subtabs">
+            <a class="subtab-btn calc-sub" href="./2026-calendar.html" target="_blank" rel="noopener noreferrer">↗ POP-OUT CALENDAR</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOP CLASSIFICATION BAR (Left: STATUS | Center: UNCLASSIFIED // EVENT TYPE BRIEF | Right: COLLAPSE/EXPAND BRIEF) -->
+    <div class="classification-bar">
+      <span class="corner-left-slot" id="topStatusCorner" style="color:#4ade80;">
+        <span id="topStatusDot" style="color:#4ade80;">●</span>
+        <span id="topStatusText">STATUS: LIVE NOW</span>
+      </span>
+      <span class="bar-center-label" id="topClassCenter">UNCLASSIFIED // SKIRMISH BRIEF</span>
+      <span class="corner-right-slot">
+        <button type="button" class="expand-brief-btn" id="expandBriefBtn" onclick="toggleEmbeddedBriefExpand()" title="Expand or Collapse Brief">▲ COLLAPSE BRIEF</button>
+      </span>
+    </div>
+
+    <!-- FULL UNIFIED HEADER -->
+    <header class="hub-header">
+      <div class="header-left">
+        <a class="header-logo-link" href="./index.html" title="Return to WatchToweR Data Hub">
+          <img src="./assets/images/wtr-logo.png" alt="[-WTR-] Emblem">
+        </a>
+        <div class="header-title-col">
+          <div class="header-kicker">
+            <span>[-WTR-] UNIFIED OPERATIONAL BRIEFING DECK</span>
+            <a class="notes-chip-link" id="headerNotesLink" href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1079-skirmish-december-2026/" target="_blank" rel="noopener noreferrer">📄 KIXEYE RELEASE NOTES ↗</a>
+            <button type="button" class="archive-back-pill" id="archiveBackBtn" onclick="switchBrief(activeKey)">← Back to Current</button>
+            <span class="toast-pill" id="toastPill"></span>
+          </div>
+          <h1 class="header-main-title">
+            <span id="headerEventPrefix">NOV</span>
+            <span class="accent-word" id="headerEventName">SKIRMISH</span>
+            <svg class="title-brief-icon" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Event Brief" title="Operational Brief">
+              <path d="M5 3H23L31 11V39H5V3Z" fill="#0b1420" stroke="var(--mode-accent)" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M23 3V11H31" stroke="var(--mode-accent)" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="10" y1="18" x2="26" y2="18" stroke="var(--mode-accent)" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="10" y1="24" x2="26" y2="24" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="10" y1="30" x2="20" y2="30" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </h1>
+        </div>
+      </div>
+
+      <div class="header-actions-box" style="flex-shrink:0;">
+        <div class="sched-line"><strong style="color:var(--text-cyan);">Starts:</strong><span id="schedStartTxt">FRI NOV 27, 2026 @ 10:00 AM PST</span></div>
+        <div class="sched-line"><strong style="color:var(--text-gold);">Ends:</strong><span id="schedEndTxt">TUE DEC 1, 2026 @ 10:00 AM PST</span></div>
+        <div class="sched-line"><strong style="color:var(--text-orange);">Store:</strong><span id="schedStoreTxt">WED DEC 2, 2026 @ 10:00 AM PST</span></div>
+        <div class="header-quick-links">
+          <button type="button" class="mini-link-btn primary" onclick="switchBrief('calendar')" title="Open 2026 Event Calendar in-page">📅 2026 Calendar</button>
+          <a id="openStandaloneBtn" class="mini-link-btn" href="./2026-nov-skirmish-brief.html" target="_blank" rel="noopener noreferrer">↗ Pop-Out Brief</a>
+          <button type="button" class="mini-link-btn" style="flex:0 0 auto;" onclick="copyShareLink()" title="Copy Direct Link">🔗</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ARCHIVE CONTEXT BAR (Shows ONLY when an archived brief is open — generates XP Calculator with THAT archive's prize list!) -->
+    <div class="archive-context-bar" id="archiveContextBar">
+      <div>
+        <strong>📂 VIEWING ARCHIVED BRIEF:</strong>
+        <span id="archiveContextName" style="color:#ffffff;">—</span>
+      </div>
+      <div class="archive-context-actions">
+        <a id="archiveCalcLink" class="mini-link-btn primary" href="./event-calculator.html" target="_blank" rel="noopener noreferrer">🧮 Launch XP Calculator with This Archive's Prize List ↗</a>
+        <button type="button" class="mini-link-btn" onclick="switchBrief(activeKey)">← Return to Current Event</button>
+      </div>
+    </div>
+
+    <!-- EMBEDDED BRIEF VIEWPORT -->
+    <div class="brief-viewport-wrap" style="border-radius: 0 0 9px 9px;">
+      <div class="brief-loading-bar" id="briefLoadingBar"></div>
+      <iframe id="briefFrame" title="WatchToweR Active Event Brief" src="./2026-nov-skirmish-brief.html?embed=1"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const EVENT_BRIEFS = {
+      operations: {
+        key: "operations",
+        label: "MAIN EVENT",
+        prefix: "DEC",
+        name: "OPERATION: COLD FRONT",
+        file: "./2026-dec-operation-brief.html",
+        calcMode: "operations",
+        start: "THU DEC 3, 2026 @ 10:00 AM PST",
+        end: "WED DEC 9, 2026 @ 10:00 AM PST",
+        store: "THU DEC 10, 2026 @ 10:00 AM PST",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1080-operation-cold-front-december-2026-main-event/"
+      },
+      holdout: {
+        key: "holdout",
+        label: "HOLDOUT",
+        prefix: "NOV",
+        name: "HOLDOUT",
+        file: "./2026-nov-holdout-brief.html",
+        calcMode: "holdout",
+        start: "FRI NOV 13, 2026 @ 10:00 AM PST",
+        end: "TUE NOV 17, 2026 @ 10:00 AM PST",
+        store: "WED NOV 18, 2026 @ 10:00 AM PST",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1064-holdout-november-2026/"
+      },
+      breach: {
+        key: "breach",
+        label: "SECTOR BREACH",
+        prefix: "NOV",
+        name: "SECTOR BREACH",
+        file: "./2026-nov-sector-breach-brief.html",
+        calcMode: "breach",
+        start: "FRI NOV 20, 2026 @ 10:00 AM PST",
+        end: "TUE NOV 24, 2026 @ 10:00 AM PST",
+        store: "WED NOV 25, 2026 @ 10:00 AM PST",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1070-sector-breach-november-2026/"
+      },
+      skirmish: {
+        key: "skirmish",
+        label: "SKIRMISH",
+        prefix: "NOV",
+        name: "SKIRMISH",
+        file: "./2026-nov-skirmish-brief.html",
+        calcMode: "skirmish",
+        start: "FRI NOV 27, 2026 @ 10:00 AM PST",
+        end: "TUE DEC 1, 2026 @ 10:00 AM PST",
+        store: "WED DEC 2, 2026 @ 10:00 AM PST",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1079-skirmish-december-2026/"
+      },
+      shadowops: {
+        key: "shadowops",
+        label: "SHADOW OPS",
+        prefix: "NOV",
+        name: "DRIFTING DRAGON",
+        file: "./2026-nov-shadow-ops-brief.html",
+        calcMode: "",
+        start: "THU NOV 12, 2026 @ 10:00 AM PST",
+        end: "WED DEC 2, 2026 @ 10:00 AM PST",
+        store: "PHASE REWARDS",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
+      },
+      pvp: {
+        key: "pvp",
+        label: "PVP SEASON",
+        prefix: "NOV–DEC",
+        name: "PVP SEASON 60",
+        file: "./2026-pvp-season-60-brief.html",
+        calcMode: "",
+        start: "THU NOV 12, 2026 @ 10:00 AM PST",
+        end: "WED DEC 30, 2026 @ 10:00 AM PST",
+        store: "SEASON LADDER",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/"
+      },
+      warpath: {
+        key: "warpath",
+        label: "WARPATH",
+        prefix: "OCT",
+        name: "WARPATH",
+        file: "./vault/2026-oct-warpath.html",
+        calcMode: "",
+        start: "FRI OCT 16, 2026 @ 10:00 AM PDT",
+        end: "TUE OCT 20, 2026 @ 10:00 AM PDT",
+        store: "ARCHIVED (CLOSED)",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1050-warpath-october-2026/"
+      },
+      calendar: {
+        key: "calendar",
+        label: "CALENDAR",
+        prefix: "2026",
+        name: "EVENT CALENDAR",
+        file: "./2026-calendar.html",
+        calcMode: "",
+        isUtilityTab: true,
+        start: "JAN 2026 — DEC 2026",
+        end: "FULL YEAR SCHEDULE",
+        store: "LIVE ROTATIONS",
+        notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/section/46-events/"
+      }
+    };
+
+    let activeKey = "calendar";
+    let activeArchiveEntry = null;
+    const archivedByEvent = { operations: [], holdout: [], breach: [], skirmish: [], shadowops: [], pvp: [], warpath: [] };
+    const briefFrame = document.getElementById("briefFrame");
+    const loadingBar = document.getElementById("briefLoadingBar");
+
+    function parseWcDateMs(str) {
+      if (!str) return NaN;
+      let s = String(str).trim().replace(/^[A-Z]{3,9}\s+/i, "").replace(/@/g, "").replace(/\s+/g, " ").trim();
+      const tz = /\bPDT\b/i.test(s) ? "-07:00" : "-08:00";
+      s = s.replace(/\b(PST|PDT|PT)\b/gi, "").trim();
+      return Date.parse(`${s} GMT${tz}`);
+    }
+
+    function scoreArchiveFile(fileName) {
+      const l = fileName.toLowerCase();
+      const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+      const m = l.match(/(20\d\d)-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/);
+      return m ? (parseInt(m[1], 10) * 100 + (months[m[2]] || 0)) : 202600;
+    }
+
+    function formatArchiveLabel(fileName) {
+      const clean = fileName.replace(/^vault\//i, "").replace(/\.html$/i, "").replace(/[=_]+/g, " ");
+      const m = clean.match(/^(20\d\d)-([a-z]{3})-(.+)$/i);
+      if (m) {
+        const yr = m[1];
+        const mo = m[2].toUpperCase();
+        const rest = m[3].replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        return `${mo} ${yr} • ${rest}`;
+      }
+      return clean.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function classifyArchiveFile(fileName) {
+      const l = fileName.toLowerCase();
+      if (!l.endsWith(".html") || l.includes("calculator") || l.includes("holdout-boost") || l.includes("building-sale") || l.includes("upgrade-eval")) return null;
+      if (l.includes("warpath")) return "warpath";
+      if (l.includes("holdout")) return "holdout";
+      if (l.includes("sector-breach") || l.includes("breach")) return "breach";
+      if (l.includes("skirmish")) return "skirmish";
+      if (l.includes("shadow-ops") || l.includes("shadowops")) return "shadowops";
+      if (l.includes("pvp")) return "pvp";
+      if (l.includes("operation") || l.includes("nightmare") || l.includes("blue-baron")) return "operations";
+      return null;
+    }
+
+    function buildArchiveMenus() {
+      const manifest = window.WTR_DIRECTORY_MANIFEST || { activeFiles: [], vaultFiles: [] };
+      const vaultList = (manifest.vaultFiles || []).map(f => ({ path: `./vault/${f}`, fileName: `vault/${f}` }));
+      // Also include legacy operation-blue-baron.html if not already in vault list
+      const seen = new Set(vaultList.map(x => x.fileName.toLowerCase()));
+      (manifest.activeFiles || []).forEach(f => {
+        if (f.toLowerCase() === "operation-blue-baron.html" && !seen.has("vault/2026-nov-operation-blue-baron.html")) {
+          vaultList.push({ path: `./${f}`, fileName: f });
+        }
+      });
+
+      Object.keys(archivedByEvent).forEach(k => { archivedByEvent[k] = []; });
+      vaultList.forEach(item => {
+        const cat = classifyArchiveFile(item.fileName);
+        if (!cat) return;
+        archivedByEvent[cat].push({
+          cat,
+          path: item.path,
+          fileName: item.fileName,
+          label: formatArchiveLabel(item.fileName),
+          score: scoreArchiveFile(item.fileName)
+        });
+      });
+
+      Object.keys(archivedByEvent).forEach(cat => {
+        archivedByEvent[cat].sort((a, b) => b.score - a.score);
+        const list = archivedByEvent[cat];
+        const cntEl = document.getElementById(`archCnt-${cat}`);
+        if (cntEl) cntEl.textContent = list.length ? `(${list.length})` : "";
+
+        const menu = document.getElementById(`archMenu-${cat}`);
+        if (!menu) return;
+        let html = `<div class="archive-dd-hdr"><span>Archived ${EVENT_BRIEFS[cat].label}</span><span>${list.length} Saved</span></div><div class="archive-dd-list">`;
+        if (!list.length) {
+          html += `<div class="archive-dd-empty">No archived briefs yet for this event.</div>`;
+        } else {
+          list.forEach((entry, idx) => {
+            html += `<button type="button" class="archive-dd-item" onclick="openArchivedBrief('${cat}', ${idx})">
+              <span class="archive-dd-name">${entry.label}</span>
+              <span class="archive-dd-file">${entry.fileName}</span>
+            </button>`;
+          });
+        }
+        html += `</div>`;
+        menu.innerHTML = html;
+      });
+    }
+
+    function closeAllArchiveMenus() {
+      document.querySelectorAll(".archive-dropdown.open").forEach(el => el.classList.remove("open"));
+      document.querySelectorAll(".subtab-btn.open").forEach(el => el.classList.remove("open"));
+    }
+
+    function toggleArchiveMenu(cat, evt) {
+      if (evt) evt.stopPropagation();
+      const menu = document.getElementById(`archMenu-${cat}`);
+      const btn = document.getElementById(`archBtn-${cat}`);
+      if (!menu) return;
+      const wasOpen = menu.classList.contains("open");
+      closeAllArchiveMenus();
+      if (!wasOpen) {
+        menu.classList.add("open");
+        if (btn) btn.classList.add("open");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".event-tab-unit")) closeAllArchiveMenus();
+    });
+
+    let eventStateByKey = {};
+
+    function updateLifecycleTags() {
+      const now = Date.now();
+      eventStateByKey = {};
+      Object.values(EVENT_BRIEFS).forEach(ev => {
+        if (ev.isUtilityTab) {
+          // 2026 Calendar stays on the Main (Front) Row alongside LIVE NOW events!
+          eventStateByKey[ev.key] = { state: "SCHEDULE", rank: 2, isBackRow: false };
+          const cBtn = document.getElementById(`tab-${ev.key}`);
+          const cUnit = cBtn ? cBtn.closest(".event-tab-unit") : null;
+          if (cUnit) cUnit.classList.add("is-soon-card");
+          return;
+        }
+        const sMs = parseWcDateMs(ev.start);
+        const eMs = parseWcDateMs(ev.end);
+        let state = "CONCLUDED";
+        let rank = 4;
+        if (!isNaN(sMs) && now < sMs) { state = "UPCOMING"; rank = 3; }
+        else if (!isNaN(eMs) && now < eMs) { state = "LIVE NOW"; rank = 1; }
+        // Front Row = LIVE NOW + Calendar; Back Row = UPCOMING (first) + CONCLUDED!
+        eventStateByKey[ev.key] = { state, rank, isBackRow: state !== "LIVE NOW" };
+
+        const el = document.getElementById(`tag-${ev.key}`);
+        const btn = document.getElementById(`tab-${ev.key}`);
+        const unit = btn ? btn.closest(".event-tab-unit") : null;
+        if (el) {
+          el.className = "mode-live-tag";
+          if (state === "UPCOMING") el.classList.add("is-soon");
+          else if (state === "LIVE NOW") el.classList.add("is-live");
+          el.textContent = state;
+        }
+        if (unit) {
+          unit.classList.toggle("is-live-card", state === "LIVE NOW");
+          unit.classList.toggle("is-soon-card", state === "UPCOMING");
+        }
+      });
+      layoutFolderRows();
+    }
+
+    function layoutFolderRows() {
+      const backRow = document.getElementById("folderBackRow");
+      const frontRow = document.getElementById("folderFrontRow");
+      if (!backRow || !frontRow) return;
+
+      // Determine whether the currently active event belongs to the Back Row group (Upcoming + Concluded)
+      const activeIsBackGroup = Boolean(eventStateByKey[activeKey] && eventStateByKey[activeKey].isBackRow);
+
+      const ordered = Object.values(EVENT_BRIEFS)
+        .map(ev => ({ ev, meta: eventStateByKey[ev.key] || { rank: 4, isBackRow: true } }))
+        .sort((a, b) => a.meta.rank - b.meta.rank);
+
+      ordered.forEach(({ ev, meta }) => {
+        const btn = document.getElementById(`tab-${ev.key}`);
+        const unit = btn ? btn.closest(".event-tab-unit") : null;
+        if (!unit) return;
+        const belongsInFront = activeIsBackGroup ? meta.isBackRow : !meta.isBackRow;
+        if (belongsInFront) {
+          frontRow.appendChild(unit);
+        } else {
+          backRow.appendChild(unit);
+        }
+      });
+    }
+
+    function updateViewportFrameHeight() {
+      if (isBriefCollapsed) return;
+      if (document.documentElement.classList.contains("wtr-hub-embed")) {
+        briefFrame.style.height = window.innerWidth <= 768 ? "760px" : "860px";
+        reportHubHeightToParent();
+        return;
+      }
+      if (window.innerWidth <= 768) return;
+      const topRect = briefFrame.getBoundingClientRect();
+      const avail = Math.max(420, Math.floor(window.innerHeight - topRect.top - 16));
+      briefFrame.style.height = `${avail}px`;
+    }
+
+    briefFrame.addEventListener("load", () => {
+      loadingBar.classList.remove("active");
+      updateViewportFrameHeight();
+      if (new URLSearchParams(window.location.search).get("collapsed") === "1" && !window.__wtrInitCollapseApplied) {
+        window.__wtrInitCollapseApplied = true;
+        setTimeout(() => { if (!isBriefCollapsed) toggleEmbeddedBriefExpand(); }, 350);
+      }
+    });
+    window.addEventListener("resize", updateViewportFrameHeight);
+
+    function fmtShortCountdown(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return d > 0 ? `${d}d ${h}h ${String(m).padStart(2, "0")}m` : `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function updateAllTabClocks() {
+      const now = Date.now();
+      Object.values(EVENT_BRIEFS).forEach(ev => {
+        const clkEl = document.getElementById(`tclk-${ev.key}`);
+        if (!clkEl || ev.isUtilityTab) return;
+        const sMs = parseWcDateMs(ev.start);
+        const eMs = parseWcDateMs(ev.end);
+        if (!isNaN(sMs) && now < sMs) {
+          clkEl.textContent = `⏳ T-${fmtShortCountdown(sMs - now)}`;
+          clkEl.style.color = "#7dd3fc";
+          clkEl.style.display = "inline-block";
+        } else if (!isNaN(eMs) && now < eMs) {
+          clkEl.textContent = `⏱ ${fmtShortCountdown(eMs - now)}`;
+          clkEl.style.color = "#fef08a";
+          clkEl.style.display = "inline-block";
+        } else {
+          clkEl.style.display = "none";
+        }
+      });
+    }
+
+    let isBriefCollapsed = false;
+
+    function toggleEmbeddedBriefExpand() {
+      try {
+        briefFrame.contentWindow.postMessage({ type: "wtrToggleCollapse" }, "*");
+      } catch (e) {}
+    }
+
+    window.addEventListener("message", (evt) => {
+      const d = evt && evt.data;
+      if (!d || d.type !== "wtrBriefHeight") return;
+      isBriefCollapsed = Boolean(d.collapsed);
+      const btn = document.getElementById("expandBriefBtn");
+      if (btn) btn.textContent = isBriefCollapsed ? "▶ EXPAND BRIEF" : "▲ COLLAPSE BRIEF";
+      if (isBriefCollapsed && d.height > 20) {
+        briefFrame.style.minHeight = "0px";
+        briefFrame.style.height = `${Math.ceil(d.height) + 2}px`;
+      } else {
+        briefFrame.style.minHeight = "";
+        updateViewportFrameHeight();
+      }
+      setTimeout(reportHubHeightToParent, 20);
+    });
+
+    function updateTopLiveClockAndStatus() {
+      updateAllTabClocks();
+      const ev = EVENT_BRIEFS[activeKey];
+      if (!ev) return;
+      const stCorner = document.getElementById("topStatusCorner");
+      const stDot = document.getElementById("topStatusDot");
+      const stTxt = document.getElementById("topStatusText");
+
+      if (ev.isUtilityTab) {
+        stTxt.textContent = "STATUS: LIVE";
+        stCorner.style.color = "#38bdf8";
+        stDot.style.color = "#38bdf8";
+        return;
+      }
+
+      if (activeArchiveEntry) {
+        stTxt.textContent = "STATUS: ARCHIVED";
+        stCorner.style.color = "#facc15";
+        stDot.style.color = "#facc15";
+        return;
+      }
+
+      const now = Date.now();
+      const sMs = parseWcDateMs(ev.start);
+      const eMs = parseWcDateMs(ev.end);
+      const stMs = parseWcDateMs(ev.store);
+
+      if (!isNaN(sMs) && now < sMs) {
+        stTxt.textContent = "STATUS: PRE-EVENT";
+        stCorner.style.color = "#7dd3fc";
+        stDot.style.color = "#38bdf8";
+      } else if (!isNaN(eMs) && now < eMs) {
+        stTxt.textContent = "STATUS: LIVE NOW";
+        stCorner.style.color = "#4ade80";
+        stDot.style.color = "#22c55e";
+      } else if (!isNaN(stMs) && now < stMs) {
+        stTxt.textContent = "STATUS: STORE OPEN";
+        stCorner.style.color = "#fbbf24";
+        stDot.style.color = "#f59e0b";
+      } else {
+        stTxt.textContent = "STATUS: ARCHIVED";
+        stCorner.style.color = "#94a3b8";
+        stDot.style.color = "#64748b";
+      }
+    }
+
+    function openArchivedBrief(cat, idx) {
+      closeAllArchiveMenus();
+      const entry = (archivedByEvent[cat] || [])[idx];
+      const ev = EVENT_BRIEFS[cat];
+      if (!entry || !ev) return;
+
+      activeKey = cat;
+      activeArchiveEntry = entry;
+      isBriefCollapsed = false;
+      briefFrame.style.display = "block";
+      const expBtn = document.getElementById("expandBriefBtn");
+      if (expBtn) expBtn.textContent = "▲ COLLAPSE BRIEF";
+
+      document.documentElement.setAttribute("data-event-mode", cat);
+      Object.keys(EVENT_BRIEFS).forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle("active", k === cat);
+      });
+
+      document.getElementById("topClassCenter").textContent = `ARCHIVED // ${ev.label} BRIEF`;
+      const notesEl = document.getElementById("headerNotesLink");
+      if (notesEl) notesEl.href = ev.notesUrl || "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/section/46-events/";
+      document.getElementById("archiveBackBtn").style.display = "inline-block";
+      document.getElementById("headerEventPrefix").textContent = "ARCHIVE";
+      document.getElementById("headerEventName").textContent = entry.label.replace(/\b20\d\d\b/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+      document.getElementById("schedStartTxt").textContent = "HISTORICAL EVENT";
+      document.getElementById("schedEndTxt").textContent = "CONCLUDED";
+      document.getElementById("schedStoreTxt").textContent = "CLOSED (PRIZE LIST VIEWABLE)";
+      document.getElementById("openStandaloneBtn").href = entry.path;
+
+      const archBar = document.getElementById("archiveContextBar");
+      const archName = document.getElementById("archiveContextName");
+      const archCalc = document.getElementById("archiveCalcLink");
+      archName.textContent = `${entry.label} (${entry.fileName})`;
+      if (ev.calcMode) {
+        archCalc.href = `./event-calculator.html?mode=${encodeURIComponent(ev.calcMode)}&brief=${encodeURIComponent(entry.path)}`;
+        archCalc.style.display = "inline-block";
+      } else {
+        archCalc.style.display = "none";
+      }
+      archBar.classList.add("visible");
+
+      updateTopLiveClockAndStatus();
+      loadingBar.classList.add("active");
+      briefFrame.src = entry.path;
+      updateViewportFrameHeight();
+      document.title = `[-WTR-] ARCHIVE: ${entry.label} — Unified Event Briefs`;
+    }
+
+    function switchBrief(key, skipUrlUpdate) {
+      closeAllArchiveMenus();
+      const ev = EVENT_BRIEFS[key];
+      if (!ev) return;
+      activeKey = key;
+      activeArchiveEntry = null;
+      isBriefCollapsed = false;
+      briefFrame.style.display = "block";
+      const expBtn = document.getElementById("expandBriefBtn");
+      if (expBtn) expBtn.textContent = "▲ COLLAPSE BRIEF";
+
+      document.documentElement.setAttribute("data-event-mode", key);
+
+      Object.keys(EVENT_BRIEFS).forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle("active", k === key);
+      });
+      layoutFolderRows();
+
+      document.getElementById("archiveBackBtn").style.display = "none";
+      document.getElementById("archiveContextBar").classList.remove("visible");
+
+      document.getElementById("topClassCenter").textContent = `UNCLASSIFIED // ${ev.label} BRIEF`;
+      const notesEl = document.getElementById("headerNotesLink");
+      if (notesEl) notesEl.href = ev.notesUrl || "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/section/46-events/";
+      document.getElementById("headerEventPrefix").textContent = ev.prefix;
+      document.getElementById("headerEventName").textContent = ev.name;
+      document.getElementById("schedStartTxt").textContent = ev.start;
+      document.getElementById("schedEndTxt").textContent = ev.end;
+      document.getElementById("schedStoreTxt").textContent = ev.store;
+      document.getElementById("openStandaloneBtn").href = ev.file;
+      updateTopLiveClockAndStatus();
+      document.title = `[-WTR-] ${ev.prefix} ${ev.name} — Unified Event Briefs`;
+
+      const embedSrc = `${ev.file}?embed=1`;
+      loadingBar.classList.add("active");
+      if (briefFrame.getAttribute("src") !== embedSrc) {
+        briefFrame.src = embedSrc;
+      } else {
+        loadingBar.classList.remove("active");
+      }
+      updateViewportFrameHeight();
+
+      if (!skipUrlUpdate) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("event", key);
+          window.history.replaceState({}, "", url.toString());
+        } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastPill");
+      el.textContent = msg;
+      el.style.display = "inline-block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function copyShareLink() {
+      const shareUrl = `https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=${activeKey}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("🔗 Direct Link Copied")).catch(() => {});
+      }
+    }
+
+    function reportHubHeightToParent() {
+      if (!document.documentElement.classList.contains("wtr-hub-embed")) return;
+      const shell = document.querySelector(".hub-shell");
+      if (!shell) return;
+      const h = Math.ceil(shell.getBoundingClientRect().height) + 4;
+      try {
+        window.parent.postMessage({ type: "wtrEventHubHeight", height: h }, "*");
+      } catch (e) {}
+    }
+
+    updateLifecycleTags();
+    buildArchiveMenus();
+    try {
+      const req = (new URLSearchParams(window.location.search).get("event") || "").toLowerCase().trim();
+      if (EVENT_BRIEFS[req]) activeKey = req;
+    } catch (e) {}
+    switchBrief(activeKey, true);
+    setInterval(updateTopLiveClockAndStatus, 1000);
+    if (document.documentElement.classList.contains("wtr-hub-embed")) {
+      const shellEl = document.querySelector(".hub-shell");
+      if (shellEl && window.ResizeObserver) {
+        new ResizeObserver(() => reportHubHeightToParent()).observe(shellEl);
+      }
+      window.addEventListener("load", () => setTimeout(reportHubHeightToParent, 80));
+      setTimeout(reportHubHeightToParent, 150);
+      setTimeout(reportHubHeightToParent, 500);
+    }
+  </script>
+</body>
+</html>
