@@ -82,6 +82,49 @@ h1 { font-size:clamp(20px,2.6vw,26px); font-weight:900; text-transform:uppercase
   .class-bar .corner-tab { position:static; width:auto; clip-path:none !important; background:#06090d; padding:4px 10px !important; border-radius:4px; }
 }
 </style>  <script src="./wtr-social-share.js?v=1.2" data-wtr-auto-share="true"></script>
+  <!-- WTR Universal Iframe Full-Width Expansion (active only when iframed / ?embed=1) -->
+  <script id="wtrEmbedFullDetect">
+    if (/(?:[?&])embed=1(?:&|$)/.test(window.location.search) || window.self !== window.top) {
+      document.documentElement.classList.add('wtr-embed-full');
+    }
+  </script>
+  <style id="wtrEmbedFullWidthCss">
+    html.wtr-embed-full,
+    html.wtr-embed-full body {
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    html.wtr-embed-full body > .report-card,
+    html.wtr-embed-full body > .report-frame,
+    html.wtr-embed-full body > .brief-card,
+    html.wtr-embed-full body > .terminal-frame,
+    html.wtr-embed-full body > .page-shell,
+    html.wtr-embed-full body > .hub-shell,
+    html.wtr-embed-full body > .app-shell,
+    html.wtr-embed-full body > .calc-shell,
+    html.wtr-embed-full body > .planner-shell,
+    html.wtr-embed-full body > .gallery-shell,
+    html.wtr-embed-full body > .main-wrap,
+    html.wtr-embed-full body > .container,
+    html.wtr-embed-full body > .wrapper,
+    html.wtr-embed-full body > main, html.wtr-embed-full body > div:not([class*="modal"]):not([class*="toast"]):not([class*="hover"]):not([class*="overlay"]):not([class*="popup"]):not([class*="tooltip"]):not([id*="Modal"]):not([id*="Toast"]):not([id*="Hover"]),
+    html.wtr-embed-full .report-card,
+    html.wtr-embed-full .report-frame,
+    html.wtr-embed-full .brief-card,
+    html.wtr-embed-full .terminal-frame,
+    html.wtr-embed-full .page-shell,
+    html.wtr-embed-full .main-container,
+    html.wtr-embed-full .page-container {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      border-radius: 0 !important;
+      box-sizing: border-box !important;
+    }
+  </style>
 </head><body>
 <div class="board-shell" id="boardShell">
   <header class="class-bar class-bar-top">

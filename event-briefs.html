@@ -83,6 +83,15 @@
       --mode-bar: #0369a1;
     }
 
+    /* Active (LIVE NOW) events use bright green across the full page; Upcoming, Concluded & Archived use the event button color */
+    html[data-lifecycle="live"] {
+      --mode-accent: #00e676 !important;
+      --mode-border: rgba(0, 230, 118, 0.65) !important;
+      --mode-tint: rgba(0, 230, 118, 0.14) !important;
+      --mode-glow: rgba(0, 230, 118, 0.38) !important;
+      --mode-bar: #059669 !important;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -898,6 +907,50 @@
       width: 100% !important;
       margin: 0 !important;
     }
+    /* Hide the event/calendar header (e.g. NOV-DEC PVP SEASON 60) while iframed & expanded; show when popped out or collapsed */
+    html.wtr-hub-embed:not(.wtr-brief-is-collapsed) header.hub-header {
+      display: none !important;
+    }
+
+    /* Uniform Event Briefs button heights & pixel-aligned horizontal dividers (keeping original row gaps & flex layout) */
+    .folder-front-row .event-tab-unit {
+      height: 104px !important;
+      min-height: 104px !important;
+      max-height: 104px !important;
+      box-sizing: border-box !important;
+    }
+    .folder-front-row .event-tab-unit .mode-card-btn {
+      height: 70px !important;
+      min-height: 70px !important;
+      max-height: 70px !important;
+      flex: 0 0 70px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      box-sizing: border-box !important;
+    }
+    .folder-front-row .event-tab-unit .event-subtabs {
+      height: 32px !important;
+      min-height: 32px !important;
+      max-height: 32px !important;
+      flex: 0 0 32px !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+    }
+    .folder-front-row .event-tab-unit .subtab-btn {
+      height: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+    .folder-back-row .event-tab-unit,
+    .folder-back-row .event-tab-unit .mode-card-btn {
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      box-sizing: border-box !important;
+    }
   </style>
   <script>
     if (/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) {
@@ -927,7 +980,7 @@
           </button>
           <div class="event-subtabs">
             <button type="button" class="subtab-btn" id="archBtn-operations" onclick="toggleArchiveMenu('operations', event)">📂 ARCHIVED <span id="archCnt-operations"></span> ▾</button>
-            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=operations" title="Open Cold Front XP Calculator">🧮 CALC ↗</a>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=operations" onclick="openEmbeddedCalculator('operations', '', event)" title="Open Cold Front XP Calculator">🧮 CALC ↗</a>
           </div>
           <div class="archive-dropdown" id="archMenu-operations"></div>
         </div>
@@ -946,7 +999,7 @@
           </button>
           <div class="event-subtabs">
             <button type="button" class="subtab-btn" id="archBtn-holdout" onclick="toggleArchiveMenu('holdout', event)">📂 ARCHIVED <span id="archCnt-holdout"></span> ▾</button>
-            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=holdout" title="Open Holdout XP Calculator">🧮 CALC ↗</a>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=holdout" onclick="openEmbeddedCalculator('holdout', '', event)" title="Open Holdout XP Calculator">🧮 CALC ↗</a>
           </div>
           <div class="archive-dropdown" id="archMenu-holdout"></div>
         </div>
@@ -965,7 +1018,7 @@
           </button>
           <div class="event-subtabs">
             <button type="button" class="subtab-btn" id="archBtn-breach" onclick="toggleArchiveMenu('breach', event)">📂 ARCHIVED <span id="archCnt-breach"></span> ▾</button>
-            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=breach" title="Open Sector Breach XP Calculator">🧮 CALC ↗</a>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=breach" onclick="openEmbeddedCalculator('breach', '', event)" title="Open Sector Breach XP Calculator">🧮 CALC ↗</a>
           </div>
           <div class="archive-dropdown" id="archMenu-breach"></div>
         </div>
@@ -984,7 +1037,7 @@
           </button>
           <div class="event-subtabs">
             <button type="button" class="subtab-btn" id="archBtn-skirmish" onclick="toggleArchiveMenu('skirmish', event)">📂 ARCHIVED <span id="archCnt-skirmish"></span> ▾</button>
-            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=skirmish" title="Open Skirmish XP Calculator">🧮 CALC ↗</a>
+            <a class="subtab-btn calc-sub" href="./event-calculator.html?mode=skirmish" onclick="openEmbeddedCalculator('skirmish', '', event)" title="Open Skirmish XP Calculator">🧮 CALC ↗</a>
           </div>
           <div class="archive-dropdown" id="archMenu-skirmish"></div>
         </div>
@@ -1070,7 +1123,9 @@
         <span id="topStatusText">STATUS: LIVE NOW</span>
       </span>
       <span class="bar-center-label" id="topClassCenter">UNCLASSIFIED // SKIRMISH BRIEF</span>
-      <span class="corner-right-slot">
+      <span class="corner-right-slot" style="display:inline-flex; align-items:center; gap:6px;">
+        <button type="button" class="expand-brief-btn" id="backToBriefFromCalcBtn" onclick="returnFromEmbeddedCalculator()" title="Return to Event Brief" style="display:none; border-color:#00e676; color:#00e676; background:rgba(0,230,118,0.12);">◂ BACK TO BRIEF</button>
+        <a class="expand-brief-btn" id="topPopoutBriefBtn" href="./2026-calendar.html" target="_blank" rel="noopener noreferrer" title="Pop Out Full Page in New Tab" style="text-decoration:none; border-color:rgba(56,189,248,0.55); color:#7dd3fc;">↗ POP-OUT</a>
         <button type="button" class="expand-brief-btn" id="expandBriefBtn" onclick="toggleEmbeddedBriefExpand()" title="Expand or Collapse Brief">▲ COLLAPSE BRIEF</button>
       </span>
     </div>
@@ -1480,6 +1535,7 @@
       const d = evt && evt.data;
       if (!d || d.type !== "wtrBriefHeight") return;
       isBriefCollapsed = Boolean(d.collapsed);
+      document.documentElement.classList.toggle("wtr-brief-is-collapsed", isBriefCollapsed);
       const btn = document.getElementById("expandBriefBtn");
       if (btn) btn.textContent = isBriefCollapsed ? "▶ EXPAND BRIEF" : "▲ COLLAPSE BRIEF";
       if (isBriefCollapsed && d.height > 20) {
@@ -1501,16 +1557,18 @@
       const stTxt = document.getElementById("topStatusText");
 
       if (ev.isUtilityTab) {
+        document.documentElement.setAttribute("data-lifecycle", "schedule");
         stTxt.textContent = "STATUS: LIVE";
-        stCorner.style.color = "#38bdf8";
-        stDot.style.color = "#38bdf8";
+        stCorner.style.color = "var(--mode-accent)";
+        stDot.style.color = "var(--mode-accent)";
         return;
       }
 
       if (activeArchiveEntry) {
+        document.documentElement.setAttribute("data-lifecycle", "archived");
         stTxt.textContent = "STATUS: ARCHIVED";
-        stCorner.style.color = "#facc15";
-        stDot.style.color = "#facc15";
+        stCorner.style.color = "var(--mode-accent)";
+        stDot.style.color = "var(--mode-accent)";
         return;
       }
 
@@ -1520,21 +1578,25 @@
       const stMs = parseWcDateMs(ev.store);
 
       if (!isNaN(sMs) && now < sMs) {
+        document.documentElement.setAttribute("data-lifecycle", "upcoming");
         stTxt.textContent = "STATUS: PRE-EVENT";
-        stCorner.style.color = "#7dd3fc";
-        stDot.style.color = "#38bdf8";
+        stCorner.style.color = "var(--mode-accent)";
+        stDot.style.color = "var(--mode-accent)";
       } else if (!isNaN(eMs) && now < eMs) {
+        document.documentElement.setAttribute("data-lifecycle", "live");
         stTxt.textContent = "STATUS: LIVE NOW";
-        stCorner.style.color = "#4ade80";
-        stDot.style.color = "#22c55e";
+        stCorner.style.color = "#00e676";
+        stDot.style.color = "#00e676";
       } else if (!isNaN(stMs) && now < stMs) {
+        document.documentElement.setAttribute("data-lifecycle", "store");
         stTxt.textContent = "STATUS: STORE OPEN";
-        stCorner.style.color = "#fbbf24";
-        stDot.style.color = "#f59e0b";
+        stCorner.style.color = "var(--mode-accent)";
+        stDot.style.color = "var(--mode-accent)";
       } else {
+        document.documentElement.setAttribute("data-lifecycle", "concluded");
         stTxt.textContent = "STATUS: ARCHIVED";
-        stCorner.style.color = "#94a3b8";
-        stDot.style.color = "#64748b";
+        stCorner.style.color = "var(--mode-accent)";
+        stDot.style.color = "var(--mode-accent)";
       }
     }
 
@@ -1547,6 +1609,9 @@
       activeKey = cat;
       activeArchiveEntry = entry;
       isBriefCollapsed = false;
+      document.documentElement.classList.remove("wtr-brief-is-collapsed");
+      const calcBackBtn = document.getElementById("backToBriefFromCalcBtn");
+      if (calcBackBtn) calcBackBtn.style.display = "none";
       briefFrame.style.display = "block";
       const expBtn = document.getElementById("expandBriefBtn");
       if (expBtn) expBtn.textContent = "▲ COLLAPSE BRIEF";
@@ -1567,22 +1632,28 @@
       document.getElementById("schedEndTxt").textContent = "CONCLUDED";
       document.getElementById("schedStoreTxt").textContent = "CLOSED (PRIZE LIST VIEWABLE)";
       document.getElementById("openStandaloneBtn").href = entry.path;
+      const topPopArch = document.getElementById("topPopoutBriefBtn");
+      if (topPopArch) topPopArch.href = entry.path;
 
       const archBar = document.getElementById("archiveContextBar");
       const archName = document.getElementById("archiveContextName");
       const archCalc = document.getElementById("archiveCalcLink");
       archName.textContent = `${entry.label} (${entry.fileName})`;
       if (ev.calcMode) {
-        archCalc.href = `./event-calculator.html?mode=${encodeURIComponent(ev.calcMode)}&brief=${encodeURIComponent(entry.path)}`;
+        const calcHref = `./event-calculator.html?mode=${encodeURIComponent(ev.calcMode)}&brief=${encodeURIComponent(entry.path)}`;
+        archCalc.href = calcHref;
+        archCalc.onclick = (e) => openEmbeddedCalculator(ev.calcMode, entry.path, e);
         archCalc.style.display = "inline-block";
       } else {
+        archCalc.onclick = null;
         archCalc.style.display = "none";
       }
       archBar.classList.add("visible");
 
       updateTopLiveClockAndStatus();
       loadingBar.classList.add("active");
-      briefFrame.src = entry.path;
+      const sep = entry.path.includes("?") ? "&" : "?";
+      briefFrame.src = `${entry.path}${sep}embed=1`;
       updateViewportFrameHeight();
       document.title = `[-WTR-] ARCHIVE: ${entry.label} — Unified Event Briefs`;
     }
@@ -1594,6 +1665,9 @@
       activeKey = key;
       activeArchiveEntry = null;
       isBriefCollapsed = false;
+      document.documentElement.classList.remove("wtr-brief-is-collapsed");
+      const calcBackBtn = document.getElementById("backToBriefFromCalcBtn");
+      if (calcBackBtn) calcBackBtn.style.display = "none";
       briefFrame.style.display = "block";
       const expBtn = document.getElementById("expandBriefBtn");
       if (expBtn) expBtn.textContent = "▲ COLLAPSE BRIEF";
@@ -1618,6 +1692,8 @@
       document.getElementById("schedEndTxt").textContent = ev.end;
       document.getElementById("schedStoreTxt").textContent = ev.store;
       document.getElementById("openStandaloneBtn").href = ev.file;
+      const topPopEv = document.getElementById("topPopoutBriefBtn");
+      if (topPopEv) topPopEv.href = ev.file;
       updateTopLiveClockAndStatus();
       document.title = `[-WTR-] ${ev.prefix} ${ev.name} — Unified Event Briefs`;
 
@@ -1637,6 +1713,53 @@
           window.history.replaceState({}, "", url.toString());
         } catch (e) {}
       }
+    }
+
+    let prevBriefBeforeCalc = null;
+
+    function openEmbeddedCalculator(mode, briefPath, evt) {
+      if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+      closeAllArchiveMenus();
+      prevBriefBeforeCalc = {
+        key: activeKey,
+        archiveEntry: activeArchiveEntry
+      };
+      const ev = EVENT_BRIEFS[mode] || EVENT_BRIEFS[activeKey] || EVENT_BRIEFS.skirmish;
+      isBriefCollapsed = false;
+      document.documentElement.classList.remove("wtr-brief-is-collapsed");
+      document.documentElement.setAttribute("data-event-mode", ev.key);
+      const backBtn = document.getElementById("backToBriefFromCalcBtn");
+      if (backBtn) {
+        const backLbl = prevBriefBeforeCalc.archiveEntry
+          ? "◂ BACK TO ARCHIVE"
+          : `◂ BACK TO ${(EVENT_BRIEFS[prevBriefBeforeCalc.key]?.label || "BRIEF")}`;
+        backBtn.textContent = backLbl;
+        backBtn.style.display = "inline-flex";
+      }
+      document.getElementById("topClassCenter").textContent = `UNCLASSIFIED // ${ev.label} XP CALCULATOR`;
+      const qs = `?mode=${encodeURIComponent(mode)}${briefPath ? "&brief=" + encodeURIComponent(briefPath) : ""}`;
+      const standaloneUrl = `./event-calculator.html${qs}`;
+      document.getElementById("openStandaloneBtn").href = standaloneUrl;
+      const topPop = document.getElementById("topPopoutBriefBtn");
+      if (topPop) topPop.href = standaloneUrl;
+      loadingBar.classList.add("active");
+      briefFrame.style.display = "block";
+      briefFrame.style.minHeight = "";
+      briefFrame.src = `${standaloneUrl}&embed=1`;
+      updateViewportFrameHeight();
+    }
+
+    function returnFromEmbeddedCalculator() {
+      const backBtn = document.getElementById("backToBriefFromCalcBtn");
+      if (backBtn) backBtn.style.display = "none";
+      if (prevBriefBeforeCalc && prevBriefBeforeCalc.archiveEntry) {
+        const list = archivedByEvent[prevBriefBeforeCalc.key] || [];
+        const idx = list.findIndex(x => x.path === prevBriefBeforeCalc.archiveEntry.path);
+        if (idx >= 0) { openArchivedBrief(prevBriefBeforeCalc.key, idx); return; }
+      }
+      const targetKey = (prevBriefBeforeCalc && prevBriefBeforeCalc.key) || activeKey || "calendar";
+      prevBriefBeforeCalc = null;
+      switchBrief(targetKey, true);
     }
 
     function showToast(msg) {
