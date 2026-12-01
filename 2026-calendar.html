@@ -1676,11 +1676,11 @@
     }
     .wtr-montage-grid {
       display: grid;
-      grid-template-columns: repeat(2, 86px);
-      gap: 6px;
+      grid-template-columns: repeat(2, 118px);
+      gap: 8px;
     }
-    @media (max-width: 1260px) {
-      .wtr-montage-grid { grid-template-columns: repeat(1, 86px); }
+    @media (max-width: 1320px) {
+      .wtr-montage-grid { grid-template-columns: repeat(1, 118px); }
     }
     @media (max-width: 1080px) {
       html.wtr-cal-embed .wtr-montage-wing { display: none !important; }
@@ -1691,63 +1691,47 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      width: 86px;
-      height: 98px;
+      width: 118px;
+      height: auto;
       border-radius: 6px;
       overflow: hidden;
-      background: #08111c;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #040910;
+      border: 1px solid rgba(56, 189, 248, 0.4);
       text-decoration: none;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       cursor: pointer;
     }
-    .wtr-m-tile.is-updated { border-color: rgba(250, 204, 21, 0.45); }
     .wtr-m-tile:hover {
-      transform: translateY(-2px) scale(1.04);
+      transform: translateY(-2px) scale(1.03);
       border-color: #38bdf8;
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
       z-index: 5;
     }
     .wtr-m-tile img {
       width: 100%;
-      height: 72px;
-      object-fit: cover;
-      object-position: center top;
+      height: 106px;
+      object-fit: contain;
+      object-position: center center;
       display: block;
       background: #040910;
-    }
-    .wtr-m-badge {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      font-family: "Courier New", Consolas, monospace;
-      font-size: 8px;
-      font-weight: 900;
-      padding: 1px 4px;
-      border-radius: 3px;
-      background: rgba(0, 191, 99, 0.92);
-      color: #02120a;
-      letter-spacing: 0.4px;
-    }
-    .wtr-m-tile.is-updated .wtr-m-badge {
-      background: rgba(250, 204, 21, 0.92);
-      color: #1a1202;
+      padding: 2px;
     }
     .wtr-m-name {
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 3px;
+      padding: 5px 4px;
+      min-height: 24px;
       font-family: "Courier New", Consolas, monospace;
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
-      color: #e2e8f0;
+      line-height: 1.15;
+      color: #f1f5f9;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      background: rgba(5, 10, 18, 0.95);
+      white-space: normal;
+      word-break: break-word;
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      background: #050b14;
     }
 
     /* Floating Hover Preview Pod */
@@ -1826,7 +1810,7 @@
         document.body.appendChild(pod);
 
         // All Jan-Dec 2026 MASTER_DB units baked in (58 units across all 12 months + live sheet sync)
-        var masterUnits = [{"name":"ACHILLES","cls":"HERO","faction":"Corpus","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/fa56f061316549.jpeg"},{"name":"ARGUS","cls":"SOLDIER","faction":"Equinox","release":"Nov 2026","months":["NOV","DEC"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM\u0026usp=drive_fs"},{"name":"ARIKI TOA","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"Ariki Toa.pnghttps://drive.google.com/file/d/1iTreVMCGOtUjz5ZX9gsBY5tuPPJCFVRd/view?usp=drive_link"},{"name":"ATLAS","cls":"HERO","faction":"Equinox","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/a369281a-f9ce-4639-8bfa-137ce66d0f24"},{"name":"BANSHEE","cls":"SOLDIER","faction":"Legendary","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/c5a5325a500d99.jpeg"},{"name":"BARON ANANSI","cls":"UNIQUE","faction":"Factionless","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1IeiWIeOPklUtnxQYOSO5cT7C5Cm5lbEr\u0026usp=drive_fs"},{"name":"BROADSIDE","cls":"SOLDIER","faction":"Rangers","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/dd1b0170-7624-4ff7-b459-50c6ba041b5c"},{"name":"BURR","cls":"HERO","faction":"Sentinels","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/64e156e0-44c3-4683-a79b-5f3680bfe597"},{"name":"CASTOR \u0026 POLLUX","cls":"HERO","faction":"Sentinels","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/510e6042-0ed9-4123-80e5-5251ff006b75"},{"name":"COALHEART","cls":"SOLDIER","faction":"Rangers","release":"Dec 2026","months":["DEC"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324"},{"name":"DIXON","cls":"HERO","faction":"Equinox","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1hgov7velVyk5oxiD7aRr9JjzCgyHD2YT\u0026usp=drive_fs"},{"name":"DUTCH","cls":"UNIQUE","faction":"Factionless","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/f536bb5d852111.jpeg"},{"name":"DYAD \u0026 TWIN","cls":"SOLDIER","faction":"Sentinels","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/af1738c0-be86-4198-a17c-a8171783c5ad"},{"name":"EIDOLON","cls":"SOLDIER","faction":"Corpus","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/e5d1e553-19c4-4016-89fb-0591830a3d13"},{"name":"ESCORT","cls":"SOLDIER","faction":"Legendary","release":"Nov 2026","months":["NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/0aed0973-d025-449e-a26c-07c4adb44680"},{"name":"FERNANDO TORRES","cls":"CONTRACTOR","faction":"Operations","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1Uv3xqeOD5jqsterItGMAf9lNPVwxV9QV/view?usp=drive_link"},{"name":"GUNSLINGER","cls":"MERCENARY","faction":"None","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/3a726310-8c29-4fef-bcef-6cc633f6fc98"},{"name":"HOLOSIGHT","cls":"WARLORD","faction":"LEGENDARY","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d3712b9a-8d96-416d-9bd1-35e71052f1f4"},{"name":"IGNACIO DIAZ","cls":"CONTRACTOR","faction":"Requisitions","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1dN_bhK7z3mrwyalFIYxaQxOQbKvCRYog/view?usp=drive_link"},{"name":"IRONSIDE","cls":"SOLDIER","faction":"Rangers","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1am_ZlgzYseukrz2CCeEVzMC0161lIBSi/view?usp=drive_link"},{"name":"JOHNNY BONES","cls":"CONTRACTOR","faction":"R + D","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/160kV8L7Fwnsy5FEIxPkKwunnpKmuMtIw/view?usp=drive_link"},{"name":"JUGGERNAUT","cls":"UNIQUE","faction":"Legendary","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/e2aec0ad-99ab-4a02-b9cd-9a26feaf58fb"},{"name":"LANDLOCKE","cls":"UNIQUE","faction":"factionless","release":"Nov 2026","months":["NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/446d6ee4-d34d-4d77-83ef-975a2251408a"},{"name":"LUCIA VEGA","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1QOHU-B0LX-wVoYMTERao-if9EDh4ulOU/view?usp=drive_link"},{"name":"MAMA BURNS","cls":"HERO","faction":"Rangers","release":"Nov 2026","months":["NOV","DEC"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9794987a-9251-40f1-9ed4-6abc6d357cb1"},{"name":"MARSHAL","cls":"HERO","faction":"Rangers","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/441893b4-3c23-49e4-86c2-e190799271ae"},{"name":"MATCHLOCKE","cls":"UNIQUE","faction":"Factionless","release":"Nov 2026","months":["NOV"],"tag":"UPD","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/0d37384d-dcd6-450f-96b8-ebacad5632ab"},{"name":"MEDJAI","cls":"HERO","faction":"Equinox","release":"Feb 2026","months":["FEB"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1JbB549HexYbUY9rYDILyXt5JHYBEIohi/view?usp=drive_link"},{"name":"MIDWAY","cls":"HERO","faction":"Rangers","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/844da033-e6f1-4bdb-a6cc-e7360868365f"},{"name":"MR. BRAINES","cls":"MERCENARY","faction":"None","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=102bI0Iu6AXPnymQjjiMsQOKQG3y5Itvc\u0026usp=drive_fs"},{"name":"MYRMIDON","cls":"SOLDIER","faction":"Corpus","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/ecd813db7cc0ac.jpeg"},{"name":"NOMAD UNIT","cls":"SOLDIER","faction":"Equinox","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1x1Z5LCh2IpjQqxhqLaSZgiZOX2aQQOVq/view?usp=drive_link"},{"name":"NORA MALIK","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1dPjETtuX2ZJ0BOB2sZnlYzTviCrMtHCB\u0026usp=drive_fs"},{"name":"ONYMITE","cls":"WARLORD","faction":"Legendary","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1yw_7JUsGDkzdfHYG1GIGyL2YQsbtFZM0/view?usp=drive_link"},{"name":"QUARTERMASTER","cls":"MERCENARY","faction":"None","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/fe07c9c4-0c0b-485a-8351-7dd7b37c8f95"},{"name":"RECRUITER","cls":"UNIQUE","faction":"Factionless","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1yjK9mIWXzXT7wn_tiaq6Qxr8a_2-TyDx\u0026usp=drive_fs"},{"name":"RHINO","cls":"SOLDIER","faction":"LEGENDARY","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/c8bf4986-66ff-4869-a0f5-52b71995e4a3"},{"name":"ROLLER","cls":"WARLORD","faction":"Legendary","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/7b26f5f1-0763-42dd-9b81-bcb519694a94"},{"name":"SLY HIGGINS","cls":"CONTRACTOR","faction":"Requisitions","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1kTf1qoadj2yMSGwx8tSdtqX3FwEoRK0i/view?usp=drive_link"},{"name":"SOLDIER DRONE","cls":"SOLDIER","faction":"Legendary","release":"Feb 2026","months":["FEB"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1xtu1B_F7Q3ez2P_nCHaJBdSXSTyYknW1/view?usp=drive_link"},{"name":"STORMWAIL","cls":"WARLORD","faction":"Legendary","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d1f7e701-9197-4518-9caa-82faa7a43d4a"},{"name":"VALIANT MKII","cls":"SOLDIER","faction":"Sentinels","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1PWzmFORWu8dT1SNBfmLApOudEjgmpRQ_/view?usp=drive_link"},{"name":"VEGA","cls":"WARLORD","faction":"Legendary","release":"May 2026","months":["MAY"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1BDv_M-84EVAMPCIz05Wcn-BZEEstFI1m/view?usp=drive_link"},{"name":"VIPER","cls":"SOLDIER","faction":"Legendary","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1BE_pXqFhty0qRhsExuOBlOtpqmKaIhkT/view?usp=drive_link"},{"name":"VOIDHAMMER","cls":"SOLDIER","faction":"Equinox","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/11YqkrzZ2_OeE5g2tP2ADyadBpXKPpGvr/view?usp=drive_link"},{"name":"WANDERER KABUTO","cls":"UNIQUE","faction":"Factionless","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/ab606075-c34e-4c6b-9429-cc95d75e5ecf"},{"name":"ZAKIA KAZMI","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1SiMzcH6X-AxuUigt9iYs7_VTnTNw1pME\u0026usp=drive_fs"},{"name":"BRUTE","cls":"KANE\u0027S FORCES","faction":"KANE\u0027S FORCES","release":"Oct 2026","months":["OCT"],"tag":"FOE","prio":2,"img":"https://drive.google.com/file/d/1D0pov0FFLHSpiYnwTGhWxVWxTUSymFHk/view?usp=drive_link"},{"name":"CATAPULT","cls":"KANE\u0027S FORCES","faction":"KANE\u0027S FORCES","release":"Oct 2026","months":["OCT"],"tag":"FOE","prio":2,"img":"https://drive.google.com/file/d/1LCen26LoH7zWQ7-VUPcOUJExYwdGt_Fy/view?usp=drive_link"},{"name":"DROSSELMEYER","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"Dec 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/24614bfc-2e35-4668-b7a1-6169f9fce29d-t.jpg"},{"name":"FLAME","cls":"KANE\u0027S FORCES","faction":"KANE\u0027S FORCES","release":"Oct 2026","months":["OCT"],"tag":"FOE","prio":2,"img":"https://drive.google.com/file/d/1B9WtFikX7wd3CEH3Yr_aZfJCFI6CgL56/view?usp=drive_link"},{"name":"FRITZ","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"Dec 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/dcdaee08-1906-4ad8-a5b7-5bc958ec1bb8-t.jpg"},{"name":"HOFFMAN","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"Dec 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/59fe41db-3faa-45c4-a783-52f1c4f25777-t.jpg"},{"name":"KRAMPUS","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"DEC 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://drive.google.com/file/d/1b8YvhYPwvQRVivfZJ7NPW0C_3B4ds2D5/view?usp=drive_link"},{"name":"ONYX BARON","cls":"ONYX","faction":"ONYX","release":"Nov 2026","months":["NOV"],"tag":"FOE","prio":2,"img":"https://drive.google.com/open?id=1cbC_TAlHA1Y4PK-5vGMNmOQRg7_PDyM9\u0026usp=drive_fs"},{"name":"ROCKETEER","cls":"KANE\u0027S FORCES","faction":"KANE\u0027S FORCES","release":"Oct 2026","months":["OCT"],"tag":"FOE","prio":2,"img":"https://drive.google.com/file/d/125-W5N6weTfgWEcFqml7grPtuqNbaXWp/view?usp=drive_link"},{"name":"TIMBERCART","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"Dec 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/84fb53cf-5301-4fe6-bdb1-2087058aa939"},{"name":"TOYMAKER","cls":"WINTERFORCE","faction":"WINTERFORCE","release":"Dec 2026","months":["DEC"],"tag":"FOE","prio":2,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/6a405ee5-b208-4d3d-a6af-fe50fb127bd6"}];
+        var masterUnits = [{"name":"ACHILLES","cls":"HERO","faction":"Corpus","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/fa56f061316549.jpeg"},{"name":"ARGUS","cls":"SOLDIER","faction":"Equinox","release":"Nov 2026","months":["NOV","DEC"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM\u0026usp=drive_fs"},{"name":"ARIKI TOA","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"Ariki Toa.pnghttps://drive.google.com/file/d/1iTreVMCGOtUjz5ZX9gsBY5tuPPJCFVRd/view?usp=drive_link"},{"name":"ATLAS","cls":"HERO","faction":"Equinox","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/a369281a-f9ce-4639-8bfa-137ce66d0f24"},{"name":"BANSHEE","cls":"SOLDIER","faction":"Legendary","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/c5a5325a500d99.jpeg"},{"name":"BARON ANANSI","cls":"UNIQUE","faction":"Factionless","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1IeiWIeOPklUtnxQYOSO5cT7C5Cm5lbEr\u0026usp=drive_fs"},{"name":"BROADSIDE","cls":"SOLDIER","faction":"Rangers","release":"Aug 2026","months":["AUG"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/dd1b0170-7624-4ff7-b459-50c6ba041b5c"},{"name":"BURR","cls":"HERO","faction":"Sentinels","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/64e156e0-44c3-4683-a79b-5f3680bfe597"},{"name":"CASTOR \u0026 POLLUX","cls":"HERO","faction":"Sentinels","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/510e6042-0ed9-4123-80e5-5251ff006b75"},{"name":"COALHEART","cls":"SOLDIER","faction":"Rangers","release":"Dec 2026","months":["DEC"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324"},{"name":"DIXON","cls":"HERO","faction":"Equinox","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1hgov7velVyk5oxiD7aRr9JjzCgyHD2YT\u0026usp=drive_fs"},{"name":"DUTCH","cls":"UNIQUE","faction":"Factionless","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/f536bb5d852111.jpeg"},{"name":"DYAD \u0026 TWIN","cls":"SOLDIER","faction":"Sentinels","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/af1738c0-be86-4198-a17c-a8171783c5ad"},{"name":"EIDOLON","cls":"SOLDIER","faction":"Corpus","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/e5d1e553-19c4-4016-89fb-0591830a3d13"},{"name":"ESCORT","cls":"SOLDIER","faction":"Legendary","release":"Nov 2026","months":["NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/0aed0973-d025-449e-a26c-07c4adb44680"},{"name":"FERNANDO TORRES","cls":"CONTRACTOR","faction":"Operations","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1Uv3xqeOD5jqsterItGMAf9lNPVwxV9QV/view?usp=drive_link"},{"name":"GUNSLINGER","cls":"MERCENARY","faction":"None","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/3a726310-8c29-4fef-bcef-6cc633f6fc98"},{"name":"HOLOSIGHT","cls":"WARLORD","faction":"LEGENDARY","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d3712b9a-8d96-416d-9bd1-35e71052f1f4"},{"name":"IGNACIO DIAZ","cls":"CONTRACTOR","faction":"Requisitions","release":"Jan 2026","months":["JAN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1dN_bhK7z3mrwyalFIYxaQxOQbKvCRYog/view?usp=drive_link"},{"name":"IRONSIDE","cls":"SOLDIER","faction":"Rangers","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1am_ZlgzYseukrz2CCeEVzMC0161lIBSi/view?usp=drive_link"},{"name":"JOHNNY BONES","cls":"CONTRACTOR","faction":"R + D","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/160kV8L7Fwnsy5FEIxPkKwunnpKmuMtIw/view?usp=drive_link"},{"name":"JUGGERNAUT","cls":"UNIQUE","faction":"Legendary","release":"Oct 2026","months":["OCT","NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/e2aec0ad-99ab-4a02-b9cd-9a26feaf58fb"},{"name":"LANDLOCKE","cls":"UNIQUE","faction":"factionless","release":"Nov 2026","months":["NOV"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/446d6ee4-d34d-4d77-83ef-975a2251408a"},{"name":"LUCIA VEGA","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1QOHU-B0LX-wVoYMTERao-if9EDh4ulOU/view?usp=drive_link"},{"name":"MAMA BURNS","cls":"HERO","faction":"Rangers","release":"Nov 2026","months":["NOV","DEC"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9794987a-9251-40f1-9ed4-6abc6d357cb1"},{"name":"MARSHAL","cls":"HERO","faction":"Rangers","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/441893b4-3c23-49e4-86c2-e190799271ae"},{"name":"MEDJAI","cls":"HERO","faction":"Equinox","release":"Feb 2026","months":["FEB"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1JbB549HexYbUY9rYDILyXt5JHYBEIohi/view?usp=drive_link"},{"name":"MIDWAY","cls":"HERO","faction":"Rangers","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/844da033-e6f1-4bdb-a6cc-e7360868365f"},{"name":"MR. BRAINES","cls":"MERCENARY","faction":"None","release":"Oct 2026","months":["OCT"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=102bI0Iu6AXPnymQjjiMsQOKQG3y5Itvc\u0026usp=drive_fs"},{"name":"MYRMIDON","cls":"SOLDIER","faction":"Corpus","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://share1.cloudhq-mkt3.net/ecd813db7cc0ac.jpeg"},{"name":"NOMAD UNIT","cls":"SOLDIER","faction":"Equinox","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1x1Z5LCh2IpjQqxhqLaSZgiZOX2aQQOVq/view?usp=drive_link"},{"name":"NORA MALIK","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1dPjETtuX2ZJ0BOB2sZnlYzTviCrMtHCB\u0026usp=drive_fs"},{"name":"ONYMITE","cls":"WARLORD","faction":"Legendary","release":"Mar 2026","months":["MAR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1yw_7JUsGDkzdfHYG1GIGyL2YQsbtFZM0/view?usp=drive_link"},{"name":"QUARTERMASTER","cls":"MERCENARY","faction":"None","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/fe07c9c4-0c0b-485a-8351-7dd7b37c8f95"},{"name":"RECRUITER","cls":"UNIQUE","faction":"Factionless","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1yjK9mIWXzXT7wn_tiaq6Qxr8a_2-TyDx\u0026usp=drive_fs"},{"name":"RHINO","cls":"SOLDIER","faction":"LEGENDARY","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/c8bf4986-66ff-4869-a0f5-52b71995e4a3"},{"name":"ROLLER","cls":"WARLORD","faction":"Legendary","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/7b26f5f1-0763-42dd-9b81-bcb519694a94"},{"name":"SLY HIGGINS","cls":"CONTRACTOR","faction":"Requisitions","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1kTf1qoadj2yMSGwx8tSdtqX3FwEoRK0i/view?usp=drive_link"},{"name":"SOLDIER DRONE","cls":"SOLDIER","faction":"Legendary","release":"Feb 2026","months":["FEB"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1xtu1B_F7Q3ez2P_nCHaJBdSXSTyYknW1/view?usp=drive_link"},{"name":"STORMWAIL","cls":"WARLORD","faction":"Legendary","release":"Sep 2026","months":["SEP"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d1f7e701-9197-4518-9caa-82faa7a43d4a"},{"name":"VALIANT MKII","cls":"SOLDIER","faction":"Sentinels","release":"Jun 2026","months":["JUN"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1PWzmFORWu8dT1SNBfmLApOudEjgmpRQ_/view?usp=drive_link"},{"name":"VEGA","cls":"WARLORD","faction":"Legendary","release":"May 2026","months":["MAY"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1BDv_M-84EVAMPCIz05Wcn-BZEEstFI1m/view?usp=drive_link"},{"name":"VIPER","cls":"SOLDIER","faction":"Legendary","release":"Apr 2026","months":["APR"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/1BE_pXqFhty0qRhsExuOBlOtpqmKaIhkT/view?usp=drive_link"},{"name":"VOIDHAMMER","cls":"SOLDIER","faction":"Equinox","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/file/d/11YqkrzZ2_OeE5g2tP2ADyadBpXKPpGvr/view?usp=drive_link"},{"name":"WANDERER KABUTO","cls":"UNIQUE","faction":"Factionless","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/ab606075-c34e-4c6b-9429-cc95d75e5ecf"},{"name":"ZAKIA KAZMI","cls":"CONTRACTOR","faction":"Diplomacy","release":"Jul 2026","months":["JUL"],"tag":"NEW","prio":1,"img":"https://drive.google.com/open?id=1SiMzcH6X-AxuUigt9iYs7_VTnTNw1pME\u0026usp=drive_fs"}];
 
         function normImgUrl(u) {
           if (!u) return "./assets/images/wtr-logo.png";
@@ -1842,14 +1826,13 @@
           return raw.slice(0, 3); // NOV, DEC, OCT, JAN...
         }
 
-        function buildTile(u, activeMo) { var effTag = (u.release && u.release.toUpperCase().indexOf(activeMo) < 0 && u.tag === 'NEW') ? 'UPD' : effTag;
+        function buildTile(u, activeMo) {
           var a = document.createElement('a');
-          a.className = 'wtr-m-tile' + (effTag === 'UPD' ? ' is-updated' : '');
+          a.className = 'wtr-m-tile';
           a.href = './asset-briefs.html?unit=' + encodeURIComponent(u.name);
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.innerHTML = '<span class="wtr-m-badge">' + effTag + '</span>'
-            + '<img src="' + normImgUrl(u.img) + '" alt="' + u.name + '" onerror="this.src=\'./assets/images/wtr-logo.png\'">'
+          a.innerHTML = '<img src="' + normImgUrl(u.img) + '" alt="' + u.name + '" onerror="this.src=\'./assets/images/wtr-logo.png\'">'
             + '<span class="wtr-m-name">' + u.name + '</span>';
           a.addEventListener('mouseenter', function(ev){
             document.getElementById('wtrPodImg').src = normImgUrl(u.img);
@@ -1866,22 +1849,33 @@
           return a;
         }
 
+        function isNewPlayerAsset(u) {
+          if (!u) return false;
+          var tag = String(u.tag || '').toUpperCase();
+          if (tag === 'FOE' || tag === 'HOSTILE' || tag === 'UPD') return false;
+          var chk = (String(u.cls || '') + ' ' + String(u.faction || '') + ' ' + String(u.release || '')).toUpperCase();
+          if (/HOSTILE|FOE|ENEMY|WINTERFORCE|KANE|ONYX|NPC|BOSS|UPD|REV|REFIT/.test(chk)) return false;
+          return true;
+        }
+
         function renderMonthlyMontage() {
           var mo = getActiveMonthPrefix();
+          var activeYr = String((typeof calState !== 'undefined' && calState && calState.calYear) ? calState.calYear : 2026);
           var matched = masterUnits.filter(function(u){
-            if (Array.isArray(u.months) && u.months.indexOf(mo) >= 0) return true;
+            if (!isNewPlayerAsset(u)) return false;
             var rel = String(u.release || '').toUpperCase();
-            return rel.indexOf(mo) >= 0 && rel.indexOf('2026') >= 0;
+            if (activeYr === '2026' && Array.isArray(u.months) && u.months.indexOf(mo) >= 0) return true;
+            return rel.indexOf(mo) >= 0 && rel.indexOf(activeYr) >= 0;
           });
           // Fill LEFT wing first (up to 4 tiles), then flow remaining tiles over to RIGHT wing!
           var leftList = matched.slice(0, 4);
           var rightList = matched.slice(4, 8);
 
           leftWing.innerHTML = leftList.length
-            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' NEW &amp; UPDATED (' + matched.length + ')</div><div class="wtr-montage-grid" id="wtrMLGrid"></div>'
+            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' NEW ASSETS (' + matched.length + ')</div><div class="wtr-montage-grid" id="wtrMLGrid"></div>'
             : '';
           rightWing.innerHTML = rightList.length
-            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' ROSTER INTEL</div><div class="wtr-montage-grid" id="wtrMRGrid"></div>'
+            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' NEW ASSETS</div><div class="wtr-montage-grid" id="wtrMRGrid"></div>'
             : '';
 
           var lg = document.getElementById('wtrMLGrid');
@@ -1910,6 +1904,10 @@
               var nm = getV(iName);
               var rel = getV(iRel);
               if (!nm || !rel || rel.indexOf('2026') < 0) return;
+              var clsVal = getV(iCls);
+              var facVal = getV(iFac);
+              if (/HOSTILE|FOE|ENEMY|WINTERFORCE|KANE|ONYX|NPC|BOSS/i.test(clsVal + ' ' + facVal)) return;
+              if (/UPD|REV|REFIT/i.test(rel)) return;
               var img = getV(iImg);
               var key = nm.toUpperCase();
               var prev = byName[key];
@@ -2240,7 +2238,7 @@
 
     <!-- Zone 1: Left Stack ("2026 CALENDAR" Above Larger 96px WTR Emblem) -->
     <div class="header-left-brand">
-      <div class="calendar-left-year-title" id="displayAnnualTopTitle" onclick="toggleCalendarArchiveCollapse()" title="Click to Collapse / Expand Calendar">2026 CALENDAR</div>
+      <div class="calendar-left-year-title" id="displayAnnualTopTitle" onclick="toggleCalendarArchiveCollapse()" title="Click to Collapse / Expand Calendar">EVENT CALENDAR</div>
       <a class="wtr-logo-ring" id="wtrHomeLogoLink" href="https://highanxiety-labs.github.io/watchtower-data-hub/" target="_blank" rel="noopener noreferrer" title="Return to [-WTR-] Data Hub Home">
         <img id="displayWtrLogoImg" src="./assets/images/wtr-logo.png" alt="[-WTR-] Emblem" class="wtr-logo-img">
       </a>
@@ -3011,12 +3009,12 @@
   }
 
   const defaultCalendarState = {
-    "savedAt":  1796160000000,
+    "savedAt":  1796165000000,
     "startCollapsedArchive":  false,
     "archiveCutoff":  "2027-01-01",
     "calYear":  2026,
     "calMonth":  12,
-    "annualTopTitle":  "2026 CALENDAR",
+    "annualTopTitle":  "EVENT CALENDAR",
     "headerPrefix":  "[-WTR-] DATA HUB",
     "subTag":  "Strategic Deployment Grid",
     "mainTitle":  "DECEMBER 2026",
@@ -9048,15 +9046,52 @@
   }
 
   /* ==================== 12-MONTH VAULT SYNC & OUTER ARROW MONTH STEPPER ==================== */
+  function getVaultMonthKey(year, month) {
+    const y = parseInt(year, 10) || 2026;
+    const m = Math.min(12, Math.max(1, parseInt(month, 10) || 1));
+    if (y === 2026) return String(m);
+    return `${y}-${String(m).padStart(2, "0")}`;
+  }
+
+  function createJanuary2027Seed() {
+    const jan = createBlankMonthPayload(2027, 1);
+    const sk = (jan.legendItems || []).find(it => it.key === "skirmish1");
+    if (sk) {
+      sk.enabled = true;
+      sk.label = "Skirmish";
+      sk.startDate = "JAN 1, 2027";
+      sk.endDate = "JAN 5, 2027";
+      sk.storeDate = "JAN 6, 2027";
+    }
+    jan.daysData = {
+      "prev_27": { resource: "Iridium", events: [{ type: "warpath", text: "Warpath" }] },
+      "prev_28": { resource: "Medal/Adv", events: [{ type: "warpath", text: "Warpath" }] },
+      "prev_29": { resource: "Iridium", events: [{ type: "warpath", text: "Warpath" }] },
+      "prev_30": { resource: "Medal/Adv", events: [] },
+      "prev_31": { resource: "Iridium", events: [] },
+      "1": { resource: "Medal/Adv", events: [{ type: "skirmish1", text: "Skirmish" }] },
+      "2": { resource: "Iridium", events: [{ type: "skirmish1", text: "Skirmish" }] },
+      "3": { resource: "Iridium", events: [{ type: "skirmish1", text: "Skirmish" }] },
+      "4": { resource: "Medal/Adv", events: [{ type: "skirmish1", text: "Skirmish" }] },
+      "5": { resource: "Iridium", events: [{ type: "skirmish1", text: "Skirmish" }] },
+      "6": { resource: "Medal/Adv", events: [{ type: "skirmish1", text: "🛒 Store Closes", isStoreTail: true }] }
+    };
+    return jan;
+  }
+
   function ensureAnnualMonthsVault() {
     const yr = parseInt(calState.calYear, 10) || 2026;
     if (!calState.monthsVault || typeof calState.monthsVault !== "object") {
-      calState.monthsVault = buildInitialAnnualVault(yr);
+      calState.monthsVault = buildInitialAnnualVault(2026);
     }
     for (let m = 1; m <= 12; m++) {
-      if (!calState.monthsVault[String(m)]) {
-        calState.monthsVault[String(m)] = createBlankMonthPayload(yr, m);
+      const k = getVaultMonthKey(yr, m);
+      if (!calState.monthsVault[k]) {
+        calState.monthsVault[k] = (yr === 2027 && m === 1) ? createJanuary2027Seed() : createBlankMonthPayload(yr, m);
       }
+    }
+    if (!calState.monthsVault["2027-01"]) {
+      calState.monthsVault["2027-01"] = createJanuary2027Seed();
     }
     const decVault = calState.monthsVault["12"];
     if (decVault && Object.keys(decVault.daysData || {}).length === 0) {
@@ -9066,7 +9101,8 @@
 
   function saveActiveMonthIntoVault() {
     ensureAnnualMonthsVault();
-    const mKey = String(calState.calMonth || 11);
+    const yr = parseInt(calState.calYear, 10) || 2026;
+    const mKey = getVaultMonthKey(yr, calState.calMonth || 12);
     calState.monthsVault[mKey] = {
       mainTitle: calState.mainTitle,
       sourceUrl: calState.sourceUrl || "",
@@ -9076,9 +9112,10 @@
     };
   }
 
-  function isMonthPopulated(monthNum) {
+  function isMonthPopulated(monthNum, yearOverride) {
     ensureAnnualMonthsVault();
-    const mObj = calState.monthsVault[String(monthNum)];
+    const yr = parseInt(yearOverride || calState.calYear, 10) || 2026;
+    const mObj = calState.monthsVault[getVaultMonthKey(yr, monthNum)];
     if (!mObj) return false;
     if ((mObj.calImageUrl || "").trim() !== "") return true;
     const days = mObj.daysData || {};
@@ -9086,27 +9123,38 @@
   }
 
   function stepCalendarMonth(delta, fromLightbox = false) {
-    const curM = parseInt(calState.calMonth, 10) || 11;
-    const nextM = curM + delta;
-    if (nextM < 1 || nextM > 12) return;
+    const curY = parseInt(calState.calYear, 10) || 2026;
+    const curM = parseInt(calState.calMonth, 10) || 12;
+    let nextY = curY;
+    let nextM = curM + delta;
+    while (nextM > 12) { nextM -= 12; nextY += 1; }
+    while (nextM < 1)  { nextM += 12; nextY -= 1; }
+    if (nextY < 2025) return;
 
-    switchActiveCalendarMonth(nextM, false);
+    switchActiveCalendarMonth(nextM, false, nextY);
 
     if (fromLightbox) {
       syncLightboxModalToActiveMonth();
     }
   }
 
-  function switchActiveCalendarMonth(targetMonthNum, skipSaveCurrent = false) {
-    const nextM = Math.min(12, Math.max(1, parseInt(targetMonthNum, 10) || 11));
+  function switchActiveCalendarMonth(targetMonthNum, skipSaveCurrent = false, targetYearOverride = null) {
+    const nextM = Math.min(12, Math.max(1, parseInt(targetMonthNum, 10) || 12));
     if (!skipSaveCurrent) {
       saveActiveMonthIntoVault();
     }
+    if (targetYearOverride != null) {
+      calState.calYear = parseInt(targetYearOverride, 10) || calState.calYear || 2026;
+    }
     ensureAnnualMonthsVault();
 
-    calState.calMonth = nextM;
-    const targetData = calState.monthsVault[String(nextM)];
     const yr = parseInt(calState.calYear, 10) || 2026;
+    calState.calMonth = nextM;
+    const vKey = getVaultMonthKey(yr, nextM);
+    if (!calState.monthsVault[vKey]) {
+      calState.monthsVault[vKey] = (yr === 2027 && nextM === 1) ? createJanuary2027Seed() : createBlankMonthPayload(yr, nextM);
+    }
+    const targetData = calState.monthsVault[vKey];
 
     calState.mainTitle = targetData.mainTitle || `${MONTH_NAMES[nextM].toUpperCase()} ${yr}`;
     calState.sourceUrl = targetData.sourceUrl || "";
@@ -9178,7 +9226,7 @@
   function syncLightboxModalToActiveMonth() {
     const monthNum = parseInt(calState.calMonth, 10) || 11;
     ensureAnnualMonthsVault();
-    const mObj = calState.monthsVault[String(monthNum)] || {};
+    const mObj = calState.monthsVault[getVaultMonthKey(calState.calYear, monthNum)] || {};
     const imgUrl = formatImageUrl(mObj.calImageUrl || "");
 
     const titleEl = document.getElementById("calLightboxTitle");
@@ -9188,10 +9236,10 @@
     const nextBtn = document.getElementById("btnLightboxNext");
 
     if (titleEl) {
-      titleEl.textContent = `🖼️ ${calState.calYear} CALENDAR — ${MONTH_NAMES[monthNum].toUpperCase()} COMMAND POP-OUT`;
+      titleEl.textContent = `🖼️ EVENT CALENDAR — ${MONTH_NAMES[monthNum].toUpperCase()} ${calState.calYear} COMMAND POP-OUT`;
     }
-    if (prevBtn) prevBtn.disabled = (monthNum <= 1);
-    if (nextBtn) nextBtn.disabled = (monthNum >= 12);
+    if (prevBtn) prevBtn.disabled = ((parseInt(calState.calYear, 10) || 2026) <= 2025 && monthNum <= 1);
+    if (nextBtn) nextBtn.disabled = false;
 
     if (imgEl) {
       if (imgUrl) {
@@ -9603,8 +9651,8 @@
     if (adjMonth < 1) { adjMonth = 12; adjYear = year - 1; }
     if (adjMonth > 12) { adjMonth = 1; adjYear = year + 1; }
 
-    if (adjYear === year && adjMonth >= 1 && adjMonth <= 12) {
-      const adjVault = calState.monthsVault[String(adjMonth)];
+    if (adjMonth >= 1 && adjMonth <= 12) {
+      const adjVault = calState.monthsVault[getVaultMonthKey(adjYear, adjMonth)];
       if (adjVault && adjVault.daysData && adjVault.daysData[String(dayNum)]) {
         const adjDay = adjVault.daysData[String(dayNum)];
         if (Array.isArray(adjDay.events) && adjDay.events.length > 0) {
@@ -10302,7 +10350,7 @@
   function handleMonthYearChange() {
     const y = parseInt(document.getElementById("cfgCalYear")?.value, 10) || 2026;
     calState.calYear = y;
-    calState.annualTopTitle = `${y} CALENDAR`;
+    calState.annualTopTitle = "EVENT CALENDAR";
     const topInp = document.getElementById("cfgAnnualTopTitle");
     if (topInp) topInp.value = calState.annualTopTitle;
     switchActiveCalendarMonth(calState.calMonth || 11, false);
@@ -10657,7 +10705,7 @@
 
     const mIdx = Math.min(12, Math.max(1, parseInt(calState.calMonth, 10) || 11));
     setTxt("displayAnnualTopTitle", (calState.annualTopTitle || `${calState.calYear || 2026} CALENDAR`).trim());
-    setTxt("displayActiveMonthTag", MONTH_NAMES[mIdx].toUpperCase());
+    setTxt("displayActiveMonthTag", `${MONTH_NAMES[mIdx].toUpperCase()} ${calState.calYear || 2026}`);
     setTxt("displayHeaderPrefix", calState.headerPrefix);
     setTxt("displaySubTag", calState.subTag);
     setTxt("displayRightStamp", calState.rightStamp);
@@ -10666,13 +10714,18 @@
 
     const prevBtn = document.getElementById("btnStepPrevMonth");
     const nextBtn = document.getElementById("btnStepNextMonth");
+    const curYr = parseInt(calState.calYear, 10) || 2026;
+    const prevM = mIdx > 1 ? mIdx - 1 : 12;
+    const prevY = mIdx > 1 ? curYr : curYr - 1;
+    const nextM = mIdx < 12 ? mIdx + 1 : 1;
+    const nextY = mIdx < 12 ? curYr : curYr + 1;
     if (prevBtn) {
-      prevBtn.disabled = (mIdx <= 1);
-      prevBtn.title = mIdx > 1 ? `Previous: ${MONTH_NAMES[mIdx - 1]} ${calState.calYear}` : "Start of Calendar Year (Jan)";
+      prevBtn.disabled = (prevY < 2025);
+      prevBtn.title = `Previous: ${MONTH_NAMES[prevM]} ${prevY}`;
     }
     if (nextBtn) {
-      nextBtn.disabled = (mIdx >= 12);
-      nextBtn.title = mIdx < 12 ? `Next: ${MONTH_NAMES[mIdx + 1]} ${calState.calYear}` : "End of Calendar Year (Dec)";
+      nextBtn.disabled = false;
+      nextBtn.title = `Next: ${MONTH_NAMES[nextM]} ${nextY}`;
     }
 
     const logoImg = document.getElementById("displayWtrLogoImg");
