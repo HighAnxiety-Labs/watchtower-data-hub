@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<!-- WATCHTOWER TACTICAL EVENT BRIEF // NOV 2026 SECTOR BREACH (OFFICIAL RELEASE NOTES - KIXEYE FAQ #1070) -->
+<html lang="en">
+<head>
+  <!-- [-WTR-] Google Analytics 4 & Telemetry (G-XJ4S885L7Z / Property 397291260) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJ4S885L7Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XJ4S885L7Z');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>[-WTR-] Data Hub — NOV 2026 SECTOR BREACH Tactical Brief</title>
+  <!-- Open Graph / Discord / Social Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" id="metaOgTitle" content="[-WTR-] Data Hub — NOV 2026 SECTOR BREACH Tactical Brief">
+  <meta property="og:description" id="metaOgDesc" content="[-WTR-] WatchToweR Official Brief — November 2026 Sector Breach (Nov 20–24): New Legendary Escort Infantry, 3 Techs, General/Conqueror Tracks &amp; 6-Item Store Calculator.">
+  <meta property="og:image" id="metaOgImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" id="metaTwitterImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <script src="./directory-manifest.js"></script>
+  <script src="./wtr-view-mode.js?v=2.4"></script>
+  <script src="./wtr-social-share.js?v=1.2"></script>
+  <style>
+    :root {
+      --primary-color: #c77700;
+      --primary-bar-bg: #c77700;
+      --accent-green: #e08e1b;
+      --theme-glow: rgba(199, 119, 0, 0.28);
+      --border-dark: #3d250d;
+      --tab-top-border: #593512;
+      --corner-block-width: 280px;
+      --bg-dark: #070a0e;
+      --bg-panel: #10151c;
+      --bg-header: #0c1117;
+      --bg-inner: #0b1016;
+      --text-main: #dbe2ea;
+      --text-muted: #8b9bb0;
+      --text-gold: #d4af37;
+      --text-bright-gold: #ffd700;
+      --text-cyan: #2ea3d6;
+      --text-orange: #d96b16;
+      --text-red: #d9534f;
+      --wtr-green: #00e676;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 12px;
+      line-height: 1.5;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: clip;
+    }
+
+    .locked-top-hud {
+      flex-shrink: 0;
+      width: 100%;
+      background: #080c0a;
+      z-index: 20;
+      position: sticky;
+      top: 0;
+    }
+
+    body.sb-tabs-unlocked .locked-top-hud {
+      position: relative;
+      top: auto;
+    }
+
+    [id^="sec-"] {
+      scroll-margin-top: 96px;
+    }
+
+    body.sb-tabs-unlocked [id^="sec-"] {
+      scroll-margin-top: 14px;
+    }
+
+    .sb-rail-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 5px;
+    }
+
+    .sb-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.78);
+      color: #7dd3fc;
+      transition: all 0.14s ease;
+    }
+
+    .sb-lock-btn:hover {
+      background: #38bdf8;
+      color: #03111c;
+    }
+
+    .sb-lock-btn.is-unlocked {
+      background: rgba(255, 215, 0, 0.16);
+      border-color: rgba(255, 215, 0, 0.82);
+      color: #ffd700;
+    }
+
+    .sb-lock-btn.is-unlocked:hover {
+      background: #ffd700;
+      color: #05080d;
+    }
+
+    .bar-solid-label {
+      color: #ffffff;
+      text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px  2px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    .classification-bar {
+      position: relative;
+      background: var(--primary-bar-bg);
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      font-size: 13px;
+      padding: 6px calc(var(--corner-block-width) + 12px);
+      text-transform: uppercase;
+      font-family: "Arial Black", sans-serif;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      overflow: hidden;
+    }
+
+    .corner-block-4 {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--corner-block-width);
+      background: #080c0a;
+      color: #e2e8f0;
+      text-shadow: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Arial Black", sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .corner-top-left {
+      left: 0;
+      justify-content: flex-start;
+      padding: 0 22px 0 16px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner-top-left::before {
+      content: "■";
+      color: var(--accent-green);
+      font-size: 11px;
+    }
+
+    .corner-top-right {
+      right: 0;
+      justify-content: flex-end;
+      padding: 0 16px 0 22px;
+      border: none;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%);
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.55);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .corner-top-right:hover {
+      background: #141c18;
+      color: var(--text-bright-gold);
+    }
+
+    .corner-bottom-left {
+      left: 0;
+      justify-content: flex-start;
+      padding: 0 22px 0 16px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner-bottom-left::before {
+      content: "■";
+      color: var(--accent-green);
+      font-size: 11px;
+    }
+
+    .corner-bottom-left .clock-lbl {
+      color: var(--text-gold);
+      font-size: 11.5px;
+      letter-spacing: 1px;
+    }
+
+    .corner-bottom-left .dyn-clock-readout {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent-green);
+      letter-spacing: 1px;
+      text-transform: none;
+    }
+
+    .corner-bottom-right {
+      right: 0;
+      justify-content: flex-end;
+      padding: 0 16px 0 22px;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: var(--text-gold);
+      clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner-bottom-right::before {
+      content: "■";
+      color: var(--accent-green);
+      font-size: 11px;
+    }
+
+    .file-tabs-rail {
+      background: #080c0a;
+      padding: 8px 14px 0 14px;
+      border-bottom: 2px solid var(--primary-color);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .file-tabs-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .file-tab-btn {
+      position: relative;
+      background: linear-gradient(180deg, #151e26 0%, #0b1015 100%);
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 11px 5px 11px;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 100%, 0 100%);
+      border-top: 2px solid var(--tab-top-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .file-tab-btn:hover {
+      background: linear-gradient(180deg, #22303c 0%, #101820 100%);
+      color: #ffffff;
+    }
+
+    .file-tab-btn .tab-idx {
+      color: var(--accent-green);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .file-tab-btn .tab-lbl {
+      color: #cbd5e1;
+    }
+
+    .file-tab-btn.active-file-tab {
+      background: var(--primary-color);
+      color: #ffffff;
+      border-top-color: #fde68a;
+    }
+
+    .file-tab-btn.active-file-tab .tab-idx,
+    .file-tab-btn.active-file-tab .tab-lbl {
+      color: #ffffff;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    .file-tab-btn.calc-tab { border-top-color: var(--text-bright-gold); }
+    .file-tab-btn.calc-tab .tab-lbl { color: var(--text-bright-gold); }
+    .file-tab-btn.unit-tab { border-top-color: var(--wtr-green); }
+    .file-tab-btn.unit-tab .tab-lbl { color: #69f0ae; }
+
+    .discord-rail-btn {
+      margin-bottom: 4px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #6366f1;
+      background: rgba(88, 101, 242, 0.18);
+      color: #c7d2fe;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .discord-rail-btn:hover {
+      background: #5865f2;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(88, 101, 242, 0.45);
+    }
+
+    .event-header {
+      padding: 18px 24px;
+      background: var(--bg-header);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-left-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1 1 420px;
+      min-width: 280px;
+    }
+
+    .header-logo-link {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--border-dark) 0%, #0b1118 50%, var(--primary-color) 100%);
+      box-shadow: 0 0 16px var(--theme-glow), inset 0 0 8px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .header-logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #000;
+      position: relative;
+      z-index: 2;
+    }
+
+    .event-header-text { flex: 1; min-width: 0; }
+
+    .event-sub-tag {
+      font-size: clamp(11px, 1.25vw, 13px);
+      letter-spacing: 1.3px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .data-source-link {
+      color: var(--text-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--text-cyan);
+      font-weight: 900;
+    }
+
+    .data-source-link:hover { color: #7dd3fc; }
+
+    .event-main-title {
+      font-family: "Arial Black", sans-serif;
+      font-size: clamp(24px, 3.8vw, 35px);
+      color: var(--accent-green);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .event-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .event-meta-box {
+      flex: 0 0 auto;
+      background: #080d0b;
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--primary-color);
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 285px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.75);
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: monospace;
+      font-size: 12.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    /* ==================== COLLAPSIBLE BRIEF BODY ==================== */
+    .brief-body {
+      padding: 20px 24px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(180deg, #0e131a 0%, #0a0f15 100%);
+    }
+
+    .brief-card.is-collapsed .brief-body {
+      display: none;
+    }
+
+    .brief-section {
+      background: var(--bg-inner);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      scroll-margin-top: 90px;
+    }
+
+    .sec-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(199, 119, 0, 0.22) 0%, rgba(16, 21, 28, 0.96) 72%);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .sec-hdr-title {
+      font-family: "Arial Black", sans-serif;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      color: var(--text-bright-gold);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-hdr-badge {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: rgba(224, 142, 27, 0.16);
+      border: 1px solid rgba(224, 142, 27, 0.48);
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .sec-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* OVERVIEW BANNER + HIGHLIGHTS */
+    .official-banner-wrap {
+      width: 100%;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: #05080c;
+    }
+
+    .official-banner-wrap img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .intel-box {
+      background: #0d141d;
+      border: 1px solid #243242;
+      border-left: 3px solid var(--primary-color);
+      border-radius: 4px;
+      padding: 13px 15px;
+    }
+
+    .intel-box h3 {
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .intel-box p {
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .intel-box p:last-child { margin-bottom: 0; }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-list li {
+      padding: 5px 9px;
+      background: rgba(199, 119, 0, 0.08);
+      border: 1px solid rgba(199, 119, 0, 0.28);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "▸";
+      color: var(--text-bright-gold);
+      font-weight: 900;
+    }
+
+    /* NEW UNIT: LEGENDARY ESCORT */
+    .unit-showcase-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .unit-portrait-card {
+      background: #060a0f;
+      border: 1px solid rgba(224, 142, 27, 0.5);
+      border-radius: 5px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .unit-portrait-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .unit-portrait-cap {
+      padding: 8px 10px;
+      background: #171006;
+      border-top: 1px solid var(--border-dark);
+      font-family: "Arial Black", sans-serif;
+      font-size: 12px;
+      color: var(--text-bright-gold);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .unit-flavor {
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      border-left: 3px solid var(--primary-color);
+      padding: 8px 12px;
+      background: rgba(199, 119, 0, 0.08);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #0a1017;
+      border: 1px solid #24303e;
+    }
+
+    .stats-table tr { border-bottom: 1px solid #182330; }
+    .stats-table td { padding: 6px 10px; }
+    .stats-table td.k {
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11.5px;
+      font-family: monospace;
+      width: 48%;
+    }
+    .stats-table td.v {
+      color: #ffffff;
+      font-family: monospace;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .talents-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .talent-card {
+      background: #0d141d;
+      border: 1px solid #243242;
+      border-left: 3px solid var(--accent-green);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+
+    .talent-lvl {
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text-bright-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 5px;
+    }
+
+    .talent-card ul {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      color: #dbe2ea;
+    }
+
+    /* 3 TECH CARDS (Slot/Tag above Gold Tech Title) */
+    .tech-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tech-card {
+      background: #0d141d;
+      border: 1px solid var(--border-dark);
+      border-top: 3px solid var(--primary-color);
+      border-radius: 5px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tech-slot-tag {
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--wtr-green);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .tech-title {
+      font-family: "Arial Black", sans-serif;
+      font-size: 15px;
+      color: var(--text-bright-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 2px 0 6px 0;
+    }
+
+    .tech-effect {
+      font-size: 13.5px;
+      color: #dbe2ea;
+      line-height: 1.45;
+    }
+
+    .tech-specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(224, 142, 27, 0.3);
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .tech-spec-pill {
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(46, 163, 214, 0.14);
+      border: 1px solid rgba(46, 163, 214, 0.4);
+      color: #7dd3fc;
+      font-weight: 800;
+    }
+
+    .tech-spec-pill.xp {
+      background: rgba(255, 215, 0, 0.12);
+      border-color: rgba(255, 215, 0, 0.45);
+      color: var(--text-bright-gold);
+    }
+
+    /* TARGET TRACKS */
+    .tracks-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .track-card {
+      background: #0d141d;
+      border: 1px solid #243242;
+      border-top: 3px solid var(--text-cyan);
+      border-radius: 5px;
+      padding: 14px 16px;
+    }
+
+    .track-card.conqueror {
+      border-color: #593512;
+      border-top-color: var(--text-bright-gold);
+      background: linear-gradient(180deg, rgba(199, 119, 0, 0.12) 0%, #0d141d 60%);
+    }
+
+    .track-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .track-name {
+      font-family: "Arial Black", sans-serif;
+      font-size: 15px;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .track-total {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--wtr-green);
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.4);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .track-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .track-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 3px;
+    }
+
+    .track-row.bonus {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--text-bright-gold);
+      font-weight: 900;
+    }
+
+    /* INTERACTIVE STORE & CALCULATOR */
+    .store-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .store-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #0a1017;
+      border: 1px solid var(--border-dark);
+    }
+
+    .store-table th {
+      background: #1c1206;
+      color: var(--text-bright-gold);
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .store-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #182330;
+      vertical-align: middle;
+    }
+
+    .store-table td.num {
+      text-align: right;
+      font-family: monospace;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .store-qty-input {
+      width: 62px;
+      background: #05080c;
+      border: 1px solid #593512;
+      color: #ffffff;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .store-chk {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .calc-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .calc-kpi {
+      background: #0d141d;
+      border: 1px solid #243242;
+      border-radius: 5px;
+      padding: 10px 12px;
+      text-align: center;
+      font-family: monospace;
+    }
+
+    .calc-kpi-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .calc-kpi-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--wtr-green);
+      margin-top: 3px;
+    }
+
+    .calc-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .wtr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .wtr-btn-amber {
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+      color: #ffffff;
+      border-color: #fde68a;
+    }
+
+    .wtr-btn-amber:hover {
+      background: #f59e0b;
+      color: #05080c;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    }
+
+    .wtr-btn-outline {
+      background: #101822;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+
+    .wtr-btn-outline:hover {
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    /* BOTTOM ASSET BRIEF REFERENCE CARD (ESCORT IN MASTER_DB) */
+    .unit-ref-banner {
+      background: linear-gradient(135deg, #0b1f15 0%, #0d141d 55%, #1c1206 100%);
+      border: 1.5px solid var(--wtr-green);
+      border-left: 5px solid var(--wtr-green);
+      border-radius: 6px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(0, 230, 118, 0.12);
+    }
+
+    .unit-ref-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 360px;
+      min-width: 240px;
+    }
+
+    .unit-ref-thumb {
+      width: 68px;
+      height: 85px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1.5px solid var(--wtr-green);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .unit-ref-kicker {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--wtr-green);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .unit-ref-title {
+      font-family: "Arial Black", sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .unit-ref-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .unit-ref-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wtr-btn-green {
+      background: var(--wtr-green);
+      color: #03140a;
+      border-color: #b9f6ca;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.32);
+    }
+
+    .wtr-btn-green:hover {
+      background: #69f0ae;
+      transform: translateY(-1px);
+    }
+
+    /* BOTTOM BAR & ANIMATIONS */
+    .bottom-clock-bar-m1 {
+      position: relative;
+      background: var(--primary-bar-bg);
+      font-family: "Arial Black", sans-serif;
+      font-size: 12.5px;
+      padding: 6px calc(var(--corner-block-width) + 12px);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 38px;
+      border-top: 2px solid rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    @keyframes radarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.88); }
+    }
+
+    @keyframes barScanSweep {
+      0% { left: -35%; }
+      100% { left: 115%; }
+    }
+
+    .logo-radar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 260deg, var(--accent-green) 360deg);
+      animation: radarSpin 4s linear infinite;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .live-beacon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wtr-green);
+      box-shadow: 0 0 8px var(--wtr-green);
+      display: inline-block;
+      animation: beaconPulse 1.8s ease-in-out infinite;
+    }
+
+    .scanline-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+      transform: skewX(-25deg);
+      animation: barScanSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header-classified-watermark {
+      position: absolute;
+      right: 310px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-8deg);
+      font-family: "Arial Black", sans-serif;
+      font-size: 36px;
+      letter-spacing: 5px;
+      color: rgba(255, 255, 255, 0.025);
+      border: 3px solid rgba(255, 255, 255, 0.03);
+      padding: 2px 14px;
+      border-radius: 4px;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .wtr-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: none;
+      background: #0b2417;
+      border: 1.5px solid var(--wtr-green);
+      color: #d1fae5;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9);
+    }
+
+    .wtr-toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .header-classified-watermark { display: none; }
+      .classification-bar,
+      .bottom-clock-bar-m1 {
+        padding: 6px 8px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .corner-block-4 {
+        position: static;
+        width: auto;
+        padding: 4px 14px;
+      }
+      .unit-showcase-grid,
+      .overview-grid,
+      .tech-grid-3,
+      .tracks-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .calc-kpi-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .video-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .video-card {
+      background: rgba(12, 19, 27, 0.92);
+      border: 1px solid rgba(255, 140, 0, 0.28);
+      padding: 15px 16px;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .overview-3col {
+      display: grid;
+      grid-template-columns: minmax(240px, 290px) 1.15fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) {
+      .overview-3col { grid-template-columns: 1fr; }
+    }
+    .event-square-card {
+      background: radial-gradient(circle at 50% 42%, #291605 0%, #070504 100%);
+      border: 1.5px solid rgba(255, 140, 0, 0.55);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset 0 0 22px rgba(255, 140, 0, 0.14);
+    }
+    .event-square-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #040608;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .event-square-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .event-square-cap {
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--text-gold);
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+    .video-card h3 {
+      font-family: "Arial Black", sans-serif;
+      font-size: 14.5px;
+      color: var(--accent-green);
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .yt-match-count {
+      font-family: monospace;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .yt-match-count.has-videos {
+      color: var(--text-gold);
+      background: rgba(255, 215, 0, 0.14);
+      border-color: var(--text-gold);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
+    }
+    .yt-match-count:hover {
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+    .window-pill {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--text-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+    .video-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+    .video-btn {
+      display: inline-block;
+      background: #ff0000;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 15px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(255, 0, 0, 0.28);
+      transition: background-color 0.15s ease;
+    }
+    .video-btn:hover { background: #cc0000; }
+    .video-note {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+  </style>
+
+  <!-- WTR Unified Briefs Embed Slim Mode (?embed=1 hides duplicate top header in-page; full header kept in pop-out) -->
+  <style id="wtrBriefEmbedSlimCss">
+    html.wtr-brief-embed .classification-bar,
+    html.wtr-brief-embed header.event-header { display: none !important; }
+    html.wtr-brief-embed body { padding: 0 !important; }
+    html.wtr-brief-embed .report-card, html.wtr-brief-embed .brief-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border-left: none !important; border-right: none !important; border-radius: 0 !important; overflow: visible !important; }
+    html.wtr-brief-embed .locked-top-hud, html.wtr-brief-embed .file-tabs-rail { position: sticky !important; top: 0 !important; z-index: 70 !important; }
+    html.wtr-brief-embed body.tabs-unlocked .locked-top-hud, html.wtr-brief-embed body.tabs-unlocked .file-tabs-rail, html.wtr-brief-embed .tabs-unlocked .locked-top-hud, html.wtr-brief-embed .tabs-unlocked .file-tabs-rail { position: static !important; }
+    html.wtr-brief-embed img { height: auto; }
+    html.wtr-brief-embed #displayCalcJumpLink, html.wtr-brief-embed .side-rail-btn.gold, html.wtr-brief-embed .calc-link-btn, html.wtr-brief-embed a[href*='event-calculator.html'] { display: none !important; }
+  </style>
+  <script>
+    if(/(?:[?&])embed=1(?:&|$)/.test(window.location.search)){
+      document.documentElement.classList.add('wtr-brief-embed');
+      window.addEventListener('DOMContentLoaded', function(){
+        function clampNative(img){
+          if(!img || !img.naturalWidth || img.naturalWidth < 80) return;
+          if(img.classList.contains('header-logo-img')) return;
+          img.style.maxWidth = 'min(100%, ' + img.naturalWidth + 'px)';
+          if(!img.style.marginLeft && !img.style.marginRight){ img.style.marginInline = 'auto'; }
+        }
+        document.querySelectorAll('img').forEach(function(img){
+          if(img.complete){ clampNative(img); } else { img.addEventListener('load', function(){ clampNative(img); }); }
+        });
+      });
+    }
+  
+    // Swap bottom Clock & Status corners into the top classification bar (and move top corners to bottom)
+    window.addEventListener('DOMContentLoaded', function(){
+      function swapNodes(a, b){
+        if(!a || !b || a === b || !a.parentNode || !b.parentNode) return;
+        var pA = a.parentNode, nA = a.nextSibling;
+        var pB = b.parentNode, nB = b.nextSibling;
+        pA.insertBefore(b, nA);
+        pB.insertBefore(a, nB);
+      }
+      var tl = document.querySelector('.classification-bar .corner-top-left');
+      var tr = document.querySelector('.classification-bar .corner-top-right');
+      var bl = document.querySelector('.corner-bottom-left');
+      var br = document.querySelector('.corner-bottom-right');
+      swapNodes(tl, bl);
+      swapNodes(tr, br);
+    });
+  </script>
+
+  <!-- WTR Video Recon YouTube Red Tab & Below-Store Placement -->
+  <style id="wtrYoutubeReconStyle">
+    #tabBtnVideo, .file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video'] {
+      background: linear-gradient(135deg, #ff0000 0%, #c40000 100%) !important;
+      border-color: #ff4d4d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(255, 0, 0, 0.35) !important;
+      font-weight: 800 !important;
+    }
+    #tabBtnVideo:hover, .file-tab-btn[onclick*='sec-video']:hover, .file-tab-btn[href='#sec-video']:hover {
+      filter: brightness(1.14);
+      box-shadow: 0 0 16px rgba(255, 0, 0, 0.55) !important;
+    }
+    #tabBtnVideo .tab-idx, .file-tab-btn[onclick*='sec-video'] .tab-idx, .file-tab-btn[href='#sec-video'] .tab-idx {
+      color: rgba(255, 255, 255, 0.92) !important;
+      background: rgba(0, 0, 0, 0.28) !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var vid = document.getElementById('secVideoRecon') || document.getElementById('sec-video');
+      var store = document.getElementById('integratedStoreCalcSection') || document.getElementById('sec-store');
+      if (vid && store && store.parentNode) {
+        store.insertAdjacentElement('afterend', vid);
+      }
+    });
+  </script>
+
+  <!-- WTR Standardized Angled File-Folder Tab Rail & Exact Top-to-Bottom Tab Order -->
+  <style id="wtrUniformFolderTabs">
+    .file-tabs-rail {
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding: 8px 14px 0 14px !important;
+      background: #070d15 !important;
+      border-bottom: 2px solid rgba(0, 230, 118, 0.55) !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      display: flex !important;
+      align-items: flex-end !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+    }
+    .file-tab-btn, .so-tab-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 6px 13px 6px 11px !important;
+      border: none !important;
+      border-radius: 0 !important;
+      clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%) !important;
+      background: #101b29 !important;
+      color: #cbd5e1 !important;
+      font-family: 'Courier New', Consolas, monospace !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      line-height: 1.15 !important;
+      cursor: pointer !important;
+      transition: background 0.15s, color 0.15s, filter 0.15s !important;
+      margin-bottom: 0 !important;
+    }
+    .file-tab-btn:hover, .so-tab-btn:hover {
+      background: #1a2d44 !important;
+      color: #ffffff !important;
+    }
+    .file-tab-btn.active, .so-tab-btn.active {
+      background: #00bf63 !important;
+      color: #03110a !important;
+    }
+    .file-tab-btn .tab-idx {
+      font-size: 10px !important;
+      font-weight: 900 !important;
+      opacity: 0.78 !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .file-tab-btn.calc-tab, .file-tab-btn[href='#sec-store'], .file-tab-btn[onclick*='sec-store'] {
+      background: linear-gradient(135deg, #2d2308 0%, #1d1706 100%) !important;
+      color: #facc15 !important;
+    }
+    .file-tab-btn.calc-tab:hover, .file-tab-btn[href='#sec-store']:hover, .file-tab-btn[onclick*='sec-store']:hover {
+      background: #42330c !important;
+      color: #fef08a !important;
+    }
+    #tabBtnVideo, .file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video'] {
+      background: linear-gradient(135deg, #ff0000 0%, #c40000 100%) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    #tabBtnVideo:hover, .file-tab-btn[onclick*='sec-video']:hover, .file-tab-btn[href='#sec-video']:hover {
+      filter: brightness(1.16) !important;
+    }
+    .file-tabs-rail .wtr-sbtn, .file-tabs-rail .sb-lock-btn {
+      margin-bottom: 5px !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var vidTab = document.getElementById('tabBtnVideo') || document.querySelector(".file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video']");
+      var storeTab = document.getElementById('tabBtnStore') || document.querySelector(".file-tab-btn[onclick*='sec-store'], .file-tab-btn[href='#sec-store']");
+      if (vidTab && storeTab && storeTab.parentNode === vidTab.parentNode) {
+        storeTab.insertAdjacentElement('afterend', vidTab);
+      }
+      var group = document.querySelector('.file-tabs-group');
+      if (group) {
+        var tabs = Array.from(group.querySelectorAll('.file-tab-btn')).filter(function(el){ return el.style.display !== 'none'; });
+        tabs.forEach(function(tab, i){
+          var idxEl = tab.querySelector('.tab-idx');
+          if (idxEl) idxEl.textContent = String(i + 1).padStart(2, '0');
+        });
+      }
+    });
+  </script>
+
+  <!-- WTR Polish: Centered Section Tabs, Matching Bottom Bar, Single Title Bar When Embedded+Compressed -->
+  <style id="wtrFinalTabAndBarPolish">
+    .file-tabs-rail {
+      justify-content: space-between !important;
+      gap: 8px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      justify-content: flex-start !important;
+      margin-right: auto !important;
+    }
+    .file-tabs-rail > :last-child {
+      justify-content: flex-end !important;
+      margin-left: auto !important;
+    }
+    html.wtr-brief-embed .report-card.archive-collapsed header.event-header {
+      display: none !important;
+    }
+    .bottom-clock-bar-m1 {
+      background: #05080d !important;
+      border-top: 1px solid rgba(0, 230, 118, 0.45) !important;
+      padding: 0 !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      position: relative !important;
+    }
+    .bottom-clock-bar-m1 > :first-child { justify-self: start !important; }
+    .bottom-clock-bar-m1 > :last-child  { justify-self: end !important; }
+    .bottom-clock-bar-m1 .bar-solid-label { justify-self: center !important; }
+    .bottom-clock-bar-m1 .bar-solid-label {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      padding: 7px 28px !important;
+      white-space: nowrap !important;
+      margin: 0 auto !important;
+      text-align: center !important;
+      font-size: 11.5px !important;
+      letter-spacing: 1px !important;
+    }
+    .bottom-clock-bar-m1 .corner-block-4 {
+      background: transparent !important;
+      clip-path: none !important;
+      padding: 6px 14px !important;
+      white-space: nowrap !important;
+    }
+  </style>
+
+  <!-- WTR Standardized Bottom Bar -->
+  <style id="wtrStdBottomBarCss">
+    .wtr-std-bottom-bar {
+      background: #05080d !important;
+      border-top: 1px solid #b45309 !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      padding: 0 !important;
+      font-family: "Courier New", Consolas, monospace !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+    }
+    .wtr-sb-home {
+      justify-self: start !important;
+      padding: 7px 14px !important;
+      color: #facc15 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      transition: color 0.15s !important;
+    }
+    .wtr-sb-home:hover { color: #ffffff !important; }
+    .wtr-sb-center {
+      justify-self: center !important;
+      background: #b45309 !important;
+      color: #ffffff !important;
+      padding: 7px 28px !important;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+    }
+    .wtr-sb-date {
+      justify-self: end !important;
+      padding: 7px 14px !important;
+      color: #e2e8f0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var bar = document.querySelector('.bottom-clock-bar-m1');
+      if (bar) {
+        bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#b45309;">■</span> NOV 2026</span>' + '<span class="wtr-sb-center">UNCLASSIFIED // SECTOR BREACH BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+      }
+    });
+  </script>
+
+  <!-- WTR Sector Breach Auto-Archive Collapse (matches Holdout & Warpath when concluded; clicking any section tab or Expand Brief opens it!) -->
+  <style id="wtrBreachArchiveCollapse">
+    .brief-card.archive-collapsed .brief-section,
+    .brief-card.archive-collapsed main,
+    .brief-card.archive-collapsed .brief-body {
+      display: none !important;
+    }
+    .brief-card.archive-collapsed .bottom-clock-bar-m1 {
+      display: grid !important;
+    }
+  </style>
+  <script>
+    function toggleBriefArchiveMode() {
+      var card = document.querySelector('.brief-card');
+      if (card) card.classList.toggle('archive-collapsed');
+    }
+    window.addEventListener('DOMContentLoaded', function(){
+      var card = document.querySelector('.brief-card');
+      // Nov 2026 Sector Breach store closed Nov 25, 2026 10:00 AM PST -> auto-collapse archived brief
+      if (card && Date.now() >= Date.parse('2026-11-25T10:00:00-08:00')) {
+        card.classList.add('archive-collapsed');
+      }
+      document.querySelectorAll('.file-tab-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (card && card.classList.contains('archive-collapsed')) {
+            card.classList.remove('archive-collapsed');
+          }
+        }, true);
+      });
+    });
+  </script>
+
+  <!-- WTR Parent Frame Height-Hugging & Remote Collapse Bridge -->
+  <script id="wtrHeightBridge">
+    (function(){
+      if (!/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) return;
+      function getCard() {
+        return document.querySelector('.report-card, .brief-card, .terminal-frame');
+      }
+      function reportHeight() {
+        var card = getCard();
+        if (!card) return;
+        var collapsed = card.classList.contains('archive-collapsed');
+        var h = collapsed ? Math.max(card.offsetHeight, card.scrollHeight) : 0;
+        try { window.parent.postMessage({ type: 'wtrBriefHeight', collapsed: collapsed, height: h }, '*'); } catch (e) {}
+      }
+      window.__wtrReportEmbedHeight = reportHeight;
+      window.addEventListener('message', function(evt){
+        if (!evt || !evt.data || evt.data.type !== 'wtrToggleCollapse') return;
+        if (typeof toggleBriefArchiveMode === 'function') {
+          toggleBriefArchiveMode();
+        } else if (typeof toggleCalendarArchiveCollapse === 'function') {
+          toggleCalendarArchiveCollapse();
+        } else {
+          var card = getCard();
+          if (card) card.classList.toggle('archive-collapsed');
+        }
+        setTimeout(reportHeight, 40);
+      });
+      window.addEventListener('DOMContentLoaded', function(){
+        setTimeout(reportHeight, 120);
+        setTimeout(reportHeight, 450);
+        var card = getCard();
+        if (card && window.MutationObserver) {
+          new MutationObserver(function(){ setTimeout(reportHeight, 30); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+      });
+    })();
+  </script>
+  <style id="wtrDescBarTheme">
+    .sec-hdr {
+      background: #f59e0b !important;
+      background-image: none !important;
+      color: #0b0904 !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.28) !important;
+      padding: 10px 14px !important; border-radius: 4px 4px 0 0 !important;
+    }
+    .sec-hdr h2,
+    .sec-hdr .sec-hdr-title,
+    .sec-hdr .section-header-title,
+    .sec-hdr strong {
+      color: #0b0904 !important;
+      text-shadow: none !important;
+    }
+    .sec-hdr span, .sec-hdr .sec-tag, .sec-hdr .subtext,
+    .sec-hdr .sec-hdr-sub,
+    .sec-hdr .sec-hdr-badge,
+    .sec-hdr .section-header-right span,
+    .sec-hdr .section-tag-pill {
+      color: #291d03 !important;
+      border-color: rgba(0, 0, 0, 0.28) !important;
+      background: rgba(0, 0, 0, 0.1) !important;
+      text-shadow: none !important;
+    }
+  </style>
+  <style id="wtrYtOutlineStyle">
+    #tabBtnVideo,
+    .file-tab-btn[onclick*='sec-video'],
+    .file-tab-btn[href='#sec-video'] {
+      background: #07090d !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border: 1.5px solid #ff1a1a !important;
+      border-top: 2px solid #ff1a1a !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 26, 26, 0.8), 0 0 8px rgba(255, 0, 0, 0.25) !important;
+      filter: drop-shadow(0 0 1px #ff1a1a);
+    }
+    #tabBtnVideo:hover,
+    .file-tab-btn[onclick*='sec-video']:hover,
+    .file-tab-btn[href='#sec-video']:hover {
+      background: #14080a !important;
+      border-color: #ff3b3b !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 0 0 1px #ff3b3b, 0 0 14px rgba(255, 0, 0, 0.45) !important;
+    }
+    #tabBtnVideo .tab-idx,
+    .file-tab-btn[onclick*='sec-video'] .tab-idx,
+    .file-tab-btn[href='#sec-video'] .tab-idx {
+      color: #ff4d4d !important;
+    }
+    .yt-watch-btn,
+    .yt-btn,
+    .video-card-btn,
+    .video-watch-btn,
+    a.btn-youtube,
+    a[href*="youtube.com"].btn-calc-action,
+    a[href*="youtu.be"].btn-calc-action {
+      background: #07090d !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border: 1.5px solid #ff1a1a !important;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.22) !important;
+    }
+    .yt-watch-btn:hover,
+    .yt-btn:hover,
+    .video-card-btn:hover,
+    .video-watch-btn:hover,
+    a.btn-youtube:hover {
+      background: #1a0709 !important;
+      border-color: #ff4d4d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(255, 0, 0, 0.45) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="brief-card" id="briefCardRoot">
+    <div class="locked-top-hud">
+      <div class="classification-bar scanline-shimmer">
+        <span class="corner-block-4 corner-top-left">NOV 2026</span>
+        <span class="bar-solid-label">UNCLASSIFIED // SECTOR BREACH</span>
+        <button type="button" class="corner-block-4 corner-top-right" id="btnCollapseBrief" onclick="toggleBriefCollapse()">
+          [—] COLLAPSE BRIEF
+        </button>
+      </div>
+
+      <nav class="file-tabs-rail" aria-label="Sector Breach Brief Sections">
+        <div class="file-tabs-group">
+          <button type="button" class="file-tab-btn active-file-tab" onclick="jumpToBriefSection('sec-overview', this)"><span class="tab-idx">01</span><span class="tab-lbl">OVERVIEW</span></button>
+          <button type="button" class="file-tab-btn" onclick="jumpToBriefSection('sec-video', this)"><span class="tab-idx">02</span><span class="tab-lbl">VIDEO RECON</span></button>
+          <button type="button" class="file-tab-btn" onclick="jumpToBriefSection('sec-unit', this)"><span class="tab-idx">03</span><span class="tab-lbl">ESCORT UNIT</span></button>
+          <button type="button" class="file-tab-btn" onclick="jumpToBriefSection('sec-tech', this)"><span class="tab-idx">04</span><span class="tab-lbl">TECH (3)</span></button>
+          <button type="button" class="file-tab-btn" onclick="jumpToBriefSection('sec-tracks', this)"><span class="tab-idx">05</span><span class="tab-lbl">TRACKS</span></button>
+          <button type="button" class="file-tab-btn calc-tab" onclick="jumpToBriefSection('sec-store', this)"><span class="tab-idx">06</span><span class="tab-lbl">STORE &amp; CALC</span></button>
+          <button type="button" class="file-tab-btn unit-tab" onclick="jumpToBriefSection('sec-escort-ref', this)"><span class="tab-idx">07</span><span class="tab-lbl">MASTER_DB: ESCORT</span></button>
+        </div>
+        <div class="sb-rail-actions">
+          <button type="button" class="wtr-sbtn wtr-sbtn-share" onclick="copySectorBreachDiscordBrief('discord')" title="Share this page (Discord, Facebook, Steam &amp; Direct Link)">🔗 SHARE THIS PAGE</button>
+          <button type="button" class="sb-lock-btn" id="btnToggleTabLock" onclick="toggleSectorBreachTabLock()" title="Lock/Unlock the top tab rail while scrolling sections">🔒 LOCKED</button>
+        </div>
+      </nav>
+    </div>
+
+    <header class="event-header">
+      <div class="header-classified-watermark">SECTOR BREACH</div>
+      <div class="header-left-wrap">
+        <a class="header-logo-link logo-radar-ring" href="https://highanxiety-labs.github.io/watchtower-data-hub/" target="_top" title="Return to [-WTR-] Command Center">
+          <img class="header-logo-img" src="./assets/images/wtr-logo.png" alt="[-WTR-] Emblem">
+        </a>
+        <div class="event-header-text">
+          <div class="event-sub-tag">
+            <span>[-WTR-] DATA HUB</span>
+            <span style="opacity:0.45;">|</span>
+            <a class="data-source-link" href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1070-sector-breach-november-2026/" target="_blank" rel="noopener">Official KIXEYE FAQ #1070 ↗</a>
+          </div>
+          <div class="event-title-row">
+            <h1 class="event-main-title">SECTOR BREACH</h1>
+          </div>
+          <div class="event-subtitle">Featuring New Arc 3 Legendary Infantry <strong style="color:#ffd700;">LEGENDARY ESCORT</strong>, 3 Unique Techs &amp; Legendary Juggernaut Elite Upgrade Tokens.</div>
+        </div>
+      </div>
+
+      <div class="event-meta-box">
+        <div class="meta-line"><strong style="color: var(--text-cyan)">Starts:</strong><span>FRI NOV 20, 2026 @ 10:00 AM PST</span></div>
+        <div class="meta-line"><strong style="color: var(--text-gold)">Ends:</strong><span>TUE NOV 24, 2026 @ 10:00 AM PST</span></div>
+        <div class="meta-line"><strong style="color: var(--text-orange)">Store Closes:</strong><span>WED NOV 25, 2026 @ 10:00 AM PST</span></div>
+      </div>
+    </header>
+
+    <main class="brief-body" id="briefBodyMain">
+      <!-- 01: OVERVIEW & MISSION INTEL -->
+      <section class="brief-section" id="sec-overview">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>01 //</span> MISSION BRIEFING &amp; EVENT HIGHLIGHTS</h2>
+          <span class="sec-hdr-badge">4-DAY EVENT • ASSAULT PLATOONS</span>
+        </div>
+        <div class="sec-content">
+          <div class="overview-3col">
+            <div class="event-square-card">
+              <div class="event-square-frame">
+                <img src="./assets/images/EVENT ART/SECTOR BREACH.png" alt="November 2026 Sector Breach Official Square Artwork" onerror="this.onerror=null;this.src='https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9127b9df-0095-4fde-bb3f-8e38e7e559a8';">
+              </div>
+              <div class="event-square-cap">NOV 2026 • SECTOR BREACH</div>
+            </div>
+            <div class="intel-box">
+              <h3>Rogue Player Bases — Operational Intel</h3>
+              <p>Sarkis Cloning Technology has been used on Player Bases, creating <strong>Rogue Player Bases</strong>, and it is up to Sector Commanders to push them out. Attack PvE copies of player bases using <strong>Assault Platoons</strong> to earn Sector Breach XP for the Sector Breach Store.</p>
+              <p>Play through either the <strong>General Set</strong> or the <strong>Conqueror Set</strong> in any order to earn a bonus XP Cache. Targets can be hit multiple times, and wins count toward future set completions — you are never penalized for repeating a target.</p>
+            </div>
+            <div class="intel-box">
+              <h3>Featuring in November Sector Breach</h3>
+              <ul class="feature-list">
+                <li>New Legendary Unit — Legendary Escort</li>
+                <li>Legendary Escort Upgrade Tokens</li>
+                <li>Legendary Escort Tech — Dumbfire Rockets</li>
+                <li>Legendary Escort Tech — Bodyguard Armor</li>
+                <li>Legendary Escort Tech — Enhanced Jetpack</li>
+                <li>Legendary Juggernaut — Elite Upgrade Tokens</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: VIDEO RECON & GUIDES -->
+      <section class="brief-section" id="sec-video">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>02 //</span> VIDEO RECON &amp; GUIDES</h2>
+          <span class="sec-hdr-badge">7-DAY EVENT WINDOW: NOV 20 → NOV 27, 2026</span>
+        </div>
+        <div class="sec-content">
+          <div class="video-hub-grid">
+            <div class="video-card">
+              <div>
+                <h3>Top Tier Guides <span id="vid1MatchCount" class="yt-match-count" onclick="refreshSectorBreachVideoCounts(true)" title="Checking 7-Day Event Window (Nov 20–27, 2026)...">(...)</span></h3>
+                <span class="window-pill">📅 Window: Nov 20 – Nov 27, 2026 • "War Commander" + "Sector Breach"</span>
+                <p>Actionable, zero-fluff content featuring clear step-by-step breakdowns covering Sector Breach General &amp; Conqueror base hits, Assault Platoon compositions, and low-repair strategies.</p>
+              </div>
+              <div>
+                <a href="https://www.youtube.com/results?search_query=%22War+Commander%22+%22Sector+Breach%22+%22Project_d88%22+after%3A2026-11-19+before%3A2026-11-28"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="video-btn">▶ Top Tier YouTube Videos</a>
+                <div class="video-note"><strong>7-Day Event Window:</strong> Scoped to <code>"War Commander" "Sector Breach"</code> within 7 days of event start (Nov 20–27, 2026). Click the counter badge to refresh live.</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div>
+                <h3>Watch Me Play <span id="vid2MatchCount" class="yt-match-count" onclick="refreshSectorBreachVideoCounts(true)" title="Checking 7-Day Event Window (Nov 20–27, 2026)...">(...)</span></h3>
+                <span class="window-pill">📅 Window: Nov 20 – Nov 27, 2026 • "War Commander" + "Sector Breach"</span>
+                <p>Casual gameplay runs and live Sector Breach Conqueror &amp; General set playthrough recordings from community creators.</p>
+              </div>
+              <div>
+                <a href="https://www.youtube.com/results?search_query=%22War+Commander%22+%22Sector+Breach%22+%28furiousbull2+OR+STORMYGAMINGYT+OR+DOT-sl1zo+OR+WCJBsamar%29+after%3A2026-11-19+before%3A2026-11-28"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="video-btn">▶ Watch Me Play Videos</a>
+                <div class="video-note"><strong>Event Creators (7 Days from Start):</strong> Scoped to <code>"War Commander" "Sector Breach"</code> uploaded Nov 20–27, 2026.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: NEW UNIT - LEGENDARY ESCORT -->
+      <section class="brief-section" id="sec-unit">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>03 //</span> NEW UNIT — LEGENDARY ESCORT</h2>
+          <span class="sec-hdr-badge">ARC 3 • LEGENDARY • LIGHT INFANTRY</span>
+        </div>
+        <div class="sec-content">
+          <div class="unit-flavor">
+            "Once exclusive to Corpus executives, these elite strike troops have split off into self-governed warbands."
+          </div>
+          <div class="unit-showcase-grid">
+            <div class="unit-portrait-card">
+              <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/235d36df-1861-4fa5-9bda-3f4ff5865fd2" alt="Legendary Escort Unit Render">
+              <div class="unit-portrait-cap">LEGENDARY ESCORT</div>
+            </div>
+
+            <table class="stats-table" aria-label="Legendary Escort Combat Stats">
+              <tbody>
+                <tr><td class="k">Generation</td><td class="v">Arc 3</td></tr>
+                <tr><td class="k">Faction</td><td class="v" style="color:#ffd700;">Legendary</td></tr>
+                <tr><td class="k">Armor Type</td><td class="v">Light</td></tr>
+                <tr><td class="k">Type</td><td class="v">Infantry</td></tr>
+                <tr><td class="k">Weapon</td><td class="v">SMG</td></tr>
+                <tr><td class="k">Targets</td><td class="v">Ground / Air</td></tr>
+                <tr><td class="k">Damage Type</td><td class="v">Sustain</td></tr>
+                <tr><td class="k">Size</td><td class="v">200</td></tr>
+                <tr><td class="k">HP (Level 1)</td><td class="v" style="color:#69f0ae;">320,000</td></tr>
+                <tr><td class="k">HP (Max Level)</td><td class="v" style="color:#00e676;">360,000</td></tr>
+                <tr><td class="k">DPS (Level 1)</td><td class="v" style="color:#fca5a5;">20,000</td></tr>
+                <tr><td class="k">DPS (Max Level)</td><td class="v" style="color:#f87171;">37,273</td></tr>
+                <tr><td class="k">Max Speed</td><td class="v">4</td></tr>
+                <tr><td class="k">Max Range</td><td class="v" style="color:#38bdf8;">550 (1,000 Lock-On)</td></tr>
+                <tr><td class="k">Splash</td><td class="v">30</td></tr>
+              </tbody>
+            </table>
+
+            <div class="talents-stack">
+              <div class="talent-card">
+                <div class="talent-lvl">Level 1 Talent</div>
+                <ul>
+                  <li>Low Altitude Unit that <strong>can enter bunkers</strong>.</li>
+                  <li>Has <strong>'Lock-On'</strong>: Once locked onto a target within range (550), it will continue to fire from up to <strong>1,000 range</strong> away.</li>
+                </ul>
+              </div>
+              <div class="talent-card">
+                <div class="talent-lvl">Level 10 Talent</div>
+                <ul>
+                  <li>Gains a <strong>50% chance to dodge</strong> incoming projectiles for 5 seconds after the first time damage is taken.</li>
+                  <li><strong>Defense:</strong> Deal up to <strong>+60% more damage</strong> the closer you are to an enemy (begins at 550 range).</li>
+                  <li><strong>Offense:</strong> Deal up to <strong>+60% more damage</strong> the further you are from an enemy (begins at 550 range).</li>
+                </ul>
+              </div>
+              <div class="talent-card">
+                <div class="talent-lvl">Level 20 Talent</div>
+                <ul>
+                  <li>Gain a <strong>30% chance to dodge</strong> incoming attacks.</li>
+                  <li><strong>Defense:</strong> Deal up to <strong>+100% more damage</strong> the closer you are to an enemy (begins at 550 range).</li>
+                  <li><strong>Offense:</strong> Deal up to <strong>+100% more damage</strong> the further you are from an enemy (begins at 550 range).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: WORKSHOP TECH (3) -->
+      <section class="brief-section" id="sec-tech">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>04 //</span> LEGENDARY ESCORT — WORKSHOP TECH (3)</h2>
+          <span class="sec-hdr-badge">LEVEL 1 • WEIGHT 500 • 275,000 XP EACH</span>
+        </div>
+        <div class="sec-content">
+          <div class="tech-grid-3">
+            <div class="tech-card">
+              <div>
+                <div class="tech-slot-tag">WEAPON • OFFENSE</div>
+                <div class="tech-title">Dumbfire Rockets</div>
+                <div class="tech-effect">Replace Machine Gun with <strong>Dumbfire AREA Damage Rockets</strong> with <strong>80 splash</strong> and <strong>+25% higher DPS</strong>.</div>
+              </div>
+              <div class="tech-specs-row">
+                <span class="tech-spec-pill">LVL 1</span>
+                <span class="tech-spec-pill">WEIGHT 500</span>
+                <span class="tech-spec-pill xp">275,000 XP</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div>
+                <div class="tech-slot-tag">ARMOR • DEFENSE</div>
+                <div class="tech-title">Bodyguard Armor</div>
+                <div class="tech-effect"><strong>-30% Damage</strong> taken from Infantry units.</div>
+              </div>
+              <div class="tech-specs-row">
+                <span class="tech-spec-pill">LVL 1</span>
+                <span class="tech-spec-pill">WEIGHT 500</span>
+                <span class="tech-spec-pill xp">275,000 XP</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div>
+                <div class="tech-slot-tag">PROPULSION • MOBILITY</div>
+                <div class="tech-title">Enhanced Jetpack</div>
+                <div class="tech-effect">Gain <strong>+25% movement speed</strong>.</div>
+              </div>
+              <div class="tech-specs-row">
+                <span class="tech-spec-pill">LVL 1</span>
+                <span class="tech-spec-pill">WEIGHT 500</span>
+                <span class="tech-spec-pill xp">275,000 XP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: GENERAL & CONQUEROR TRACKS -->
+      <section class="brief-section" id="sec-tracks">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>05 //</span> TARGET SETS &amp; XP TRACKS</h2>
+          <span class="sec-hdr-badge">GENERAL 61K • CONQUEROR 164K</span>
+        </div>
+        <div class="sec-content">
+          <div class="tracks-grid-2">
+            <div class="track-card">
+              <div class="track-hdr">
+                <span class="track-name">General Track</span>
+                <span class="track-total">61,000 XP / SET</span>
+              </div>
+              <div class="track-rows">
+                <div class="track-row"><span>General Base I</span><strong>5,500 XP</strong></div>
+                <div class="track-row"><span>General Base II</span><strong>5,500 XP</strong></div>
+                <div class="track-row"><span>General Base III</span><strong>10,000 XP</strong></div>
+                <div class="track-row bonus"><span>General Set Completion Bonus</span><strong>40,000 XP</strong></div>
+              </div>
+            </div>
+
+            <div class="track-card conqueror">
+              <div class="track-hdr">
+                <span class="track-name" style="color:#ffd700;">Conqueror Track</span>
+                <span class="track-total">164,000 XP / SET</span>
+              </div>
+              <div class="track-rows">
+                <div class="track-row"><span>Conqueror Base I</span><strong>17,000 XP</strong></div>
+                <div class="track-row"><span>Conqueror Base II</span><strong>17,000 XP</strong></div>
+                <div class="track-row"><span>Conqueror Base III</span><strong>30,000 XP</strong></div>
+                <div class="track-row bonus"><span>Conqueror Set Completion Bonus</span><strong>100,000 XP</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: SECTOR BREACH STORE & INTERACTIVE XP CALCULATOR -->
+      <section class="brief-section" id="sec-store">
+        <div class="sec-hdr">
+          <h2 class="sec-hdr-title"><span>06 //</span> SECTOR BREACH STORE &amp; XP CALCULATOR</h2>
+          <span class="sec-hdr-badge">6 OFFICIAL ITEMS • STORE CLOSES NOV 25 @ 10 AM PST</span>
+        </div>
+        <div class="sec-content">
+          <div class="store-table-wrap">
+            <table class="store-table" id="breachStoreTable" aria-label="November 2026 Sector Breach Store Prizes">
+              <thead>
+                <tr>
+                  <th style="width:42px; text-align:center;">Pick</th>
+                  <th>Prize Item</th>
+                  <th style="width:92px; text-align:center;">Qty</th>
+                  <th style="width:86px; text-align:right;">Limit</th>
+                  <th style="width:128px; text-align:right;">XP Cost</th>
+                  <th style="width:136px; text-align:right;">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="breachStoreTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="calc-kpi-bar">
+            <div class="calc-kpi">
+              <div class="calc-kpi-lbl">Selected Target XP</div>
+              <div class="calc-kpi-val" id="kpiTotalXp">0 XP</div>
+            </div>
+            <div class="calc-kpi">
+              <div class="calc-kpi-lbl">Conqueror Sets (164K)</div>
+              <div class="calc-kpi-val" style="color:#ffd700;" id="kpiConqSets">0 Sets</div>
+            </div>
+            <div class="calc-kpi">
+              <div class="calc-kpi-lbl">General Sets (61K)</div>
+              <div class="calc-kpi-val" style="color:#38bdf8;" id="kpiGenSets">0 Sets</div>
+            </div>
+            <div class="calc-kpi">
+              <div class="calc-kpi-lbl">4-Day Daily Pace (Conq)</div>
+              <div class="calc-kpi-val" style="color:#fb923c;" id="kpiDailyPace">0 / Day</div>
+            </div>
+          </div>
+
+          <div class="calc-actions-row">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="wtr-btn wtr-btn-outline" onclick="applyStorePreset('escort')">🎯 Full Escort Kit (3.995M)</button>
+              <button type="button" class="wtr-btn wtr-btn-outline" onclick="applyStorePreset('all')">🔥 Full Store (6.745M)</button>
+              <button type="button" class="wtr-btn wtr-btn-outline" onclick="applyStorePreset('none')">✕ Clear All</button>
+            </div>
+            <a class="wtr-btn wtr-btn-amber" href="./event-calculator.html?mode=breach" onclick="openEventCalcFromBrief(event)">💥 Open Full Event Calculator (Breach Mode) ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: BOTTOM MASTER_DB ASSET BRIEF REFERENCE (ESCORT) -->
+      <section class="brief-section" id="sec-escort-ref" style="border-color: rgba(0, 230, 118, 0.55);">
+        <div class="unit-ref-banner">
+          <div class="unit-ref-left">
+            <img class="unit-ref-thumb" src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/235d36df-1861-4fa5-9bda-3f4ff5865fd2" alt="ESCORT Asset Brief Reference">
+            <div>
+              <div class="unit-ref-kicker">🛡️ LIVE IN WATCHTOWER MASTER_DB // FULL UNIT REPORT</div>
+              <div class="unit-ref-title">ESCORT — FULL ASSET BRIEF &amp; STAT MATRIX</div>
+              <div class="unit-ref-desc">Inspect the complete <strong>ESCORT</strong> record in Asset Briefs (40-Level benchmarks, Talents, Workshop Tech, and Side-by-Side Unit Compare).</div>
+            </div>
+          </div>
+          <div class="unit-ref-actions">
+            <a class="wtr-btn wtr-btn-green" href="./asset-briefs.html?unit=ESCORT" onclick="openMasterUnitBrief(event, 'ESCORT')">🛡️ Open ESCORT Asset Brief ↗</a>
+            <a class="wtr-btn wtr-btn-outline" href="./asset-briefs.html?unit=JUGGERNAUT" onclick="openMasterUnitBrief(event, 'JUGGERNAUT')">⚙️ JUGGERNAUT Brief ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="bottom-clock-bar-m1 scanline-shimmer">
+      <span class="corner-block-4 corner-bottom-left">
+        <span class="clock-lbl" id="liveClockLabel">T-MINUS:</span>
+        <span class="dyn-clock-readout" id="liveEventCountdown">0d 0h 00m 0s</span>
+      </span>
+      <span class="bar-solid-label" id="bottomBarStatusMsg">OFFICIAL RELEASE NOTES ACTIVE // NOV 20–24 • STORE CLOSES NOV 25</span>
+      <span class="corner-block-4 corner-bottom-right">
+        <span class="live-beacon-dot"></span>
+        <span id="bottomRightBadge">STATUS: LIVE INTEL</span>
+      </span>
+    </div>
+  </div>
+
+  <div id="wtrToast" class="wtr-toast"></div>
+
+  <script>
+  (function() {
+    const STORE_ITEMS = [
+      { name: "Legendary Escort", maxLimit: 28, cost: 77500, costLabel: "77,500 / Each", checked: true, qty: 28 },
+      { name: "Legendary Escort Upgrade Token", maxLimit: 10, cost: 100000, costLabel: "100,000 / Each", checked: true, qty: 10 },
+      { name: "Legendary Escort Tech - Dumbfire Rockets", maxLimit: 1, cost: 275000, costLabel: "275,000", checked: true, qty: 1 },
+      { name: "Legendary Escort Tech - Bodyguard Armor", maxLimit: 1, cost: 275000, costLabel: "275,000", checked: true, qty: 1 },
+      { name: "Legendary Escort Tech - Enhanced Jetpack", maxLimit: 1, cost: 275000, costLabel: "275,000", checked: true, qty: 1 },
+      { name: "Legendary Juggernaut - Elite Upgrade Tokens", maxLimit: 55, cost: 50000, costLabel: "50,000 / Each", checked: false, qty: 55 }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("wtrToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._wtrSbToastTimer);
+      window._wtrSbToastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function renderStoreTable() {
+      const tbody = document.getElementById("breachStoreTbody");
+      if (!tbody) return;
+      let totalXp = 0;
+
+      tbody.innerHTML = STORE_ITEMS.map((it, idx) => {
+        const sub = it.checked ? (it.qty * it.cost) : 0;
+        totalXp += sub;
+        return `
+          <tr data-item-name="${it.name}" data-max-limit="${it.maxLimit}" data-xp-cost="${it.cost}">
+            <td style="text-align:center;">
+              <input class="store-chk" type="checkbox" aria-label="Select ${it.name}" ${it.checked ? "checked" : ""} onchange="window.wtrSbToggle(${idx}, this.checked)">
+            </td>
+            <td><strong>${it.name}</strong></td>
+            <td style="text-align:center;">
+              <input class="store-qty-input" type="number" aria-label="Quantity for ${it.name}" min="1" max="${it.maxLimit}" value="${it.qty}" onchange="window.wtrSbQty(${idx}, this.value)">
+            </td>
+            <td class="num">${it.maxLimit}</td>
+            <td class="num">${it.costLabel}</td>
+            <td class="num" style="color:${it.checked ? "#00e676" : "#64748b"};">${sub.toLocaleString()} XP</td>
+          </tr>
+        `;
+      }).join("");
+
+      const conqSets = Math.ceil(totalXp / 164000);
+      const genSets = Math.ceil(totalXp / 61000);
+      const dailyConq = (conqSets / 4).toFixed(1).replace(/\.0$/, "");
+
+      document.getElementById("kpiTotalXp").textContent = totalXp.toLocaleString() + " XP";
+      document.getElementById("kpiConqSets").textContent = conqSets.toLocaleString() + (conqSets === 1 ? " Set" : " Sets");
+      document.getElementById("kpiGenSets").textContent = genSets.toLocaleString() + (genSets === 1 ? " Set" : " Sets");
+      document.getElementById("kpiDailyPace").textContent = dailyConq + " / Day";
+    }
+
+    window.wtrSbToggle = function(idx, checked) {
+      if (!STORE_ITEMS[idx]) return;
+      STORE_ITEMS[idx].checked = Boolean(checked);
+      renderStoreTable();
+    };
+
+    window.wtrSbQty = function(idx, val) {
+      if (!STORE_ITEMS[idx]) return;
+      const n = Math.max(1, Math.min(STORE_ITEMS[idx].maxLimit, parseInt(val, 10) || 1));
+      STORE_ITEMS[idx].qty = n;
+      renderStoreTable();
+    };
+
+    window.applyStorePreset = function(preset) {
+      STORE_ITEMS.forEach((it, idx) => {
+        if (preset === "all") { it.checked = true; it.qty = it.maxLimit; }
+        else if (preset === "none") { it.checked = false; }
+        else { it.checked = idx < 5; it.qty = it.maxLimit; }
+      });
+      renderStoreTable();
+    };
+
+    window.toggleBriefCollapse = function() {
+      const root = document.getElementById("briefCardRoot");
+      const btn = document.getElementById("btnCollapseBrief");
+      if (!root || !btn) return;
+      const collapsed = root.classList.toggle("is-collapsed");
+      btn.textContent = collapsed ? "[+] EXPAND BRIEF" : "[—] COLLAPSE BRIEF";
+    };
+
+    window.jumpToBriefSection = function(secId, btn) {
+      const root = document.getElementById("briefCardRoot");
+      const cBtn = document.getElementById("btnCollapseBrief");
+      if (root && root.classList.contains("is-collapsed")) {
+        root.classList.remove("is-collapsed");
+        if (cBtn) cBtn.textContent = "[—] COLLAPSE BRIEF";
+      }
+      document.querySelectorAll(".file-tab-btn").forEach(b => b.classList.remove("active-file-tab"));
+      if (btn) btn.classList.add("active-file-tab");
+      const target = document.getElementById(secId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.toggleSectorBreachTabLock = function() {
+      const unlocked = document.body.classList.toggle("sb-tabs-unlocked");
+      const btn = document.getElementById("btnToggleTabLock");
+      if (btn) {
+        btn.classList.toggle("is-unlocked", unlocked);
+        btn.textContent = unlocked ? "🔓 UNLOCKED" : "🔒 LOCKED";
+        btn.title = unlocked
+          ? "Tabs unlocked (scrolling freely with page) — click to Lock tabs at top"
+          : "Tabs locked at top while scrolling — click to Unlock full page scroll";
+      }
+      try { localStorage.setItem("wtr_sb_tabs_unlocked", unlocked ? "1" : "0"); } catch (e) {}
+    };
+
+    (function restoreSectorBreachTabLock() {
+      try {
+        if (localStorage.getItem("wtr_sb_tabs_unlocked") === "1") {
+          window.toggleSectorBreachTabLock();
+        }
+      } catch (e) {}
+    })();
+
+    window.openMasterUnitBrief = function(ev, unitName) {
+      try { localStorage.setItem("wtr_target_unit_handoff", unitName); } catch (e) {}
+      const relUrl = "./asset-briefs.html?unit=" + encodeURIComponent(unitName);
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.openInlineModuleViewport === "function") {
+          ev.preventDefault();
+          window.parent.openInlineModuleViewport("ASSET BRIEF // " + unitName.toUpperCase(), "#00e676", null, relUrl, relUrl);
+          return;
+        }
+      } catch (e) {}
+    };
+
+    window.openEventCalcFromBrief = function(ev) {
+      const relUrl = "./event-calculator.html?mode=breach";
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.openInlineModuleViewport === "function") {
+          ev.preventDefault();
+          window.parent.openInlineModuleViewport("EVENT CALCULATOR // SECTOR BREACH", "#d97706", null, relUrl, relUrl);
+          return;
+        }
+      } catch (e) {}
+    };
+
+    window.copySectorBreachDiscordBrief = function(initialFmt) {
+      const briefUrl = "https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-sector-breach-brief.html";
+      const calcUrl = "https://highanxiety-labs.github.io/watchtower-data-hub/event-calculator.html?mode=breach";
+      const escortUrl = "https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=ESCORT";
+      const logoUrl = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo-badge.png";
+
+      const discord = [
+        "💥 **[-WTR-] NOV 2026 SECTOR BREACH BRIEF**",
+        "• **Schedule:** Starts Fri Nov 20 @ 10 AM PST → Ends Tue Nov 24 @ 10 AM PST *(Store Closes Wed Nov 25 @ 10 AM PST)*",
+        `🔗 **Full Brief:** ${briefUrl}`,
+        `🧮 **Event Calculator:** <${calcUrl}>`,
+        `🛡️ **ESCORT Asset Brief:** <${escortUrl}>`
+      ].join("\n");
+
+      const facebook = [
+        "💥 [-WTR-] NOV 2026 SECTOR BREACH BRIEF",
+        "📅 Schedule: Fri Nov 20 @ 10 AM PST → Tue Nov 24 @ 10 AM PST (Store Closes Wed Nov 25 @ 10 AM PST)",
+        `🔗 Full Brief: ${briefUrl}`,
+        `🧮 Event Calculator: ${calcUrl}`,
+        `🛡️ ESCORT Asset Brief: ${escortUrl}`,
+        "#WarCommander #WatchToweR #SectorBreach"
+      ].join("\n");
+
+      const steam = [
+        `[img]${logoUrl}[/img]`,
+        "[b]💥 [-WTR-] NOV 2026 SECTOR BREACH BRIEF[/b]",
+        "[list]",
+        "  [*] [b]Schedule:[/b] Starts Fri Nov 20 @ 10 AM PST → Ends Tue Nov 24 @ 10 AM PST [i](Store Closes Wed Nov 25 @ 10 AM PST)[/i]",
+        `  [*] 🔗 [url=${briefUrl}]Open Full NOV 2026 Sector Breach Brief[/url]`,
+        `  [*] 🧮 [url=${calcUrl}]Open Sector Breach Event Calculator[/url]`,
+        `  [*] 🛡️ [url=${escortUrl}]Open ESCORT Asset Brief[/url]`,
+        "[/list]"
+      ].join("\n");
+
+      if (window.WTRSocialShare && typeof window.WTRSocialShare.open === "function") {
+        window.WTRSocialShare.open({
+          title: "NOV 2026 SECTOR BREACH BRIEF",
+          subtitle: "S1 Header • S2 Schedule • Brief, Calculator & ESCORT Links",
+          initialFormat: initialFmt || "discord",
+          discord, facebook, steam
+        });
+      }
+    };
+
+    // Dynamic 3-Stage Event Clock (Pre-Launch -> Event Live -> Store Closing -> Concluded)
+    const startMs = new Date("2026-11-20T10:00:00-08:00").getTime();
+    const endMs = new Date("2026-11-24T10:00:00-08:00").getTime();
+    const storeMs = new Date("2026-11-25T10:00:00-08:00").getTime();
+    const clockEl = document.getElementById("liveEventCountdown");
+    const lblEl = document.getElementById("liveClockLabel");
+    const rightBadge = document.getElementById("bottomRightBadge");
+
+    function fmtDiff(ms) {
+      const diff = Math.max(0, ms);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      return d + "d " + h + "h " + (m < 10 ? "0" + m : m) + "m " + s + "s";
+    }
+
+    function tick() {
+      const now = Date.now();
+      if (now < startMs) {
+        if (lblEl) lblEl.textContent = "T-MINUS:";
+        if (clockEl) clockEl.textContent = fmtDiff(startMs - now);
+        if (rightBadge) rightBadge.textContent = "STATUS: READY";
+      } else if (now < endMs) {
+        if (lblEl) lblEl.textContent = "ENDS IN:";
+        if (clockEl) clockEl.textContent = fmtDiff(endMs - now);
+        if (rightBadge) rightBadge.textContent = "STATUS: EVENT LIVE";
+      } else if (now < storeMs) {
+        if (lblEl) lblEl.textContent = "STORE CLOSES:";
+        if (clockEl) clockEl.textContent = fmtDiff(storeMs - now);
+        if (rightBadge) rightBadge.textContent = "STATUS: SPEND XP";
+      } else {
+        if (lblEl) lblEl.textContent = "COMPLETE:";
+        if (clockEl) clockEl.textContent = "0d 0h 00m 0s";
+        if (rightBadge) rightBadge.textContent = "STATUS: ARCHIVED";
+      }
+    }
+
+    /* 7-Day Event-Start Video Recon Counters (Nov 20 – Nov 27, 2026 | "War Commander" + "Sector Breach")
+       Layer 1: Instant 0ms render from directory-manifest.js + localStorage cache
+       Layer 2: Live YouTube Atom RSS refresh via rss2json (30-min cache + click-to-refresh) */
+    const SB_WIN_START = new Date("2026-11-20T00:00:00-08:00").getTime();
+    const SB_WIN_END   = new Date("2026-11-27T23:59:59-08:00").getTime();
+    const SB_YT_CACHE_KEY = "wtr_yt_creator_feed_cache_v2";
+    const SB_YT_TTL_MS = 30 * 60 * 1000;
+    const SB_CREATOR_CHANNELS = [
+      { id: "project_d88",    group: "top",   owner: "Project_d88",      handle: "Project_d88",      channelId: "UCgLApDnJO92pQYt81v_T6oA", aliases: ["project_d88", "projectd88"] },
+      { id: "furiousbull2",   group: "watch", owner: "furious bull2",    handle: "furiousbull2",     channelId: "UCtzS9uHklZVwvyewJDmG8ww", aliases: ["furiousbull2", "furiousbull"] },
+      { id: "stormygamingyt", group: "watch", owner: "STORMY GAMING YT", handle: "STORMYGAMINGYT99", channelId: "UC5Nm3nZIMF0mp_BtXofnnIQ", aliases: ["stormygamingyt", "stormygamingyt99", "stormygaming"] },
+      { id: "dotsl1zo",       group: "watch", owner: "DOT",              handle: "DOT-sl1zo",        channelId: "UCD3iqiGHAA70Goo9mF8obJw", aliases: ["dotsl1zo", "dot-sl1zo", "sl1zo"] },
+      { id: "wcjbsamar",      group: "watch", owner: "WC JBsamar",       handle: "WCJBsamar",        channelId: "UCpBT5Xj1KLledXt_x7rzATA", aliases: ["wcjbsamar", "jbsamar"] }
+    ];
+
+    function normKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+
+    function loadSbFeedCache() {
+      try { return JSON.parse(localStorage.getItem(SB_YT_CACHE_KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function saveSbFeedCache(obj) {
+      try { localStorage.setItem(SB_YT_CACHE_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    async function fetchSbCreatorRss(ch, forceRefresh) {
+      const cache = loadSbFeedCache();
+      const entry = cache[ch.channelId];
+      if (!forceRefresh && entry && Array.isArray(entry.items) && (Date.now() - (entry.fetchedAt || 0)) < SB_YT_TTL_MS) {
+        return entry.items;
+      }
+      const rssUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + ch.channelId;
+      const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+      try {
+        const ctrl = new AbortController();
+        const tmr = setTimeout(() => ctrl.abort(), 6500);
+        const res = await fetch(apiUrl, { signal: ctrl.signal });
+        clearTimeout(tmr);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || data.status !== "ok" || !Array.isArray(data.items)) return null;
+        const items = data.items.map(it => {
+          const idM = String(it.link || it.guid || "").match(/(?:v=|video:)([a-zA-Z0-9_-]{11})/);
+          const pubMs = Date.parse(String(it.pubDate || "").replace(" ", "T") + "Z") || Date.parse(it.pubDate || "");
+          return {
+            id: idM ? idM[1] : (it.guid || it.link || ""),
+            creatorId: ch.id,
+            handle: ch.handle,
+            owner: ch.owner,
+            channelId: ch.channelId,
+            title: String(it.title || "").trim(),
+            descSnippet: String(it.description || "").replace(/<[^>]+>/g, " ").slice(0, 260),
+            publishedAt: it.pubDate || "",
+            publishedMs: pubMs || 0
+          };
+        }).filter(it => it.id);
+        cache[ch.channelId] = { fetchedAt: Date.now(), items };
+        saveSbFeedCache(cache);
+        return items;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function matchEventVideos(pool, groupName) {
+      const chans = SB_CREATOR_CHANNELS.filter(c => c.group === groupName);
+      const idSet = new Set(chans.map(c => c.id));
+      const cidSet = new Set(chans.map(c => c.channelId));
+      const aliasList = chans.flatMap(c => c.aliases.map(normKey));
+      const seen = new Set();
+      const out = [];
+      (pool || []).forEach(v => {
+        if (!v || !v.id || seen.has(v.id)) return;
+        const pubMs = Number(v.publishedMs || v.pubMs) || Date.parse(v.publishedAt || v.pubDate || v.published || "");
+        if (!pubMs || isNaN(pubMs) || pubMs < SB_WIN_START || pubMs > SB_WIN_END) return;
+        const text = `${v.title || ""} ${v.descSnippet || v.description || ""} ${v.owner || v.channel || ""}`.toLowerCase();
+        const hasEvent = text.includes("sector breach") || text.includes("sectorbreach");
+        if (!hasEvent) return;
+        const ownerNorm = normKey(`${v.creatorId || ""} ${v.owner || ""} ${v.channel || ""} ${v.handle || ""} ${v.author || ""}`);
+        const matchesCreator = idSet.has(v.creatorId) || cidSet.has(v.channelId) || aliasList.some(a => ownerNorm.includes(a));
+        if (!matchesCreator) return;
+        seen.add(v.id);
+        out.push({
+          id: v.id,
+          title: v.title || "Sector Breach Video",
+          owner: v.owner || v.channel || v.author || "Creator",
+          pubStr: new Date(pubMs).toLocaleDateString([], { month: "short", day: "numeric" })
+        });
+      });
+      return out;
+    }
+
+    function applyCounterBadge(id, list) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const n = list.length;
+      el.textContent = "(" + n + ")";
+      el.classList.toggle("has-videos", n > 0);
+      if (n > 0) {
+        const lines = list.map((v, i) => `${i + 1}. ${v.title} — ${v.owner} (${v.pubStr})`);
+        el.title = `${n} War Commander: Sector Breach video${n === 1 ? "" : "s"} in 7-Day Window (Nov 20–27, 2026) — Click to Refresh:\n` + lines.join("\n");
+      } else {
+        el.title = "0 War Commander: Sector Breach videos found in 7-Day Window (Nov 20–27, 2026) — Click to Refresh";
+      }
+    }
+
+    window.refreshSectorBreachVideoCounts = async function(forceRefresh) {
+      const poolById = new Map();
+      const manifestItems = Array.isArray(window.WTR_DIRECTORY_MANIFEST?.creatorVideos)
+        ? window.WTR_DIRECTORY_MANIFEST.creatorVideos
+        : [];
+      manifestItems.forEach(it => { if (it && it.id) poolById.set(it.id, it); });
+      const localCache = loadSbFeedCache();
+      Object.values(localCache).forEach(entry => {
+        (entry?.items || []).forEach(it => { if (it && it.id) poolById.set(it.id, it); });
+      });
+
+      const renderFromPool = () => {
+        const all = Array.from(poolById.values());
+        applyCounterBadge("vid1MatchCount", matchEventVideos(all, "top"));
+        applyCounterBadge("vid2MatchCount", matchEventVideos(all, "watch"));
+      };
+      renderFromPool();
+
+      for (let i = 0; i < SB_CREATOR_CHANNELS.length; i++) {
+        if (i > 0) await new Promise(r => setTimeout(r, 320));
+        const liveItems = await fetchSbCreatorRss(SB_CREATOR_CHANNELS[i], Boolean(forceRefresh));
+        if (Array.isArray(liveItems)) {
+          liveItems.forEach(it => { if (it && it.id) poolById.set(it.id, it); });
+        }
+      }
+      renderFromPool();
+    };
+
+    renderStoreTable();
+    refreshSectorBreachVideoCounts(false);
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
+</body>
+</html>

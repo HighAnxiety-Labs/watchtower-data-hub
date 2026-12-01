@@ -593,6 +593,8 @@
       border-color: #38bdf8;
       color: #7dd3fc;
     }
+    .mode-live-tag.is-store { border-color: rgba(245, 158, 11, 0.75); color: #fbbf24; background: rgba(245, 158, 11, 0.16); }
+    .mode-live-tag.is-upcoming { border-color: rgba(245, 158, 11, 0.75); color: #fbbf24; background: rgba(245, 158, 11, 0.16); }
 
     .mode-card-sub {
       font-family: "Courier New", Consolas, monospace;
@@ -983,10 +985,10 @@
           <button type="button" class="mode-card-btn" id="tab-operations" onclick="switchBrief('operations')">
             <div class="mode-card-top">
               <span class="mode-card-name">❄️ COLD FRONT</span>
-              <span class="mode-live-tag" id="tag-operations">UPCOMING</span>
+              <span class="mode-live-tag" id="tag-operations">SCHEDULED</span>
             </div>
             <div class="mode-card-sub-row">
-              <div class="mode-card-sub">DEC 2026 • Main Event</div>
+              <div class="mode-card-sub">DEC 3–9, 2026 • Scheduled</div>
               <span class="tab-live-clock" id="tclk-operations"></span>
             </div>
           </button>
@@ -1002,10 +1004,10 @@
           <button type="button" class="mode-card-btn" id="tab-holdout" onclick="switchBrief('holdout')">
             <div class="mode-card-top">
               <span class="mode-card-name">🛡️ HOLDOUT</span>
-              <span class="mode-live-tag" id="tag-holdout">CONCLUDED</span>
+              <span class="mode-live-tag" id="tag-holdout">SCHEDULED</span>
             </div>
             <div class="mode-card-sub-row">
-              <div class="mode-card-sub">NOV 2026 • Holdout Brief</div>
+              <div class="mode-card-sub">DEC 11–15, 2026 • Scheduled</div>
               <span class="tab-live-clock" id="tclk-holdout"></span>
             </div>
           </button>
@@ -1021,10 +1023,10 @@
           <button type="button" class="mode-card-btn" id="tab-breach" onclick="switchBrief('breach')">
             <div class="mode-card-top">
               <span class="mode-card-name">💥 SECTOR BREACH</span>
-              <span class="mode-live-tag" id="tag-breach">CONCLUDED</span>
+              <span class="mode-live-tag" id="tag-breach">SCHEDULED</span>
             </div>
             <div class="mode-card-sub-row">
-              <div class="mode-card-sub">NOV 2026 • Breach Brief</div>
+              <div class="mode-card-sub">DEC 18–22, 2026 • Scheduled</div>
               <span class="tab-live-clock" id="tclk-breach"></span>
             </div>
           </button>
@@ -1040,10 +1042,10 @@
           <button type="button" class="mode-card-btn active" id="tab-skirmish" onclick="switchBrief('skirmish')">
             <div class="mode-card-top">
               <span class="mode-card-name">⚔️ SKIRMISH</span>
-              <span class="mode-live-tag" id="tag-skirmish">LIVE NOW</span>
+              <span class="mode-live-tag" id="tag-skirmish">SCHEDULED</span>
             </div>
             <div class="mode-card-sub-row">
-              <div class="mode-card-sub">NOV 2026 • Mama Burnes</div>
+              <div class="mode-card-sub">JAN 1–5, 2027 • Scheduled</div>
               <span class="tab-live-clock" id="tclk-skirmish"></span>
             </div>
           </button>
@@ -1095,10 +1097,10 @@
           <button type="button" class="mode-card-btn" id="tab-warpath" onclick="switchBrief('warpath')">
             <div class="mode-card-top">
               <span class="mode-card-name">🔥 WARPATH</span>
-              <span class="mode-live-tag" id="tag-warpath">CONCLUDED</span>
+              <span class="mode-live-tag" id="tag-warpath">SCHEDULED</span>
             </div>
             <div class="mode-card-sub-row">
-              <div class="mode-card-sub">OCT 2026 • Latest Brief</div>
+              <div class="mode-card-sub">DEC 25–29, 2026 • Scheduled</div>
               <span class="tab-live-clock" id="tclk-warpath"></span>
             </div>
           </button>
@@ -1217,37 +1219,41 @@
       holdout: {
         key: "holdout",
         label: "HOLDOUT",
-        prefix: "NOV",
+        prefix: "DEC",
         name: "HOLDOUT",
         file: "./2026-nov-holdout-brief.html",
         calcMode: "holdout",
-        start: "FRI NOV 13, 2026 @ 10:00 AM PST",
-        end: "TUE NOV 17, 2026 @ 10:00 AM PST",
-        store: "WED NOV 18, 2026 @ 10:00 AM PST",
+        start: "FRI DEC 11, 2026 @ 10:00 AM PST",
+        end: "TUE DEC 15, 2026 @ 10:00 AM PST",
+        store: "WED DEC 16, 2026 @ 10:00 AM PST",
         notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1064-holdout-november-2026/"
       },
       breach: {
         key: "breach",
         label: "SECTOR BREACH",
-        prefix: "NOV",
+        prefix: "DEC",
         name: "SECTOR BREACH",
         file: "./2026-nov-sector-breach-brief.html",
         calcMode: "breach",
-        start: "FRI NOV 20, 2026 @ 10:00 AM PST",
-        end: "TUE NOV 24, 2026 @ 10:00 AM PST",
-        store: "WED NOV 25, 2026 @ 10:00 AM PST",
+        start: "FRI DEC 18, 2026 @ 10:00 AM PST",
+        end: "TUE DEC 22, 2026 @ 10:00 AM PST",
+        store: "WED DEC 23, 2026 @ 10:00 AM PST",
         notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1070-sector-breach-november-2026/"
       },
       skirmish: {
         key: "skirmish",
         label: "SKIRMISH",
-        prefix: "NOV",
+        prefix: "JAN 2027",
         name: "SKIRMISH",
         file: "./2026-nov-skirmish-brief.html",
         calcMode: "skirmish",
-        start: "FRI NOV 27, 2026 @ 10:00 AM PST",
-        end: "TUE DEC 1, 2026 @ 10:00 AM PST",
-        store: "WED DEC 2, 2026 @ 10:00 AM PST",
+        start: "FRI JAN 1, 2027 @ 10:00 AM PST",
+        end: "TUE JAN 5, 2027 @ 10:00 AM PST",
+        store: "WED JAN 6, 2027 @ 10:00 AM PST",
+        prevEnd: "TUE DEC 1, 2026 @ 10:00 AM PST",
+        prevStore: "WED DEC 2, 2026 @ 10:00 AM PST",
+        prevSub: "NOV 2026 • Mama Burnes",
+        nextSub: "JAN 1–5, 2027 • Scheduled",
         notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1079-skirmish-december-2026/"
       },
       shadowops: {
@@ -1277,13 +1283,13 @@
       warpath: {
         key: "warpath",
         label: "WARPATH",
-        prefix: "OCT",
+        prefix: "DEC",
         name: "WARPATH",
         file: "./vault/2026-oct-warpath.html",
         calcMode: "",
-        start: "FRI OCT 16, 2026 @ 10:00 AM PDT",
-        end: "TUE OCT 20, 2026 @ 10:00 AM PDT",
-        store: "ARCHIVED (CLOSED)",
+        start: "FRI DEC 25, 2026 @ 10:00 AM PST",
+        end: "TUE DEC 29, 2026 @ 10:00 AM PST",
+        store: "NO STORE",
         notesUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1050-warpath-october-2026/"
       },
       calendar: {
@@ -1420,38 +1426,117 @@
     let eventStateByKey = {};
 
     function updateLifecycleTags() {
-      const now = Date.now();
+      const now = (typeof window.__wtrDebugNowMs === "number") ? window.__wtrDebugNowMs : Date.now();
+      const H48 = 48 * 3600 * 1000;
       eventStateByKey = {};
+
+      // Pass 1: Identify LIVE NOW and STORE CLOSING events (both stay on Active / Front Row)
+      const prelim = {};
+      let hasStoreClosing = false;
       Object.values(EVENT_BRIEFS).forEach(ev => {
         if (ev.isUtilityTab) {
-          // 2026 Calendar stays on the Main (Front) Row alongside LIVE NOW events!
-          eventStateByKey[ev.key] = { state: "SCHEDULE", rank: 2, isBackRow: false };
+          prelim[ev.key] = { state: "SCHEDULE", rank: 2.5, isBackRow: false, clockTarget: NaN };
+          return;
+        }
+        const sMs = parseWcDateMs(ev.start);
+        const eMs = parseWcDateMs(ev.end);
+        const stMs = parseWcDateMs(ev.store);
+        const pEndMs = parseWcDateMs(ev.prevEnd);
+        const pStMs = parseWcDateMs(ev.prevStore);
+
+        if (!isNaN(pEndMs) && !isNaN(pStMs) && now >= pEndMs && now < pStMs) {
+          prelim[ev.key] = { state: "STORE CLOSING", rank: 1.5, isBackRow: false, clockTarget: pStMs, isPrevStore: true };
+          hasStoreClosing = true;
+        } else if (!isNaN(sMs) && !isNaN(eMs) && now >= sMs && now < eMs) {
+          prelim[ev.key] = { state: "LIVE NOW", rank: 1, isBackRow: false, clockTarget: eMs };
+        } else if (!isNaN(eMs) && !isNaN(stMs) && now >= eMs && now < stMs) {
+          prelim[ev.key] = { state: "STORE CLOSING", rank: 1.5, isBackRow: false, clockTarget: stMs };
+          hasStoreClosing = true;
+        } else {
+          prelim[ev.key] = { state: null, sMs, eMs, stMs };
+        }
+      });
+
+      // Determine if any rotational event is LIVE NOW or STORE CLOSING, and find the very next future rotational event
+      const ROTATIONAL_KEYS = new Set(["operations", "holdout", "breach", "warpath", "skirmish"]);
+      let hasRotationalActiveOrStore = false;
+      let nextRotationalKey = null;
+      let nextRotationalStartMs = Infinity;
+      Object.values(EVENT_BRIEFS).forEach(ev => {
+        if (!ROTATIONAL_KEYS.has(ev.key)) return;
+        const p = prelim[ev.key];
+        if (p && (p.state === "LIVE NOW" || p.state === "STORE CLOSING")) {
+          hasRotationalActiveOrStore = true;
+        } else if (p && !p.state && !isNaN(p.sMs) && now < p.sMs && p.sMs < nextRotationalStartMs) {
+          nextRotationalStartMs = p.sMs;
+          nextRotationalKey = ev.key;
+        }
+      });
+
+      // Pass 2: Classify remaining events -> UPCOMING (next event once preceding goes LIVE/STORE CLOSING, or <=48h; moves to Active Row only after preceding store closes), SCHEDULED (Top Row), or ARCHIVED (Top Row)
+      Object.values(EVENT_BRIEFS).forEach(ev => {
+        const p = prelim[ev.key];
+        if (ev.isUtilityTab) {
+          eventStateByKey[ev.key] = p;
           const cBtn = document.getElementById(`tab-${ev.key}`);
           const cUnit = cBtn ? cBtn.closest(".event-tab-unit") : null;
           if (cUnit) cUnit.classList.add("is-soon-card");
           return;
         }
-        const sMs = parseWcDateMs(ev.start);
-        const eMs = parseWcDateMs(ev.end);
-        let state = "CONCLUDED";
-        let rank = 4;
-        if (!isNaN(sMs) && now < sMs) { state = "UPCOMING"; rank = 3; }
-        else if (!isNaN(eMs) && now < eMs) { state = "LIVE NOW"; rank = 1; }
-        // Front Row = LIVE NOW + Calendar; Back Row = UPCOMING (first) + CONCLUDED!
-        eventStateByKey[ev.key] = { state, rank, isBackRow: state !== "LIVE NOW" };
+
+        let state = p.state;
+        let rank = p.rank;
+        let isBackRow = p.isBackRow;
+        let clockTarget = p.clockTarget;
+
+        if (!state) {
+          if (!isNaN(p.sMs) && now < p.sMs) {
+            const within48h = (p.sMs - now) <= H48;
+            const isNextAfterLive = (ev.key === nextRotationalKey) && hasRotationalActiveOrStore;
+            if (within48h && !hasStoreClosing) {
+              state = "UPCOMING";
+              rank = 1.8;
+              isBackRow = false;
+              clockTarget = p.sMs;
+            } else if (within48h || isNextAfterLive) {
+              state = "UPCOMING";
+              rank = 2.8;
+              isBackRow = true;
+              clockTarget = p.sMs;
+            } else {
+              state = "SCHEDULED";
+              rank = 3;
+              isBackRow = true;
+              clockTarget = p.sMs;
+            }
+          } else {
+            state = "ARCHIVED";
+            rank = 4;
+            isBackRow = true;
+            clockTarget = NaN;
+          }
+        }
+
+        eventStateByKey[ev.key] = { state, rank, isBackRow, clockTarget, isPrevStore: Boolean(p.isPrevStore) };
 
         const el = document.getElementById(`tag-${ev.key}`);
         const btn = document.getElementById(`tab-${ev.key}`);
         const unit = btn ? btn.closest(".event-tab-unit") : null;
+        if (ev.prevSub && ev.nextSub && btn) {
+          const subEl = btn.querySelector(".mode-card-sub");
+          if (subEl) subEl.textContent = p.isPrevStore ? ev.prevSub : ev.nextSub;
+        }
         if (el) {
           el.className = "mode-live-tag";
-          if (state === "UPCOMING") el.classList.add("is-soon");
-          else if (state === "LIVE NOW") el.classList.add("is-live");
+          if (state === "LIVE NOW") el.classList.add("is-live");
+          else if (state === "STORE CLOSING") el.classList.add("is-store");
+          else if (state === "UPCOMING") el.classList.add("is-upcoming");
+          else if (state === "SCHEDULED") el.classList.add("is-soon");
           el.textContent = state;
         }
         if (unit) {
-          unit.classList.toggle("is-live-card", state === "LIVE NOW");
-          unit.classList.toggle("is-soon-card", state === "UPCOMING");
+          unit.classList.toggle("is-live-card", state === "LIVE NOW" || state === "STORE CLOSING");
+          unit.classList.toggle("is-soon-card", state === "UPCOMING" || state === "SCHEDULED");
         }
       });
       layoutFolderRows();
@@ -1515,18 +1600,25 @@
     }
 
     function updateAllTabClocks() {
-      const now = Date.now();
+      const now = (typeof window.__wtrDebugNowMs === "number") ? window.__wtrDebugNowMs : Date.now();
       Object.values(EVENT_BRIEFS).forEach(ev => {
         const clkEl = document.getElementById(`tclk-${ev.key}`);
         if (!clkEl || ev.isUtilityTab) return;
-        const sMs = parseWcDateMs(ev.start);
-        const eMs = parseWcDateMs(ev.end);
-        if (!isNaN(sMs) && now < sMs) {
-          clkEl.textContent = `⏳ T-${fmtShortCountdown(sMs - now)}`;
+        const meta = eventStateByKey[ev.key];
+        if (!meta || isNaN(meta.clockTarget) || meta.clockTarget <= now) {
+          clkEl.style.display = "none";
+          return;
+        }
+        if (meta.state === "STORE CLOSING") {
+          clkEl.textContent = `🛒 ${fmtShortCountdown(meta.clockTarget - now)}`;
+          clkEl.style.color = "#fbbf24";
+          clkEl.style.display = "inline-block";
+        } else if (meta.state === "UPCOMING" || meta.state === "SCHEDULED") {
+          clkEl.textContent = `⏳ T-${fmtShortCountdown(meta.clockTarget - now)}`;
           clkEl.style.color = "#7dd3fc";
           clkEl.style.display = "inline-block";
-        } else if (!isNaN(eMs) && now < eMs) {
-          clkEl.textContent = `⏱ ${fmtShortCountdown(eMs - now)}`;
+        } else if (meta.state === "LIVE NOW") {
+          clkEl.textContent = `⏱ ${fmtShortCountdown(meta.clockTarget - now)}`;
           clkEl.style.color = "#fef08a";
           clkEl.style.display = "inline-block";
         } else {
