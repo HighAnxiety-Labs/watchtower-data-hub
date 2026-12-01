@@ -936,6 +936,18 @@
       flex: 0 0 32px !important;
       align-items: stretch !important;
       box-sizing: border-box !important;
+      border: 1px solid color-mix(in srgb, var(--tab-color, #22d3ee) 55%, rgba(255,255,255,0.15)) !important;
+      border-top: 1px solid color-mix(in srgb, var(--tab-color, #22d3ee) 38%, rgba(255,255,255,0.12)) !important;
+      border-radius: 0 0 7px 7px !important;
+    }
+    .folder-front-row .event-tab-unit:has(.mode-card-btn.active) .event-subtabs,
+    .folder-front-row .event-tab-unit:hover .event-subtabs {
+      border-color: var(--tab-color, #22d3ee) !important;
+      border-top-color: color-mix(in srgb, var(--tab-color, #22d3ee) 55%, rgba(255,255,255,0.15)) !important;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--tab-color, #22d3ee) 28%, transparent) !important;
+    }
+    .folder-front-row .event-tab-unit .mode-card-btn {
+      border-bottom: none !important;
     }
     .folder-front-row .event-tab-unit .subtab-btn {
       height: 100% !important;

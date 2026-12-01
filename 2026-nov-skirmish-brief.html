@@ -1240,6 +1240,34 @@
       box-shadow: 0 0 16px rgba(255, 0, 0, 0.45) !important;
     }
   </style>
+  <style id="wtrSkirmishBannerFootFix">
+    .overview-col.banner-col {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: #060b10 !important;
+    }
+    .overview-col.banner-col .hero-banner-img {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      display: block !important;
+      flex: 0 0 auto !important;
+    }
+    .overview-col.banner-col .banner-foot {
+      position: static !important;
+      margin-top: auto !important;
+      flex-shrink: 0 !important;
+      width: 100% !important;
+      background: #081116 !important;
+      border-top: 1px solid #1a3530 !important;
+      padding: 9px 11px !important;
+    }
+  </style>
 </head>
 <body>
   <div class="brief-card">

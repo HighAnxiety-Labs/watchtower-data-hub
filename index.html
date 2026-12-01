@@ -672,8 +672,19 @@
   #bentoLinksGrid.tab-unit-grid {
     width: 46.875% !important;
     max-width: 100% !important;
-    margin: 0 auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    margin-left: var(--tier3-ml, auto) !important;
+    margin-right: auto !important;
     justify-content: center !important;
+  }
+  #bentoLinksGrid.opbriefs-lineup-grid,
+  #bentoLinksGrid.is-video-recon-grid {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
   #bentoLinksGrid.tab-unit-grid.is-opintel-cat-grid {
     display: flex !important;
@@ -880,7 +891,7 @@
   .bento-links-grid.tab-unit-grid { display: grid; grid-template-columns: repeat(var(--slot-count, 6), calc((100% - 40px) / 6)); justify-content: center; width: 100%; max-width: none; min-width: 0; gap: 28px 8px; align-items: stretch; }
   .bento-links-grid.tab-unit-grid.has-any-stack { align-items: start; }
   .bento-links-grid.tab-unit-grid.has-tab-gap { column-gap: calc((100% - 40px) / 6); }
-  .bento-links-grid.opbriefs-lineup-grid { width: 100%; max-width: none; min-width: 0; grid-template-columns: 1fr; gap: 6px; padding: 0 0 6px 0; border-top: none; }
+  .bento-links-grid.opbriefs-lineup-grid { width: 100% !important; max-width: none !important; min-width: 0 !important; margin-left: 0 !important; margin-right: 0 !important; grid-template-columns: 1fr; gap: 6px; padding: 0 0 6px 0; border-top: none; }
 
   /* 1-Top-Tab-Width Group Columns, Adjustable Card Height, Sub-Stacks & Category Columns (Tabs 1, 2, 3, 5, 6) */
   .bento-group-stack { grid-column: span var(--grp-span, 1); display: flex; flex-direction: column; gap: 0; min-width: 0; height: 100%; position: relative; }
@@ -1846,6 +1857,11 @@
   }
   #bentoLinksGrid.is-vault-grid .bento-v-title, #bentoLinksGrid.is-vault-bridged-grid .bento-v-title {
     color: #c4b5fd !important;
+  }
+  /* Full 4-side color border around Tier 2 buttons */
+  .wtr-subtab-btn {
+    border: 1.5px solid var(--st-color, #38bdf8) !important;
+    border-top: 3px solid var(--st-color, #38bdf8) !important;
   }</style>
 </head>
 <!-- ==================== END BLOCK 1: HEAD & CSS STYLES ==================== -->
@@ -5787,6 +5803,8 @@ function formatOpBriefStackedTitleHtml(rawName) {
     gridEl.classList.remove("opbriefs-lineup-grid", "tab-unit-grid", "filter-mode-grid", "has-tab-gap", "has-tab-gap-md", "has-any-stack", "is-vault-bridged-grid", "is-vault-grid", "is-opintel-cat-grid", "is-video-recon-grid");
     gridEl.style.removeProperty("--slot-count");
     gridEl.style.removeProperty("--slot-count-md");
+    gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
+    gridEl.style.removeProperty("margin-right");
     normalizeAndReindexSectionCards(activeCommandKey);
 
     const isMasterStudio = Boolean(document.getElementById("adminPanel"));
@@ -7891,6 +7909,24 @@ function formatOpBriefStackedTitleHtml(rawName) {
   }
 
   function openPopout(url, eventHint = "") {
+    const rawCheck = (String(url || "") + " " + String(eventHint || "")).toLowerCase();
+    if (typeof window.openMaster3EventTab === "function" && !rawCheck.includes("calculator") && !rawCheck.includes("<html")) {
+      let evKey = "";
+      if (rawCheck.includes("skirmish")) evKey = "skirmish";
+      else if (rawCheck.includes("shadow-ops") || rawCheck.includes("shadow ops") || rawCheck.includes("drifting dragon")) evKey = "shadowops";
+      else if (rawCheck.includes("pvp-season") || rawCheck.includes("pvp season") || rawCheck.includes("pvp s60")) evKey = "pvp";
+      else if (rawCheck.includes("holdout")) evKey = "holdout";
+      else if (rawCheck.includes("sector-breach") || rawCheck.includes("sector breach")) evKey = "breach";
+      else if (rawCheck.includes("operation") || rawCheck.includes("cold front") || rawCheck.includes("nightmare")) evKey = "operations";
+      else if (rawCheck.includes("warpath")) evKey = "warpath";
+      else if (rawCheck.includes("2026-calendar")) evKey = "calendar";
+      if (evKey) {
+        window.openMaster3EventTab(evKey);
+        const m3 = document.getElementById("wtrMaster3Grid");
+        if (m3) m3.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
     const rawStr = String(url || "").trim();
 
     if (rawStr.startsWith("<") && (rawStr.toLowerCase().includes("<html") || rawStr.toLowerCase().includes("<!doctype") || rawStr.toLowerCase().includes("<iframe") || rawStr.toLowerCase().includes("<div"))) {
@@ -10485,6 +10521,25 @@ function formatOpBriefStackedTitleHtml(rawName) {
     if (typeof markPopoutIntelSeen === "function") {
       markPopoutIntelSeen(rawStr, eventHint);
     }
+    const rawCheck = (rawStr + " " + String(eventHint || "")).toLowerCase();
+    if (typeof window.openMaster3EventTab === "function" && !rawCheck.includes("calculator") && !rawCheck.includes("<html")) {
+      let evKey = "";
+      if (rawCheck.includes("skirmish")) evKey = "skirmish";
+      else if (rawCheck.includes("shadow-ops") || rawCheck.includes("shadow ops") || rawCheck.includes("drifting dragon")) evKey = "shadowops";
+      else if (rawCheck.includes("pvp-season") || rawCheck.includes("pvp season") || rawCheck.includes("pvp s60")) evKey = "pvp";
+      else if (rawCheck.includes("holdout")) evKey = "holdout";
+      else if (rawCheck.includes("sector-breach") || rawCheck.includes("sector breach")) evKey = "breach";
+      else if (rawCheck.includes("operation") || rawCheck.includes("cold front") || rawCheck.includes("nightmare")) evKey = "operations";
+      else if (rawCheck.includes("warpath")) evKey = "warpath";
+      else if (rawCheck.includes("2026-calendar")) evKey = "calendar";
+      if (evKey) {
+        if (typeof closeInlineModuleViewport === "function") closeInlineModuleViewport(false);
+        window.openMaster3EventTab(evKey);
+        const m3 = document.getElementById("wtrMaster3Grid");
+        if (m3) m3.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
     const decUrl = (u) => (u && window.WTRViewMode && typeof window.WTRViewMode.decorateUrl === "function") ? window.WTRViewMode.decorateUrl(u) : u;
 
     if (rawStr && (rawStr.startsWith("./") || rawStr.startsWith("../") || /\.html($|\?|#)/i.test(rawStr))) {
@@ -12741,7 +12796,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
     if (typeof activeCommandKey !== "undefined") activeCommandKey = null;
     if (gridEl) {
       gridEl.innerHTML = "";
-      gridEl.style.removeProperty("margin-left");
+      gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
       gridEl.style.removeProperty("margin-right");
     }
     if (drawerWrap) {
@@ -12767,7 +12822,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       activeCommandKey = null;
       if (gridEl) {
         gridEl.innerHTML = "";
-        gridEl.style.removeProperty("margin-left");
+        gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
         gridEl.style.removeProperty("margin-right");
       }
       window.syncMaster3Ui();
@@ -12798,14 +12853,14 @@ function formatOpBriefStackedTitleHtml(rawName) {
     const gridEl = document.getElementById("bentoLinksGrid");
     const subBar = document.getElementById("wtrMasterSubTabs");
     if (!drawerWrap || !gridEl) return;
-    if (!subBar || !subBar.classList.contains("visible") || window.innerWidth <= 768 || !gridEl.classList.contains("tab-unit-grid")) {
-      gridEl.style.removeProperty("margin-left");
+    if (!subBar || !subBar.classList.contains("visible") || window.innerWidth <= 768 || !gridEl.classList.contains("tab-unit-grid") || gridEl.classList.contains("opbriefs-lineup-grid") || gridEl.classList.contains("is-video-recon-grid") || (typeof activeCommandKey !== "undefined" && (activeCommandKey === "opBriefs" || activeCommandKey === "videoRecon"))) {
+      gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
       gridEl.style.removeProperty("margin-right");
       return;
     }
     const activeSub = subBar.querySelector(".wtr-subtab-btn.active");
     if (!activeSub) {
-      gridEl.style.removeProperty("margin-left");
+      gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
       gridEl.style.removeProperty("margin-right");
       return;
     }
@@ -12816,8 +12871,9 @@ function formatOpBriefStackedTitleHtml(rawName) {
     const parentCenterX = (subRect.left + subRect.width / 2) - wrapRect.left;
     let targetLeft = parentCenterX - (gridW / 2);
     targetLeft = Math.max(0, Math.min(wrapRect.width - gridW, targetLeft));
-    gridEl.style.setProperty("margin-left", Math.round(targetLeft) + "px", "important");
-    gridEl.style.setProperty("margin-right", "auto", "important");
+    gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml");
+    gridEl.style.removeProperty("margin-right");
+    gridEl.style.setProperty("--tier3-ml", Math.round(targetLeft) + "px");
   };
   window.addEventListener("resize", function() {
     if (typeof window.alignTier3UnderActiveSubTab === "function") {
@@ -12850,6 +12906,11 @@ function formatOpBriefStackedTitleHtml(rawName) {
       subBar.classList.remove("visible", "has-active-sub");
       subBar.innerHTML = "";
       document.body.classList.toggle("wtr-tier2-deep", activeGroup === "eventBriefs");
+      const gEl = document.getElementById("bentoLinksGrid");
+      if (gEl) {
+        gEl.style.removeProperty("margin-left"); gEl.style.removeProperty("--tier3-ml");
+        gEl.style.removeProperty("margin-right");
+      }
       return;
     }
     const grp = WTR_MASTER_GROUPS[activeGroup];
@@ -12894,7 +12955,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         activeMasterGroupOnly = gKey;
         activeCommandKey = null;
         const gridEl = document.getElementById("bentoLinksGrid");
-        if (gridEl) { gridEl.innerHTML = ""; gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("margin-right"); }
+        if (gridEl) { gridEl.innerHTML = ""; gridEl.style.removeProperty("margin-left"); gridEl.style.removeProperty("--tier3-ml"); gridEl.style.removeProperty("margin-right"); }
         window.syncMaster3Ui();
         return;
       }
