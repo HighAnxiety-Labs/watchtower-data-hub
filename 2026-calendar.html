@@ -1651,87 +1651,130 @@
       font-size: 16px !important;
     }
 
-    /* Monthly MASTER_DB Unit Montage Wings (Fills Left First, Then Flows to Right) */
-    .wtr-montage-wing {
+    /* Symmetrical 3-Column Embed Header: Left (NEW ASSETS) | Center (EVENT DECK) | Right (UPGRADED ASSETS) */
+    html.wtr-cal-embed .header {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+      align-items: stretch !important;
+      gap: 14px !important;
+      padding: 10px 12px !important;
+    }
+
+    .wtr-slide-wing {
       display: none;
       flex-direction: column;
-      gap: 6px;
-      height: 100%;
       justify-content: center;
       min-width: 0;
+      width: 100%;
     }
-    html.wtr-cal-embed .wtr-montage-wing { display: flex; }
-    .wtr-montage-wing.left-wing { grid-column: 1; align-items: flex-end; }
-    .wtr-montage-wing.right-wing { grid-column: 3; align-items: flex-start; }
+    html.wtr-cal-embed .wtr-slide-wing { display: flex; }
+    .wtr-slide-wing.left-wing  { grid-column: 1; align-items: stretch; }
+    .wtr-slide-wing.right-wing { grid-column: 3; align-items: stretch; }
 
-    .wtr-montage-hdr {
-      font-family: "Courier New", Consolas, monospace;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: #38bdf8;
-      opacity: 0.9;
-      white-space: nowrap;
-    }
-    .wtr-montage-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 118px);
-      gap: 8px;
-    }
-    @media (max-width: 1320px) {
-      .wtr-montage-grid { grid-template-columns: repeat(1, 118px); }
-    }
-    @media (max-width: 1080px) {
-      html.wtr-cal-embed .wtr-montage-wing { display: none !important; }
-      html.wtr-cal-embed .header { display: flex !important; justify-content: center !important; }
-    }
-
-    .wtr-m-tile {
-      position: relative;
+    .wtr-slide-pod {
       display: flex;
       flex-direction: column;
-      width: 118px;
-      height: auto;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #040910;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-      cursor: pointer;
-    }
-    .wtr-m-tile:hover {
-      transform: translateY(-2px) scale(1.03);
-      border-color: #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
-      z-index: 5;
-    }
-    .wtr-m-tile img {
       width: 100%;
-      height: 106px;
-      object-fit: contain;
-      object-position: center center;
-      display: block;
-      background: #040910;
-      padding: 2px;
+      max-width: 380px;
+      height: 100%;
+      min-height: 268px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #060d18;
+      border: 1.5px solid var(--pod-accent, #38bdf8);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.18s ease, opacity 0.18s ease;
     }
-    .wtr-m-name {
+    .wtr-slide-wing.left-wing  .wtr-slide-pod { margin-left: auto; }
+    .wtr-slide-wing.right-wing .wtr-slide-pod { margin-right: auto; }
+    .wtr-slide-pod.is-new-pod {
+      --pod-accent: #00e676;
+    }
+    .wtr-slide-pod.is-updated-pod {
+      --pod-accent: #facc15;
+    }
+    .wtr-slide-pod.is-empty {
+      opacity: 0.52;
+    }
+
+    .wtr-slide-hdr {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 4px;
-      min-height: 24px;
+      padding: 6px 10px;
+      background: rgba(4, 9, 16, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       font-family: "Courier New", Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #f1f5f9;
-      text-align: center;
-      white-space: normal;
-      word-break: break-word;
-      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--pod-accent, #38bdf8);
+    }
+
+    .wtr-slide-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #040910;
+      padding: 8px;
+      min-height: 0;
+    }
+    .wtr-slide-empty-bay {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+    }
+
+    /* Non-clickable Thumbnail Grid (1-up large, 2-up side-by-side, 2x2, or 3x2) */
+    .wtr-slide-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(var(--sg-cols, 1), minmax(0, 1fr));
+      gap: 8px;
+      align-content: center;
+      justify-items: center;
+    }
+    .wtr-sg-card {
+      width: 100%;
+      max-width: var(--sg-max-w, 220px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #060d18;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      pointer-events: none;
+    }
+    .wtr-sg-card img {
+      width: 100%;
+      height: var(--sg-img-h, 198px);
+      object-fit: contain;
+      object-position: center center;
+      background: #03070d;
+      padding: 3px;
+      display: block;
+    }
+    .wtr-sg-lbl {
+      padding: 5px 4px;
       background: #050b14;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-family: "Courier New", Consolas, monospace;
+      font-size: var(--sg-font, 11px);
+      font-weight: 900;
+      color: #f8fafc;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.4px;
+    }
+
+    @media (max-width: 1080px) {
+      html.wtr-cal-embed .wtr-slide-wing { display: none !important; }
+      html.wtr-cal-embed .header { display: flex !important; justify-content: center !important; }
     }
 
     /* Floating Hover Preview Pod */
@@ -1786,21 +1829,39 @@
           var cb = document.createElement('div');
           cb.id = 'wtrCalInnerBottomBar';
           cb.style.cssText = 'background:#05080d;border-top:1px solid #0369a1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:36px;font-family:"Courier New",Consolas,monospace;font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;';
-          cb.innerHTML = '<span style="justify-self:start;padding:7px 14px;color:#e2e8f0;white-space:nowrap;"><span style="color:#38bdf8;">■</span> 2026</span>'
+          cb.innerHTML = '<span style="justify-self:start;padding:7px 14px;color:#e2e8f0;white-space:nowrap;"><span style="color:#38bdf8;">■</span> <span id="wtrCalBottomUpdatedStamp">LAST UPDATED: DEC 1, 2026</span></span>'
             + '<span style="justify-self:center;min-width:390px;text-align:center;background:#0369a1;color:#fff;padding:7px 32px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%);white-space:nowrap;">UNCLASSIFIED // CALENDAR BRIEF</span>'
             + '<a href="./index.html" target="_top" style="justify-self:end;padding:7px 14px;color:#facc15;text-decoration:none;white-space:nowrap;">🏠 MAIN PAGE ↗</a>';
           tf.appendChild(cb);
+          window.updateCalBottomUpdatedDate = function(tsOverride) {
+            try {
+              var el = document.getElementById('wtrCalBottomUpdatedStamp');
+              if (!el) return;
+              var cands = [];
+              if (typeof tsOverride === 'number' && !isNaN(tsOverride) && tsOverride > 0) cands.push(tsOverride);
+              if (typeof calState !== 'undefined' && calState && calState.savedAt) cands.push(Number(calState.savedAt));
+              if (document.lastModified) {
+                var dm = Date.parse(document.lastModified);
+                if (!isNaN(dm) && dm > 0) cands.push(dm);
+              }
+              var best = cands.length ? Math.max.apply(null, cands) : Date.now();
+              var dt = new Date(best);
+              var moNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+              el.textContent = 'LAST UPDATED: ' + moNames[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+            } catch (e) {}
+          };
+          window.updateCalBottomUpdatedDate();
         }
         var hdr = document.querySelector('.header');
         if (!hdr) return;
 
-        // Create Left & Right Montage Wings + Floating Hover Pod
+        // Create Symmetrical Left (UPDATED ASSETS) & Right (NEW ASSETS) Slideshow Wings
         var leftWing = document.createElement('div');
-        leftWing.className = 'wtr-montage-wing left-wing';
-        leftWing.id = 'wtrMontageLeft';
+        leftWing.className = 'wtr-slide-wing left-wing';
+        leftWing.id = 'wtrSlideLeftWing';
         var rightWing = document.createElement('div');
-        rightWing.className = 'wtr-montage-wing right-wing';
-        rightWing.id = 'wtrMontageRight';
+        rightWing.className = 'wtr-slide-wing right-wing';
+        rightWing.id = 'wtrSlideRightWing';
         hdr.insertBefore(leftWing, hdr.firstChild);
         hdr.appendChild(rightWing);
 
@@ -1832,8 +1893,11 @@
           a.href = './asset-briefs.html?unit=' + encodeURIComponent(u.name);
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
+          var subMeta = [u.faction, u.cls].filter(function(x){ return x && String(x).toUpperCase() !== 'NONE'; }).join(' • ');
           a.innerHTML = '<img src="' + normImgUrl(u.img) + '" alt="' + u.name + '" onerror="this.src=\'./assets/images/wtr-logo.png\'">'
-            + '<span class="wtr-m-name">' + u.name + '</span>';
+            + '<div class="wtr-m-caption"><span class="wtr-m-name">' + u.name + '</span>'
+            + (subMeta ? '<span class="wtr-m-sub">' + subMeta + '</span>' : '')
+            + '</div>';
           a.addEventListener('mouseenter', function(ev){
             document.getElementById('wtrPodImg').src = normImgUrl(u.img);
             document.getElementById('wtrPodTitle').textContent = u.name;
@@ -1852,36 +1916,113 @@
         function isNewPlayerAsset(u) {
           if (!u) return false;
           var tag = String(u.tag || '').toUpperCase();
-          if (tag === 'FOE' || tag === 'HOSTILE' || tag === 'UPD') return false;
-          var chk = (String(u.cls || '') + ' ' + String(u.faction || '') + ' ' + String(u.release || '')).toUpperCase();
-          if (/HOSTILE|FOE|ENEMY|WINTERFORCE|KANE|ONYX|NPC|BOSS|UPD|REV|REFIT/.test(chk)) return false;
+          if (tag === 'FOE' || tag === 'HOSTILE') return false;
+          var chk = (String(u.cls || '') + ' ' + String(u.faction || '')).toUpperCase();
+          if (/HOSTILE|FOE|ENEMY|WINTERFORCE|KANE|ONYX|NPC|BOSS/.test(chk)) return false;
           return true;
         }
 
+        var EVENT_ASSET_MAP = {
+          'DEC:nightmare': { newU: ['COALHEART'], updU: ['MAMA BURNS', 'ARGUS', 'DYAD & TWIN'] },
+          'DEC:skirmish2': { newU: ['MAMA BURNS'], updU: ['DYAD & TWIN'] },
+          'DEC:phase1':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'DEC:phase2':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'DEC:phase3':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'NOV:skirmish1': { newU: ['DIXON'], updU: ['DUTCH', 'MR. BRAINES'] },
+          'NOV:nightmare': { newU: ['ARGUS'], updU: ['DIXON', 'DYAD & TWIN', 'BARON ANANSI'] },
+          'NOV:holdout':   { newU: [], updU: ['DYAD & TWIN', 'ARGUS', 'BARON ANANSI', 'LANDLOCKE'] },
+          'NOV:breach':    { newU: ['ESCORT'], updU: ['JUGGERNAUT'] },
+          'NOV:skirmish2': { newU: ['MAMA BURNS'], updU: ['DYAD & TWIN'] },
+          'NOV:phase1':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'NOV:phase2':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'NOV:phase3':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] }
+        };
+
+        var hoverTimers = { left: null, right: null };
+        var activeHoverKey = null;
+
+        function findUnitByName(name) {
+          var q = String(name || '').toUpperCase();
+          return masterUnits.find(function(u){ return isNewPlayerAsset(u) && String(u.name || '').toUpperCase() === q; }) || null;
+        }
+
+        function renderHoverBox(container, names, kind) {
+          if (hoverTimers[kind]) { clearInterval(hoverTimers[kind]); hoverTimers[kind] = null; }
+          var isNew = (kind === 'left');
+          var baseTitle = isNew ? 'NEW ASSETS' : 'UPGRADED ASSETS';
+          var podCls = isNew ? 'is-new-pod' : 'is-updated-pod';
+          var units = (names || []).map(findUnitByName).filter(Boolean);
+
+          if (!units.length) {
+            container.innerHTML = '<div class="wtr-slide-pod ' + podCls + ' is-empty">'
+              + '<div class="wtr-slide-hdr"><span>' + baseTitle + '</span></div>'
+              + '<div class="wtr-slide-body"><div class="wtr-slide-empty-bay"></div></div>'
+              + '</div>';
+            return;
+          }
+
+          var idx = 0;
+          var hdrText = baseTitle + ' (' + units.length + ')';
+
+          container.innerHTML = '<div class="wtr-slide-pod ' + podCls + '">'
+            + '<div class="wtr-slide-hdr"><span>' + hdrText + '</span></div>'
+            + '<div class="wtr-slide-body">'
+            +   '<div class="wtr-sg-card" style="--sg-max-w: 224px; --sg-img-h: 196px; --sg-font: 12px;">'
+            +     '<img src="" alt="" onerror="this.src=\'./assets/images/wtr-logo.png\'">'
+            +     '<span class="wtr-sg-lbl"></span>'
+            +   '</div>'
+            + '</div></div>';
+
+          var imgEl = container.querySelector('.wtr-sg-card img');
+          var lblEl = container.querySelector('.wtr-sg-lbl');
+
+          function showIdx(i) {
+            idx = ((i % units.length) + units.length) % units.length;
+            var u = units[idx];
+            imgEl.src = normImgUrl(u.img);
+            imgEl.alt = u.name;
+            lblEl.textContent = u.name;
+          }
+
+          showIdx(0);
+          if (units.length > 1) {
+            hoverTimers[kind] = setInterval(function(){
+              showIdx(idx + 1);
+            }, 4500);
+          }
+        }
+
         function renderMonthlyMontage() {
+          activeHoverKey = null;
+          renderHoverBox(leftWing, [], 'left');
+          renderHoverBox(rightWing, [], 'right');
+        }
+
+        window.__wtrSpotlightEventKey = function(evKey) {
+          if (evKey === activeHoverKey) return;
+          activeHoverKey = evKey;
           var mo = getActiveMonthPrefix();
-          var activeYr = String((typeof calState !== 'undefined' && calState && calState.calYear) ? calState.calYear : 2026);
-          var matched = masterUnits.filter(function(u){
-            if (!isNewPlayerAsset(u)) return false;
-            var rel = String(u.release || '').toUpperCase();
-            if (activeYr === '2026' && Array.isArray(u.months) && u.months.indexOf(mo) >= 0) return true;
-            return rel.indexOf(mo) >= 0 && rel.indexOf(activeYr) >= 0;
+          var cfg = EVENT_ASSET_MAP[mo + ':' + evKey];
+          if (!cfg) {
+            renderHoverBox(leftWing, [], 'left');
+            renderHoverBox(rightWing, [], 'right');
+            return;
+          }
+          renderHoverBox(leftWing, cfg.newU, 'left');
+          renderHoverBox(rightWing, cfg.updU, 'right');
+        };
+
+        var hubBox = document.getElementById('mainHudLegendBar');
+        if (hubBox) {
+          hubBox.addEventListener('mouseover', function(ev){
+            var badge = ev.target && ev.target.closest ? ev.target.closest('[data-leg-key]') : null;
+            if (!badge) return;
+            var k = badge.getAttribute('data-leg-key');
+            if (k) window.__wtrSpotlightEventKey(k);
           });
-          // Fill LEFT wing first (up to 4 tiles), then flow remaining tiles over to RIGHT wing!
-          var leftList = matched.slice(0, 4);
-          var rightList = matched.slice(4, 8);
-
-          leftWing.innerHTML = leftList.length
-            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' NEW ASSETS (' + matched.length + ')</div><div class="wtr-montage-grid" id="wtrMLGrid"></div>'
-            : '';
-          rightWing.innerHTML = rightList.length
-            ? '<div class="wtr-montage-hdr">⚡ ' + mo + ' NEW ASSETS</div><div class="wtr-montage-grid" id="wtrMRGrid"></div>'
-            : '';
-
-          var lg = document.getElementById('wtrMLGrid');
-          var rg = document.getElementById('wtrMRGrid');
-          if (lg) leftList.forEach(function(u){ lg.appendChild(buildTile(u, mo)); });
-          if (rg) rightList.forEach(function(u){ rg.appendChild(buildTile(u, mo)); });
+          hubBox.addEventListener('mouseleave', function(){
+            renderMonthlyMontage();
+          });
         }
 
         // Live MASTER_DB Google Sheet JSONP sync (auto-discovers all Jan–Dec 2026 units!)
@@ -10898,7 +11039,7 @@
   }
 
   function persistCalendarStateToLocal() {
-    calState.savedAt = Date.now();
+    calState.savedAt = Date.now(); if (typeof window.updateCalBottomUpdatedDate === "function") window.updateCalBottomUpdatedDate(calState.savedAt);
     try { localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(calState)); } catch (e) {}
   }
 
@@ -11181,7 +11322,7 @@
           calState.legendItems = JSON.parse(JSON.stringify(calState.monthsVault[curKey].legendItems));
         }
         if (typeof renderLegendDom === "function") renderLegendDom();
-        if (typeof renderCalendarGridDom === "function") renderCalendarGridDom();
+        if (typeof renderCalendarGridDom === "function") renderCalendarGridDom(); if (typeof window.updateCalBottomUpdatedDate === "function") window.updateCalBottomUpdatedDate(Date.now());
       }
     } catch (e) {}
   }
