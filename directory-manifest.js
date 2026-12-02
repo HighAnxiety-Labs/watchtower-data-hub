@@ -1,8 +1,8 @@
 // AUTO-GENERATED WATCHTOWER DIRECTORY & LIVE TICKER MANIFEST
 // Updated automatically by Sync-WTR-Folders.bat or live HTTP/GitHub/MASTER_DB scanner.
 window.WTR_DIRECTORY_MANIFEST = {
-    "generatedAt":  "2026-11-27T10:18:56-08:00",
-    "generatedMs":  1795803532661,
+    "generatedAt":  "2026-12-01T20:36:36-08:00",
+    "generatedMs":  1796186196733,
     "activeFiles":  [
                         "2026-calendar.html",
                         "2026-dec-operation-brief.html",
@@ -19,6 +19,7 @@ window.WTR_DIRECTORY_MANIFEST = {
                         "cc-22-pre-release.html",
                         "cc22-upgrade-path.html",
                         "damage-type.html",
+                        "event-briefs.html",
                         "event-calculator.html",
                         "faction-intel.html",
                         "keyboard-commands.html",
@@ -62,183 +63,183 @@ window.WTR_DIRECTORY_MANIFEST = {
                               "file":  "2026-calendar.html",
                               "path":  "./2026-calendar.html",
                               "title":  "War Commander 2026 Calendar Command Deck",
-                              "modifiedAt":  "2026-11-22T05:12:33Z",
-                              "modifiedMs":  1795324353431
+                              "modifiedAt":  "2026-12-02T04:20:44Z",
+                              "modifiedMs":  1796185244644
                           },
                           {
                               "file":  "2026-dec-operation-brief.html",
                               "path":  "./2026-dec-operation-brief.html",
-                              "title":  "2026-dec-operation-brief",
-                              "modifiedAt":  "2026-11-26T07:38:41Z",
-                              "modifiedMs":  1795678721372
+                              "title":  "DEC 2026 OPERATION: COLD FRONT",
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196664
                           },
                           {
                               "file":  "2026-nov-holdout-brief.html",
                               "path":  "./2026-nov-holdout-brief.html",
-                              "title":  "2026-nov-holdout-brief",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461668
+                              "title":  "NOV 2026 HOLDOUT Tactical Brief \u0026amp; Calculator",
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196645
                           },
                           {
                               "file":  "2026-nov-sector-breach-brief.html",
                               "path":  "./2026-nov-sector-breach-brief.html",
                               "title":  "NOV 2026 SECTOR BREACH Tactical Brief",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461670
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196675
                           },
                           {
                               "file":  "2026-nov-shadow-ops-brief.html",
                               "path":  "./2026-nov-shadow-ops-brief.html",
                               "title":  "SHADOW OPS: DRIFTING DRAGON (Chapter 1–3 Tactical Brief)",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461677
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196659
                           },
                           {
                               "file":  "2026-nov-skirmish-brief.html",
                               "path":  "./2026-nov-skirmish-brief.html",
                               "title":  "NOV 2026 SKIRMISH (Mama Burnes Brief)",
-                              "modifiedAt":  "2026-11-26T03:26:55Z",
-                              "modifiedMs":  1795663615010
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196656
                           },
                           {
                               "file":  "2026-pvp-season-60-brief.html",
                               "path":  "./2026-pvp-season-60-brief.html",
                               "title":  "PVP SEASON 60 Operational Brief (NOV 12 – DEC 30, 2026)",
-                              "modifiedAt":  "2026-11-22T06:18:36Z",
-                              "modifiedMs":  1795328316012
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196673
                           },
                           {
                               "file":  "agency-contractors.html",
                               "path":  "./agency-contractors.html",
-                              "title":  "Rgency Contractors \u0026 Base Loadout Planner",
-                              "modifiedAt":  "2026-11-23T00:55:12Z",
-                              "modifiedMs":  1795395312911
+                              "title":  "Agency Contractors \u0026amp; Base Loadout Planner",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956764
                           },
                           {
                               "file":  "asset-briefs.html",
                               "path":  "./asset-briefs.html",
                               "title":  "WatchToweR Hub — Asset Briefs | Gallery",
-                              "modifiedAt":  "2026-11-26T19:40:31Z",
-                              "modifiedMs":  1795722031460
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956767
                           },
                           {
                               "file":  "asset-matchup.html",
                               "path":  "./asset-matchup.html",
-                              "title":  "Asset Threat Radar \u0026 Matchup Simulator",
-                              "modifiedAt":  "2026-11-26T16:35:44Z",
-                              "modifiedMs":  1795710944551
+                              "title":  "Asset Threat Radar \u0026amp; Matchup Simulator",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956784
                           },
                           {
                               "file":  "base-defense-planning.html",
                               "path":  "./base-defense-planning.html",
                               "title":  "[-WTR-] Base Defense Planning — Zone Control \u0026 Choke Architecture",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353961
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956785
                           },
                           {
                               "file":  "building-briefs.html",
                               "path":  "./building-briefs.html",
                               "title":  "WatchToweR Hub — Building Briefs | Gallery",
-                              "modifiedAt":  "2026-11-23T05:31:27Z",
-                              "modifiedMs":  1795411887387
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956787
                           },
                           {
                               "file":  "cc-22-pre-release.html",
                               "path":  "./cc-22-pre-release.html",
                               "title":  "Command Center 22 Pre-Release Briefing",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353966
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956787
                           },
                           {
                               "file":  "cc22-upgrade-path.html",
                               "path":  "./cc22-upgrade-path.html",
                               "title":  "Post-CC22 Upgrade Priority Roadmap",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353964
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956788
                           },
                           {
                               "file":  "damage-type.html",
                               "path":  "./damage-type.html",
-                              "title":  "Damage Type Matrix \u0026 Armor Rework",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461692
+                              "title":  "Damage Type Matrix \u0026amp; Armor Rework",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956790
+                          },
+                          {
+                              "file":  "event-briefs.html",
+                              "path":  "./event-briefs.html",
+                              "title":  "Unified Event Briefs \u0026amp; Archive Hub",
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196683
                           },
                           {
                               "file":  "event-calculator.html",
                               "path":  "./event-calculator.html",
-                              "title":  "Multi-Event XP \u0026 Store Requisition Calculator",
-                              "modifiedAt":  "2026-11-26T04:34:01Z",
-                              "modifiedMs":  1795667641796
+                              "title":  "Multi-Event XP \u0026amp; Store Requisition Calculator",
+                              "modifiedAt":  "2026-12-02T04:36:36Z",
+                              "modifiedMs":  1796186196654
                           },
                           {
                               "file":  "faction-intel.html",
                               "path":  "./faction-intel.html",
                               "title":  "Faction Intel (Equinox • Rangers • Corpus • Sentinels)",
-                              "modifiedAt":  "2026-11-23T00:55:12Z",
-                              "modifiedMs":  1795395312894
-                          },
-                          {
-                              "file":  "index.html",
-                              "path":  "./index.html",
-                              "title":  "WatchToweR Command Center",
-                              "modifiedAt":  "2026-11-27T17:31:12Z",
-                              "modifiedMs":  1795800672393
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956795
                           },
                           {
                               "file":  "keyboard-commands.html",
                               "path":  "./keyboard-commands.html",
-                              "title":  "Keyboard Commands \u0026 Hotkey Matrix",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353980
+                              "title":  "Keyboard Commands \u0026amp; Hotkey Matrix",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956796
                           },
                           {
                               "file":  "operation-blue-baron.html",
                               "path":  "./operation-blue-baron.html",
-                              "title":  "operation-blue-baron",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461726
+                              "title":  "NOV 2026 OPERATION: BLUE BARON Inline Studio",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956799
                           },
                           {
                               "file":  "platoon-guide.html",
                               "path":  "./platoon-guide.html",
-                              "title":  "Platoon Formations \u0026 Management Guide",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353958
+                              "title":  "Platoon Formations \u0026amp; Management Guide",
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956808
                           },
                           {
                               "file":  "report-war-crimes.html",
                               "path":  "./report-war-crimes.html",
                               "title":  "WatchToweR Data Hub — Report War Crimes",
-                              "modifiedAt":  "2026-11-22T04:56:09Z",
-                              "modifiedMs":  1795323369386
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956810
                           },
                           {
                               "file":  "sector-status-sheet.html",
                               "path":  "./sector-status-sheet.html",
                               "title":  "Player Sector Status Board (Sectors 001–200)",
-                              "modifiedAt":  "2026-11-19T16:39:13Z",
-                              "modifiedMs":  1795106353975
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956812
                           },
                           {
                               "file":  "vault-event-history.html",
                               "path":  "./vault-event-history.html",
                               "title":  "[-WTR-] Vault — Self-Populating Event History Directory",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461731
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956813
                           },
                           {
                               "file":  "wallpaper_generator.html",
                               "path":  "./wallpaper_generator.html",
                               "title":  "Tactical Callsign Wallpaper Generator | WatchToweR Data Hub",
-                              "modifiedAt":  "2026-11-27T18:18:33Z",
-                              "modifiedMs":  1795803513639
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956815
                           },
                           {
                               "file":  "whats-broken.html",
                               "path":  "./whats-broken.html",
                               "title":  "What\u0027s Broken in War Commander",
-                              "modifiedAt":  "2026-11-22T21:54:21Z",
-                              "modifiedMs":  1795384461732
+                              "modifiedAt":  "2026-11-30T07:49:16Z",
+                              "modifiedMs":  1796024956816
                           }
                       ],
     "activeDefects":  [
