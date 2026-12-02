@@ -2052,38 +2052,57 @@
           </div>
 
           <div class="chapter-foot-line" style="color: #6ee7b7;">
-            Store Closes Dec 2 @ 11:59 PM PST
+            Chapter Ends Dec 2 @ 11:59 PM PST
           </div>
         </div>
 
         <!-- BOX 3 OF 4: CHAPTER 2 -->
-        <div class="equal-box-frame equal-chapter-box">
+        <div class="equal-box-frame equal-chapter-box" id="ch2Box">
           <div class="chapter-head-bar">
             <span class="chapter-title-lg" style="color: #e0e7ff;">CHAPTER 2</span>
             <div class="chapter-sub-badge" style="color: #a5b4fc;">
               <span>DECEMBER 2026</span>
+              <span id="ch2StatusBadge" style="color: #fbbf24;">● SCHEDULED</span>
             </div>
           </div>
 
           <div class="phase-stack-tall">
-            <div class="beam-row-tall beam-p1 is-tbd">
-              <div class="beam-phase-title"><span>PHASE 4</span></div>
-              <div class="beam-phase-dates" style="color: #c7d2fe;">December Dates Pending</div>
+            <div class="beam-row-tall beam-p1" id="beamRowP4">
+              <div class="beam-phase-title">
+                <span>PHASE 4</span>
+                <span class="phase-live-pip" id="pipP4" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #e0e7ff;">
+                <div>Fri, Dec 11 @ 10:00 AM PST →</div>
+                <div>Fri, Dec 18 @ 10:00 AM PST</div>
+              </div>
             </div>
 
-            <div class="beam-row-tall beam-p2 is-tbd">
-              <div class="beam-phase-title"><span>PHASE 5</span></div>
-              <div class="beam-phase-dates" style="color: #bae6fd;">December Dates Pending</div>
+            <div class="beam-row-tall beam-p2" id="beamRowP5">
+              <div class="beam-phase-title">
+                <span>PHASE 5</span>
+                <span class="phase-live-pip" id="pipP5" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #bae6fd;">
+                <div>Fri, Dec 18 @ 10:00 AM PST →</div>
+                <div>Fri, Dec 25 @ 10:00 AM PST</div>
+              </div>
             </div>
 
-            <div class="beam-row-tall beam-p3 is-tbd">
-              <div class="beam-phase-title"><span>PHASE 6</span></div>
-              <div class="beam-phase-dates" style="color: #e9d5ff;">December Dates Pending</div>
+            <div class="beam-row-tall beam-p3" id="beamRowP6">
+              <div class="beam-phase-title">
+                <span>PHASE 6</span>
+                <span class="phase-live-pip" id="pipP6" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #e9d5ff;">
+                <div>Fri, Dec 25 @ 10:00 AM PST →</div>
+                <div>Fri, Jan 1, 2027 @ 10:00 AM PST</div>
+              </div>
             </div>
           </div>
 
           <div class="chapter-foot-line" style="color: #c7d2fe;">
-            December 2026 Campaign
+            Chapter Ends Jan 1, 2027 @ 10:00 AM PST
           </div>
         </div>
 
@@ -2922,5 +2941,19 @@
       }
     });
   </script>
+<script type="application/json" id="wtrShadowOpsScheduleJson">
+{
+  "event": "Drifting Dragon",
+  "briefUrl": "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
+  "phases": [
+    { "chapter": 1, "phase": 1, "key": "phase1", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P1", "startDate": "NOV 13, 2026", "endDate": "NOV 20, 2026" },
+    { "chapter": 1, "phase": 2, "key": "phase2", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P2", "startDate": "NOV 20, 2026", "endDate": "NOV 27, 2026" },
+    { "chapter": 1, "phase": 3, "key": "phase3", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P3", "startDate": "NOV 27, 2026", "endDate": "DEC 2, 2026" },
+    { "chapter": 2, "phase": 4, "key": "phase1", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P4", "startDate": "DEC 11, 2026", "endDate": "DEC 18, 2026" },
+    { "chapter": 2, "phase": 5, "key": "phase2", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P5", "startDate": "DEC 18, 2026", "endDate": "DEC 25, 2026" },
+    { "chapter": 2, "phase": 6, "key": "phase3", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P6", "startDate": "DEC 25, 2026", "endDate": "JAN 1, 2027" }
+  ]
+}
+</script>
 </body>
 </html>

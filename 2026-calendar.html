@@ -1331,7 +1331,7 @@
   .day-cell.spillover-active {
     background: rgba(14, 21, 30, 0.72);
     border: 1px dashed rgba(56, 189, 248, 0.45);
-    opacity: 0.82;
+    opacity: 0.94;
   }
   .day-cell.spillover-active:hover {
     opacity: 0.98;
@@ -3009,7 +3009,7 @@
   }
 
   const defaultCalendarState = {
-    "savedAt":  1796170000000,
+    "savedAt":  1796190000000,
     "startCollapsedArchive":  false,
     "archiveCutoff":  "2027-01-01",
     "calYear":  2026,
@@ -3095,8 +3095,8 @@
                             "key":  "phase1",
                             "enabled":  true,
                             "label":  "Drifting Dragon: Ch.2 / P4",
-                            "startDate":  "TBD",
-                            "endDate":  "TBD",
+                            "startDate":  "DEC 11, 2026",
+                            "endDate":  "DEC 18, 2026",
                             "storeDate":  "End of Chapter",
                             "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                             "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -3105,8 +3105,8 @@
                             "key":  "phase2",
                             "enabled":  true,
                             "label":  "Drifting Dragon: Ch.2 / P5",
-                            "startDate":  "TBD",
-                            "endDate":  "TBD",
+                            "startDate":  "DEC 18, 2026",
+                            "endDate":  "DEC 25, 2026",
                             "storeDate":  "End of Chapter",
                             "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                             "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -3115,8 +3115,8 @@
                             "key":  "phase3",
                             "enabled":  true,
                             "label":  "Drifting Dragon: Ch.2 / P6",
-                            "startDate":  "TBD",
-                            "endDate":  "TBD",
+                            "startDate":  "DEC 25, 2026",
+                            "endDate":  "JAN 1, 2027",
                             "storeDate":  "End of Chapter",
                             "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                             "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -8240,8 +8240,8 @@
                                                            "key":  "phase1",
                                                            "enabled":  true,
                                                            "label":  "Drifting Dragon: Ch.2 / P4",
-                                                           "startDate":  "TBD",
-                                                           "endDate":  "TBD",
+                                                           "startDate":  "DEC 11, 2026",
+                                                           "endDate":  "DEC 18, 2026",
                                                            "storeDate":  "End of Chapter",
                                                            "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                                                            "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -8250,8 +8250,8 @@
                                                            "key":  "phase2",
                                                            "enabled":  true,
                                                            "label":  "Drifting Dragon: Ch.2 / P5",
-                                                           "startDate":  "TBD",
-                                                           "endDate":  "TBD",
+                                                           "startDate":  "DEC 18, 2026",
+                                                           "endDate":  "DEC 25, 2026",
                                                            "storeDate":  "End of Chapter",
                                                            "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                                                            "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -8260,8 +8260,8 @@
                                                            "key":  "phase3",
                                                            "enabled":  true,
                                                            "label":  "Drifting Dragon: Ch.2 / P6",
-                                                           "startDate":  "TBD",
-                                                           "endDate":  "TBD",
+                                                           "startDate":  "DEC 25, 2026",
+                                                           "endDate":  "JAN 1, 2027",
                                                            "storeDate":  "End of Chapter",
                                                            "briefUrl":  "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
                                                            "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"
@@ -9950,11 +9950,24 @@
     const enabledMap = {};
     const storeDatesByType = {};
     const activeLegendSpans = [];
-    (calState.legendItems || []).forEach(it => {
-      enabledMap[it.key] = Boolean(it.enabled);
-      if (it.enabled) {
-        const sP = parseFlexibleLegendDate(it.startDate, year, month);
-        const eP = parseFlexibleLegendDate(it.endDate, sP ? sP.year : year, sP ? sP.month : month);
+    const collectSpansFromLegendList = (legList, baseY, baseM, isCurrentMonth) => {
+      (legList || []).forEach(it => {
+        if (isCurrentMonth) enabledMap[it.key] = Boolean(it.enabled);
+        if (!it || !it.enabled || it.key === "bases") return;
+        const sP = parseFlexibleLegendDate(it.startDate, baseY, baseM);
+        const eP = parseFlexibleLegendDate(it.endDate, sP ? sP.year : baseY, sP ? sP.month : baseM);
+        let stUtc = null;
+        if (it.storeDate && eP) {
+          const stP = parseFlexibleLegendDate(it.storeDate, eP.year, eP.month);
+          if (stP) {
+            const cand = Date.UTC(stP.year, stP.month - 1, stP.day);
+            const eUtcTmp = Date.UTC(eP.year, eP.month - 1, eP.day);
+            if (cand > eUtcTmp) {
+              stUtc = cand;
+              if (isCurrentMonth) storeDatesByType[it.key] = { endUtc: eUtcTmp, storeUtc: cand };
+            }
+          }
+        }
         if (sP && eP) {
           const sUtc = Date.UTC(sP.year, sP.month - 1, sP.day);
           const eUtc = Date.UTC(eP.year, eP.month - 1, eP.day);
@@ -9963,29 +9976,38 @@
               key: it.key,
               label: (it.label || "").replace(/\s+[I]{1,3}$/, ""),
               startUtc: sUtc,
-              endUtc: eUtc
+              endUtc: eUtc,
+              storeUtc: stUtc
             });
           }
         }
-      }
-      if (it.enabled && it.storeDate) {
-        const eP = parseFlexibleLegendDate(it.endDate, year, month);
-        const stP = parseFlexibleLegendDate(it.storeDate, eP ? eP.year : year, eP ? eP.month : month);
-        if (eP && stP) {
-          const eUtc = Date.UTC(eP.year, eP.month - 1, eP.day);
-          const stUtc = Date.UTC(stP.year, stP.month - 1, stP.day);
-          if (stUtc > eUtc) {
-            storeDatesByType[it.key] = { endUtc: eUtc, storeUtc: stUtc };
-          }
-        }
-      }
-    });
+      });
+    };
+
+    // Current month first, then previous month & next month so events bleeding across month boundaries always display in full!
+    collectSpansFromLegendList(calState.legendItems || [], year, month, true);
+    const _prevY = month === 1 ? year - 1 : year;
+    const _prevM = month === 1 ? 12 : month - 1;
+    const _nextY = month === 12 ? year + 1 : year;
+    const _nextM = month === 12 ? 1 : month + 1;
+    const _prevV = (calState.monthsVault && typeof getVaultMonthKey === "function") ? calState.monthsVault[getVaultMonthKey(_prevY, _prevM)] : null;
+    const _nextV = (calState.monthsVault && typeof getVaultMonthKey === "function") ? calState.monthsVault[getVaultMonthKey(_nextY, _nextM)] : null;
+    if (_prevV && Array.isArray(_prevV.legendItems)) collectSpansFromLegendList(_prevV.legendItems, _prevY, _prevM, false);
+    if (_nextV && Array.isArray(_nextV.legendItems)) collectSpansFromLegendList(_nextV.legendItems, _nextY, _nextM, false);
 
     const projectLegendSpansOntoCell = (cellUtc, evList) => {
       activeLegendSpans.forEach(sp => {
         if (cellUtc >= sp.startUtc && cellUtc <= sp.endUtc) {
-          if (!evList.some(e => e.type === sp.key)) {
+          if (!evList.some(e => e.type === sp.key && !e.isStoreTail)) {
             evList.push({ type: sp.key, text: sp.label });
+          }
+        } else if (sp.storeUtc && cellUtc > sp.endUtc && cellUtc <= sp.storeUtc) {
+          if (!evList.some(e => e.type === sp.key)) {
+            evList.push({
+              type: sp.key,
+              text: cellUtc === sp.storeUtc ? "🛒 Store Closes" : "🛒 Store Open",
+              isStoreTail: true
+            });
           }
         }
       });
@@ -11123,6 +11145,50 @@
   loadPersistedCalendarStateOnBoot();
   switchActiveCalendarMonth(calState.calMonth || 11, true);
   checkAutoArchiveCutoffOnBoot();
+</script>
+<script id="wtrShadowOpsCalAutoPull">
+(function() {
+  async function autoPullShadowOpsSchedule() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const resp = await fetch("./2026-nov-shadow-ops-brief.html?v=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return;
+      const html = await resp.text();
+      const m = html.match(/<script[^>]*id=["']wtrShadowOpsScheduleJson["'][^>]*>([\s\S]*?)<\/script>/i);
+      if (!m || !m[1]) return;
+      const data = JSON.parse(m[1].trim());
+      if (!data || !Array.isArray(data.phases) || typeof calState !== "object" || !calState.monthsVault) return;
+      let changed = false;
+      data.phases.forEach(ph => {
+        if (!ph || !ph.key || !ph.month || !ph.year || !ph.startDate || !ph.endDate) return;
+        const vKey = (typeof getVaultMonthKey === "function") ? getVaultMonthKey(ph.year, ph.month) : String(ph.month);
+        const mObj = calState.monthsVault[vKey];
+        if (!mObj || !Array.isArray(mObj.legendItems)) return;
+        const leg = mObj.legendItems.find(it => it.key === ph.key);
+        if (!leg) return;
+        if (leg.startDate !== ph.startDate || leg.endDate !== ph.endDate || leg.label !== ph.label) {
+          leg.enabled = true;
+          leg.label = ph.label;
+          leg.startDate = ph.startDate;
+          leg.endDate = ph.endDate;
+          if (data.briefUrl) leg.briefUrl = data.briefUrl;
+          changed = true;
+        }
+      });
+      if (changed) {
+        const curKey = (typeof getVaultMonthKey === "function") ? getVaultMonthKey(calState.calYear, calState.calMonth) : String(calState.calMonth);
+        if (calState.monthsVault[curKey] && Array.isArray(calState.monthsVault[curKey].legendItems)) {
+          calState.legendItems = JSON.parse(JSON.stringify(calState.monthsVault[curKey].legendItems));
+        }
+        if (typeof renderLegendDom === "function") renderLegendDom();
+        if (typeof renderCalendarGridDom === "function") renderCalendarGridDom();
+      }
+    } catch (e) {}
+  }
+  window.addEventListener("DOMContentLoaded", function() {
+    setTimeout(autoPullShadowOpsSchedule, 300);
+  });
+})();
 </script>
 </body>
 </html>

@@ -6658,118 +6658,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
   };
 
   /* Embedded Seed Vault for October, November & Early December 2026 */
-  let syncedCalendarVault = {
-    calYear: 2026,
-    calMonth: 11,
-    monthsVault: {
-      "10": {
-        mainTitle: "OCTOBER 2026",
-        sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/",
-        legendItems: [
-          { key: "nightmare", tier: "main",  hex: "#e53935", enabled: true,  label: "Operation Nightmare", startDate: "OCT 1, 2026",  endDate: "OCT 6, 2026",  storeDate: "OCT 7, 2026", briefUrl: "", sourceUrl: "" },
-          { key: "holdout",   tier: "main",  hex: "#00bcd4", enabled: true,  label: "Holdout",             startDate: "OCT 9, 2026",  endDate: "OCT 13, 2026", storeDate: "N/A", briefUrl: "", sourceUrl: "" },
-          { key: "breach",    tier: "main",  hex: "#ff9800", enabled: true,  label: "Sector Breach",       startDate: "OCT 16, 2026", endDate: "OCT 20, 2026", storeDate: "N/A", briefUrl: "", sourceUrl: "" },
-          { key: "warpath",   tier: "main",  hex: "#ab47bc", enabled: true,  label: "Warpath",             startDate: "OCT 23, 2026", endDate: "OCT 27, 2026", storeDate: "N/A", briefUrl: "", sourceUrl: "" },
-          { key: "skirmish1", tier: "main",  hex: "#4caf50", enabled: true,  label: "Skirmish",            startDate: "OCT 30, 2026", endDate: "NOV 3, 2026",  storeDate: "NOV 4, 2026", briefUrl: "", sourceUrl: "" },
-          { key: "skirmish2", tier: "main",  hex: "#10b981", enabled: false, label: "Skirmish II",         startDate: "TBD",          endDate: "TBD",          storeDate: "TBD", briefUrl: "", sourceUrl: "" },
-          { key: "phase1",    tier: "lower", hex: "#5c6bc0", enabled: true,  label: "Shadow Ops: Phase 10",startDate: "OCT 9, 2026",  endDate: "OCT 16, 2026", storeDate: "End of Chapter", briefUrl: "", sourceUrl: "" },
-          { key: "phase2",    tier: "lower", hex: "#29b6f6", enabled: true,  label: "Shadow Ops: Phase 11",startDate: "OCT 16, 2026", endDate: "OCT 23, 2026", storeDate: "End of Chapter", briefUrl: "", sourceUrl: "" },
-          { key: "phase3",    tier: "lower", hex: "#7e57c2", enabled: true,  label: "Shadow Ops: Phase 12",startDate: "OCT 23, 2026", endDate: "OCT 29, 2026", storeDate: "OCT 30, 2026", briefUrl: "", sourceUrl: "" },
-          { key: "bases",     tier: "bases", hex: "#fbc02d", enabled: true,  label: "Assigned Bases",      startDate: "MON / TUE / WED", endDate: "WEEKLY ROTATION", storeDate: "N/A", briefUrl: "", sourceUrl: "" }
-        ],
-        daysData: {
-          "25": { resource: "Iridium",   events: [{ type: "warpath", text: "Warpath" }, { type: "phase3", text: "Phase 12" }] },
-          "26": { resource: "Medal/Adv", events: [{ type: "warpath", text: "Warpath" }, { type: "phase3", text: "Phase 12" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "27": { resource: "Iridium",   events: [{ type: "warpath", text: "Warpath" }, { type: "phase3", text: "Phase 12" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "28": { resource: "Medal/Adv", events: [{ type: "phase3", text: "Phase 12" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "29": { resource: "Iridium",   events: [{ type: "phase3", text: "Phase 12 Ends" }] },
-          "30": { resource: "Medal/Adv", events: [{ type: "skirmish1", text: "Skirmish" }, { type: "phase3", text: "🛒 Store Closes", isStoreTail: true }] },
-          "31": { resource: "Iridium",   events: [{ type: "skirmish1", text: "Skirmish" }] }
-        }
-      },
-      "11": {
-        mainTitle: "NOVEMBER 2026",
-        sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/",
-        legendItems: [
-          {
-            key: "nightmare",
-            tier: "main",
-            hex: "#e53935",
-            enabled: true,
-            label: "Operation: Blue Baron",
-            startDate: "NOV 5, 2026",
-            endDate: "NOV 11, 2026",
-            storeDate: "NOV 12, 2026",
-            briefUrl: "./operation-blue-baron.html",
-            sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1054-operation-blue-baron-november-2026-main-event/"
-          },
-          { key: "holdout",   tier: "main",  hex: "#00bcd4", enabled: true,  label: "Holdout",             startDate: "NOV 13, 2026", endDate: "NOV 17, 2026", storeDate: "NOV 18, 2026", briefUrl: "./2026-nov-holdout-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1064-holdout-november-2026/" },
-          { key: "breach",    tier: "main",  hex: "#ff9800", enabled: true,  label: "Sector Breach",       startDate: "NOV 20, 2026", endDate: "NOV 24, 2026", storeDate: "NOV 25, 2026", briefUrl: "./2026-nov-sector-breach-brief.html", sourceUrl: "" },
-          { key: "warpath",   tier: "main",  hex: "#ab47bc", enabled: false, label: "Warpath",             startDate: "TBD",          endDate: "TBD",          storeDate: "TBD", briefUrl: "./vault/2026-oct-warpath.html", sourceUrl: "" },
-          { key: "skirmish1", tier: "main",  hex: "#4caf50", enabled: true,  label: "Skirmish",            startDate: "OCT 30, 2026", endDate: "NOV 3, 2026",  storeDate: "NOV 4, 2026", briefUrl: "./vault/2026-oct-skirmish-brief.html", sourceUrl: "" },
-          { key: "skirmish2", tier: "main",  hex: "#10b981", enabled: true,  label: "Skirmish II",         startDate: "NOV 27, 2026", endDate: "DEC 1, 2026",  storeDate: "DEC 2, 2026", briefUrl: "./2026-nov-skirmish-brief.html", sourceUrl: "" },
-          { key: "future",    tier: "main",  hex: "#ff2a85", enabled: true,  label: "PVP Season 60",       startDate: "NOV 12, 2026", endDate: "DEC 30, 2026", storeDate: "N/A",         briefUrl: "./2026-pvp-season-60-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/" },
-          { key: "phase1",    tier: "lower", hex: "#5c6bc0", enabled: true,  label: "Drifting Dragon: Ch.1 / P1", startDate: "NOV 13, 2026", endDate: "NOV 20, 2026", storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" },
-          { key: "phase2",    tier: "lower", hex: "#29b6f6", enabled: true,  label: "Drifting Dragon: Ch.1 / P2", startDate: "NOV 20, 2026", endDate: "NOV 27, 2026", storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" },
-          { key: "phase3",    tier: "lower", hex: "#7e57c2", enabled: true,  label: "Drifting Dragon: Ch.1 / P3", startDate: "NOV 27, 2026", endDate: "DEC 2, 2026",  storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" },
-          { key: "bases",     tier: "bases", hex: "#fbc02d", enabled: true,  label: "Assigned Bases",      startDate: "MON / TUE / WED", endDate: "WEEKLY ROTATION", storeDate: "N/A", briefUrl: "", sourceUrl: "" }
-        ],
-        daysData: {
-          "prev_30": { resource: "Medal/Adv", events: [{ type: "skirmish1", text: "Skirmish" }, { type: "phase3", text: "🛒 Store Closes", isStoreTail: true }] },
-          "prev_31": { resource: "Iridium",   events: [{ type: "skirmish1", text: "Skirmish" }] },
-          "1":  { resource: "Iridium",    events: [{ type: "skirmish1", text: "Skirmish" }] },
-          "2":  { resource: "Medal/Adv",  events: [{ type: "skirmish1", text: "Skirmish" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "3":  { resource: "Iridium",    events: [{ type: "skirmish1", text: "Skirmish" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "4":  { resource: "Medal/Adv",  events: [{ type: "skirmish1", text: "🛒 Store Closes", isStoreTail: true }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "5":  { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "6":  { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "7":  { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "8":  { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "9":  { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "10": { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "11": { resource: "Main Event", events: [{ type: "nightmare", text: "Operation: Blue Baron" }] },
-          "12": { resource: "Iridium",    events: [{ type: "nightmare", text: "🛒 Store Closes", isStoreTail: true }] },
-          "13": { resource: "Medal/Adv",  events: [{ type: "holdout", text: "Holdout" }, { type: "phase1", text: "Ch.1 / Phase 1 Begins" }] },
-          "14": { resource: "Iridium",    events: [{ type: "holdout", text: "Holdout" }, { type: "phase1", text: "Ch.1 / Phase 1" }] },
-          "15": { resource: "Iridium",    events: [{ type: "holdout", text: "Holdout" }, { type: "phase1", text: "Ch.1 / Phase 1" }] },
-          "16": { resource: "Medal/Adv",  events: [{ type: "holdout", text: "Holdout" }, { type: "phase1", text: "Ch.1 / Phase 1" }, { type: "bases", text: "Sabre • Goliath • Frostpiercer • Chronophage" }] },
-          "17": { resource: "Iridium",    events: [{ type: "holdout", text: "Holdout" }, { type: "phase1", text: "Ch.1 / Phase 1" }, { type: "bases", text: "Sabre • Goliath • Frostpiercer • Chronophage" }] },
-          "18": { resource: "Medal/Adv",  events: [{ type: "holdout", text: "🛒 Store Closes", isStoreTail: true }, { type: "phase1", text: "Ch.1 / Phase 1" }, { type: "bases", text: "Sabre • Goliath • Frostpiercer • Chronophage" }] },
-          "19": { resource: "Iridium",    events: [{ type: "phase1", text: "Ch.1 / Phase 1" }] },
-          "20": { resource: "Medal/Adv",  events: [{ type: "breach", text: "Sector Breach" }, { type: "phase1", text: "Ch.1 / Phase 1 Ends" }, { type: "phase2", text: "Ch.1 / Phase 2 Begins" }] },
-          "21": { resource: "Iridium",    events: [{ type: "breach", text: "Sector Breach" }, { type: "phase2", text: "Ch.1 / Phase 2" }] },
-          "22": { resource: "Iridium",    events: [{ type: "breach", text: "Sector Breach" }, { type: "phase2", text: "Ch.1 / Phase 2" }] },
-          "23": { resource: "Medal/Adv",  events: [{ type: "breach", text: "Sector Breach" }, { type: "phase2", text: "Ch.1 / Phase 2" }, { type: "bases", text: "Siren • Valiant Mk.II • Broadside • Nomad" }] },
-          "24": { resource: "Iridium",    events: [{ type: "breach", text: "Sector Breach" }, { type: "phase2", text: "Ch.1 / Phase 2" }, { type: "bases", text: "Siren • Valiant Mk.II • Broadside • Nomad" }] },
-          "25": { resource: "Medal/Adv",  events: [{ type: "breach", text: "🛒 Store Closes", isStoreTail: true }, { type: "phase2", text: "Ch.1 / Phase 2" }, { type: "bases", text: "Siren • Valiant Mk.II • Broadside • Nomad" }] },
-          "26": { resource: "Iridium",    events: [{ type: "phase2", text: "Ch.1 / Phase 2" }] },
-          "27": { resource: "Medal/Adv",  events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase2", text: "Ch.1 / Phase 2 Ends" }, { type: "phase3", text: "Ch.1 / Phase 3 Begins" }] },
-          "28": { resource: "Iridium",    events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase3", text: "Ch.1 / Phase 3" }] },
-          "29": { resource: "Iridium",    events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase3", text: "Ch.1 / Phase 3" }] },
-          "30": { resource: "Medal/Adv",  events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase3", text: "Ch.1 / Phase 3" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "next_1": { resource: "Iridium",   events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase3", text: "Ch.1 / Phase 3" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "next_2": { resource: "Medal/Adv", events: [{ type: "skirmish2", text: "🛒 Store Closes", isStoreTail: true }, { type: "phase3", text: "Ch.1 / Phase 3 Ends" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "next_3": { resource: "Iridium",   events: [] },
-          "next_4": { resource: "Medal/Adv", events: [] },
-          "next_5": { resource: "Iridium",   events: [] }
-        }
-      },
-      "12": {
-        mainTitle: "DECEMBER 2026",
-        sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/",
-        legendItems: [
-          { key: "future", tier: "main",  hex: "#ff2a85", enabled: true, label: "PVP Season 60",              startDate: "NOV 12, 2026", endDate: "DEC 30, 2026", storeDate: "N/A",            briefUrl: "./2026-pvp-season-60-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/" },
-          { key: "phase1", tier: "lower", hex: "#5c6bc0", enabled: true, label: "Drifting Dragon: Ch.2 / P4", startDate: "TBD",          endDate: "TBD",          storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" },
-          { key: "phase2", tier: "lower", hex: "#29b6f6", enabled: true, label: "Drifting Dragon: Ch.2 / P5", startDate: "TBD",          endDate: "TBD",          storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" },
-          { key: "phase3", tier: "lower", hex: "#7e57c2", enabled: true, label: "Drifting Dragon: Ch.2 / P6", startDate: "TBD",          endDate: "TBD",          storeDate: "End of Chapter", briefUrl: "./2026-nov-shadow-ops-brief.html", sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/" }
-        ],
-        daysData: {
-          "1": { resource: "Iridium",   events: [{ type: "skirmish2", text: "Skirmish II" }, { type: "phase3", text: "Ch.1 / Phase 3" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] },
-          "2": { resource: "Medal/Adv", events: [{ type: "skirmish2", text: "🛒 Store Closes", isStoreTail: true }, { type: "phase3", text: "Ch.1 / Phase 3 Ends" }, { type: "bases", text: "Eidolon • Vesper • Ironside • Voidhammer" }] }
-        }
-      }
-    }
-  };
+  let syncedCalendarVault = {"savedAt":1796190000000,"calYear":2026,"calMonth":12,"monthsVault":{"10":{"mainTitle":"OCTOBER 2026","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1033-october-2026-event-calendar/","calImageUrl":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/2234d8a4-8134-416d-a99f-862cd8ea1471-t.jpg","legendItems":[{"key":"nightmare","enabled":true,"label":"Operation Nightmare","startDate":"OCT 1, 2026","endDate":"OCT 6, 2026","storeDate":"OCT 7, 2026","briefUrl":"","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1032-operation-nightmare-phantom-expedition-1791309487/"},{"key":"holdout","enabled":true,"label":"Holdout","startDate":"OCT 9, 2026","endDate":"OCT 13, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1039-holdout-october-2026-1791425291/"},{"key":"breach","enabled":true,"label":"Sector Breach","startDate":"OCT 16, 2026","endDate":"OCT 20, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1045-sector-breach-october-2026-1792088371/"},{"key":"warpath","enabled":true,"label":"Warpath","startDate":"OCT 23, 2026","endDate":"OCT 27, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1050-warpath-october-2026/"},{"key":"skirmish1","enabled":true,"label":"Skirmish","startDate":"OCT 30, 2026","endDate":"NOV 3, 2026","storeDate":"NOV 4, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/vault/2026-oct-skirmish-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1055-skirmish-november-2026/"},{"key":"skirmish2","enabled":false,"label":"Skirmish II","startDate":"TBD","endDate":"TBD","storeDate":"TBD"},{"key":"future","enabled":false,"label":"Special / New Event","startDate":"TBD","endDate":"TBD","storeDate":"TBD"},{"key":"phase1","enabled":true,"label":"Shadow Ops: Phase 10","startDate":"OCT 9, 2026","endDate":"OCT 16, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1038-shadow-ops-spider-s-whisper---chapter-4/"},{"key":"phase2","enabled":true,"label":"Shadow Ops: Phase 11","startDate":"OCT 16, 2026","endDate":"OCT 23, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1038-shadow-ops-spider-s-whisper---chapter-4/"},{"key":"phase3","enabled":true,"label":"Shadow Ops: Phase 12","startDate":"OCT 23, 2026","endDate":"OCT 29, 2026","storeDate":"N/A","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1038-shadow-ops-spider-s-whisper---chapter-4/"},{"key":"bases","enabled":true,"label":"Assigned Bases","startDate":"MON / TUE / WED","endDate":"WEEKLY ROTATION","storeDate":"N/A"}],"daysData":{"1":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"2":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"3":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"4":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"5":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"6":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation Nightmare"}]},"7":{"resource":"Medal/Adv","events":[]},"8":{"resource":"Iridium","events":[]},"9":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"},{"type":"phase1","text":"Ch.1 / Phase 10 Begins"}]},"10":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"},{"type":"phase1","text":"Ch.1 / Phase 10"}]},"11":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"},{"type":"phase1","text":"Ch.1 / Phase 10"}]},"12":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"},{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"},{"type":"phase1","text":"Ch.1 / Phase 10"}]},"13":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"},{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"},{"type":"phase1","text":"Ch.1 / Phase 10"}]},"14":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"},{"type":"phase1","text":"Ch.1 / Phase 10"}]},"15":{"resource":"Iridium","events":[{"type":"phase1","text":"Ch.1 / Phase 10"}]},"16":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"},{"type":"phase1","text":"Ch.1 / Phase 10 Ends"},{"type":"phase2","text":"Ch.1 / Phase 11 Begins"}]},"17":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"},{"type":"phase2","text":"Ch.1 / Phase 11"}]},"18":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"},{"type":"phase2","text":"Ch.1 / Phase 11"}]},"19":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"},{"type":"bases","text":"Siren • Valiant Mk.II • Pioneer • Nomad"},{"type":"phase2","text":"Ch.1 / Phase 11"}]},"20":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"},{"type":"bases","text":"Siren • Valiant Mk.II • Pioneer • Nomad"},{"type":"phase2","text":"Ch.1 / Phase 11"}]},"21":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Siren • Valiant Mk.II • Pioneer • Nomad"},{"type":"phase2","text":"Ch.1 / Phase 11"}]},"22":{"resource":"Iridium","events":[{"type":"phase2","text":"Ch.1 / Phase 11"}]},"23":{"resource":"Medal/Adv","events":[{"type":"warpath","text":"Warpath"},{"type":"phase2","text":"Ch.1 / Phase 11 Ends"},{"type":"phase3","text":"Ch.1 / Phase 12 Begins"}]},"24":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"},{"type":"phase3","text":"Ch.1 / Phase 12"}]},"25":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"},{"type":"phase3","text":"Ch.1 / Phase 12"}]},"26":{"resource":"Medal/Adv","events":[{"type":"warpath","text":"Warpath"},{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"phase3","text":"Ch.1 / Phase 12"}]},"27":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"},{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"phase3","text":"Ch.1 / Phase 12"}]},"28":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"phase3","text":"Ch.1 / Phase 12"}]},"29":{"resource":"Iridium","events":[{"type":"phase3","text":"Ch.1 / Phase 12 Ends"}]},"30":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"}]},"31":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_1":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_2":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_3":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_4":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"🛒 Store Closes","isStoreTail":true}]}}},"11":{"mainTitle":"NOVEMBER 2026","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1053-november-2026-events-calendar/","calImageUrl":"https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/69f264d7-d12d-4267-b356-49d0a1ae5ea4-t.png","legendItems":[{"key":"nightmare","enabled":true,"label":"Operation: Blue Baron","startDate":"NOV 5, 2026","endDate":"NOV 11, 2026","storeDate":"NOV 12, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/operation-blue-baron.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1054-operation-blue-baron-november-2026-main-event/"},{"key":"holdout","enabled":true,"label":"Holdout","startDate":"NOV 13, 2026","endDate":"NOV 17, 2026","storeDate":"NOV 18, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-holdout-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1064-holdout-november-2026/"},{"key":"breach","enabled":true,"label":"Sector Breach","startDate":"NOV 20, 2026","endDate":"NOV 24, 2026","storeDate":"NOV 25, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-sector-breach-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1070-sector-breach-november-2026/"},{"key":"warpath","enabled":false,"label":"Warpath","startDate":"TBD","endDate":"TBD","storeDate":"N/A"},{"key":"skirmish1","enabled":true,"label":"Skirmish I","startDate":"NOV 1, 2026","endDate":"NOV 3, 2026","storeDate":"NOV 4, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/vault/2026-oct-skirmish-brief.html"},{"key":"skirmish2","enabled":true,"label":"Skirmish II","startDate":"NOV 27, 2026","endDate":"DEC 01, 2026","storeDate":"DEC 02, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-skirmish-brief.html"},{"key":"future","enabled":true,"label":"PVP Season 60","startDate":"NOV 12, 2026","endDate":"DEC 30, 2026","storeDate":"N/A","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-pvp-season-60-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/"},{"key":"phase1","enabled":true,"label":"Drifting Dragon: Ch.1 / P1","startDate":"NOV 13, 2026","endDate":"NOV 20, 2026","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-shadow-ops-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"phase2","enabled":true,"label":"Drifting Dragon: Ch.1 / P2","startDate":"NOV 20, 2026","endDate":"NOV 27, 2026","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-shadow-ops-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"phase3","enabled":true,"label":"Drifting Dragon: Ch.1 / P3","startDate":"NOV 27, 2026","endDate":"DEC 2, 2026","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/2026-nov-shadow-ops-brief.html","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"bases","enabled":true,"label":"Assigned Bases","startDate":"MON / TUE / WED","endDate":"WEEKLY ROTATION","storeDate":"N/A"}],"daysData":{"1":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"2":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"skirmish1","text":"Skirmish"}]},"3":{"resource":"Iridium","events":[{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"skirmish1","text":"Skirmish"}]},"4":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"skirmish1","text":"🛒 Store Closes","isStoreTail":true}]},"5":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"6":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"7":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"8":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"9":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"10":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"11":{"resource":"Main Event","events":[{"type":"nightmare","text":"Operation: Blue Baron"}]},"12":{"resource":"Iridium","events":[]},"13":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"}]},"14":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"}]},"15":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"}]},"16":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"},{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"}]},"17":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"},{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"}]},"18":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Sabre • Goliath • Frostpiercer • Chronophage"}]},"19":{"resource":"Iridium","events":[]},"20":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"}]},"21":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"}]},"22":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"}]},"23":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"},{"type":"bases","text":"Siren • Valiant Mk.II • Broadside • Nomad"}]},"24":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"},{"type":"bases","text":"Siren • Valiant Mk.II • Broadside • Nomad"}]},"25":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Siren • Valiant Mk.II • Broadside • Nomad"}]},"26":{"resource":"Iridium","events":[]},"27":{"resource":"Medal/Adv","events":[{"type":"skirmish2","text":"Skirmish II"}]},"28":{"resource":"Iridium","events":[{"type":"skirmish2","text":"Skirmish II"}]},"29":{"resource":"Iridium","events":[{"type":"skirmish2","text":"Skirmish II"}]},"30":{"resource":"Medal/Adv","events":[{"type":"bases","text":"Eidolon • Vesper • Ironside • Voidhammer"},{"type":"skirmish2","text":"Skirmish II"}]}}},"12":{"mainTitle":"DECEMBER 2026","sourceUrl":"","calImageUrl":"./assets/images/calendar-dec-2026.jpg","legendItems":[{"key":"nightmare","enabled":true,"label":"Operation: Cold Front","startDate":"DEC 3, 2026","endDate":"DEC 9, 2026","storeDate":"DEC 10, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=operations","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1080-operation-cold-front-december-2026-main-event/"},{"key":"holdout","enabled":true,"label":"Holdout","startDate":"DEC 11, 2026","endDate":"DEC 15, 2026","storeDate":"DEC 16, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=holdout"},{"key":"breach","enabled":true,"label":"Sector Breach","startDate":"DEC 18, 2026","endDate":"DEC 22, 2026","storeDate":"DEC 23, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=breach"},{"key":"warpath","enabled":true,"label":"Warpath","startDate":"DEC 25, 2026","endDate":"DEC 29, 2026","storeDate":"N/A","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=warpath"},{"key":"skirmish1","enabled":true,"label":"Skirmish","startDate":"JAN 1, 2027","endDate":"JAN 5, 2027","storeDate":"JAN 6, 2027","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=skirmish"},{"key":"skirmish2","enabled":true,"label":"Skirmish II","startDate":"NOV 27, 2026","endDate":"DEC 1, 2026","storeDate":"DEC 2, 2026","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=skirmish"},{"key":"future","enabled":true,"label":"PVP Season 60","startDate":"NOV 12, 2026","endDate":"DEC 30, 2026","storeDate":"N/A","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=pvp","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/"},{"key":"phase1","enabled":true,"label":"Drifting Dragon: Ch.2 / P4","startDate":"DEC 11, 2026","endDate":"DEC 18, 2026","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"phase2","enabled":true,"label":"Drifting Dragon: Ch.2 / P5","startDate":"DEC 18, 2026","endDate":"DEC 25, 2026","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"phase3","enabled":true,"label":"Drifting Dragon: Ch.2 / P6","startDate":"DEC 25, 2026","endDate":"JAN 1, 2027","storeDate":"End of Chapter","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops","sourceUrl":"https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1065-shadow-ops-drifting-dragon---chapter-1/"},{"key":"bases","enabled":true,"label":"Assigned Bases","startDate":"MON / TUE / WED","endDate":"WEEKLY ROTATION","storeDate":"N/A"}],"daysData":{"1":{"resource":"Iridium","events":[{"type":"skirmish2","text":"Skirmish II"},{"type":"phase3","text":"Drifting Dragon: Ch.1 / P3"}]},"2":{"resource":"Medal/Adv","events":[{"type":"skirmish2","text":"🛒 Store Closes","isStoreTail":true},{"type":"phase3","text":"Drifting Dragon: Ch.1 / P3 Ends"}]},"3":{"resource":"Iridium","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"4":{"resource":"Medal/Adv","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"5":{"resource":"Iridium","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"6":{"resource":"Iridium","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"7":{"resource":"Medal/Adv","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"8":{"resource":"Iridium","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"9":{"resource":"Medal/Adv","events":[{"type":"nightmare","text":"Operation: Cold Front"}]},"10":{"resource":"Iridium","events":[{"type":"nightmare","text":"🛒 Store Closes","isStoreTail":true}]},"11":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"}]},"12":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"}]},"13":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"}]},"14":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"Holdout"}]},"15":{"resource":"Iridium","events":[{"type":"holdout","text":"Holdout"}]},"16":{"resource":"Medal/Adv","events":[{"type":"holdout","text":"🛒 Store Closes","isStoreTail":true}]},"17":{"resource":"Iridium","events":[]},"18":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"}]},"19":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"}]},"20":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"}]},"21":{"resource":"Medal/Adv","events":[{"type":"breach","text":"Sector Breach"}]},"22":{"resource":"Iridium","events":[{"type":"breach","text":"Sector Breach"}]},"23":{"resource":"Medal/Adv","events":[{"type":"breach","text":"🛒 Store Closes","isStoreTail":true}]},"24":{"resource":"Iridium","events":[]},"25":{"resource":"Medal/Adv","events":[{"type":"warpath","text":"Warpath"}]},"26":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"}]},"27":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"}]},"28":{"resource":"Medal/Adv","events":[{"type":"warpath","text":"Warpath"}]},"29":{"resource":"Iridium","events":[{"type":"warpath","text":"Warpath"}]},"30":{"resource":"Medal/Adv","events":[]},"31":{"resource":"Iridium","events":[]},"prev_24":{"resource":"Iridium","events":[]},"prev_25":{"resource":"Medal/Adv","events":[]},"prev_26":{"resource":"Iridium","events":[]},"prev_27":{"resource":"Medal/Adv","events":[{"type":"skirmish2","text":"Skirmish II"}]},"prev_28":{"resource":"Iridium","events":[{"type":"skirmish2","text":"Skirmish II"}]},"prev_29":{"resource":"Iridium","events":[{"type":"skirmish2","text":"Skirmish II"}]},"prev_30":{"resource":"Medal/Adv","events":[{"type":"skirmish2","text":"Skirmish II"}]},"next_1":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_2":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_3":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_4":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_5":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"next_6":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"🛒 Store Closes","isStoreTail":true}]}}},"2027-01":{"mainTitle":"JANUARY 2027","sourceUrl":"","calImageUrl":"","legendItems":[{"key":"skirmish1","enabled":true,"label":"Skirmish","startDate":"JAN 1, 2027","endDate":"JAN 5, 2027","storeDate":"JAN 6, 2027","briefUrl":"https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=skirmish"}],"daysData":{"1":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"},{"type":"phase3","text":"Drifting Dragon: Ch.2 / P6"}]},"2":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"3":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"4":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"Skirmish"}]},"5":{"resource":"Iridium","events":[{"type":"skirmish1","text":"Skirmish"}]},"6":{"resource":"Medal/Adv","events":[{"type":"skirmish1","text":"🛒 Store Closes","isStoreTail":true}]}}}}};
 
   /* ==================== HIGH-CAPACITY INDEXEDDB AUTO-SAVE ENGINE ==================== */
   function openMasterIndexedDB() {
@@ -7241,28 +7130,26 @@ function formatOpBriefStackedTitleHtml(rawName) {
       ? `<span class="beam-span-text ${alignClass}" style="${spanWidthStyle} ${spanLeftStyle}">${escapeHtml(labelText)}</span>`
       : "";
 
-    return `<span class="${classes}" style="${customBeamVars}" data-event-type="${escapeHtml(evObj.type)}" title="${escapeHtml(cleanHomeEventBaseName(evObj))}">${innerSpanHtml}</span>`;
+    const clickTitle = cleanHomeEventBaseName(evObj); return `<span class="${classes} wtr-cal-clickable" style="${customBeamVars} cursor:pointer;" data-event-type="${escapeHtml(evObj.type)}" title="${escapeHtml(clickTitle)} — Click to open Event Brief / Event Calendar" onclick="handleHomeCalendarEventClick(this.dataset.eventType, this.getAttribute('data-ev-title'), event)" data-ev-title="${escapeHtml(clickTitle)}">${innerSpanHtml}</span>`;
   }
 
   function renderHomeCalendarFromVault(monthNumOverride, yearOverride) {
     const gridEl = document.getElementById("mainCalendarGrid");
     if (!gridEl || !syncedCalendarVault || !syncedCalendarVault.monthsVault) return;
 
-    const selMonthStr = document.getElementById("cfgMonthSelect")?.value || "November 2026";
-    const mParts = selMonthStr.trim().split(/\s+/);
-    const parsedMonthIdx = HOME_MONTH_NAMES.findIndex(m => m.toLowerCase() === (mParts[0] || "").toLowerCase());
+    const getHomeVaultKey = (y, m) => (y === 2026 ? String(m) : `${y}-${String(m).padStart(2, "0")}`);
+    const nowDt = new Date();
+    const month = monthNumOverride || (nowDt.getMonth() + 1) || (syncedCalendarVault.calMonth || 12);
+    const year = yearOverride || nowDt.getFullYear() || syncedCalendarVault.calYear || 2026;
 
-    const month = monthNumOverride || (parsedMonthIdx > 0 ? parsedMonthIdx : (syncedCalendarVault.calMonth || 11));
-    const year = yearOverride || parseInt(mParts[1], 10) || syncedCalendarVault.calYear || 2026;
-
-    const mVault = syncedCalendarVault.monthsVault[String(month)] || { legendItems: [], daysData: {} };
+    const mVault = syncedCalendarVault.monthsVault[getHomeVaultKey(year, month)] || syncedCalendarVault.monthsVault[String(month)] || { legendItems: [], daysData: {} };
     const prevMonth = month === 1 ? 12 : month - 1;
     const prevYear = month === 1 ? year - 1 : year;
     const nextMonth = month === 12 ? 1 : month + 1;
     const nextYear = month === 12 ? year + 1 : year;
 
-    const prevVault = syncedCalendarVault.monthsVault[String(prevMonth)] || { daysData: {} };
-    const nextVault = syncedCalendarVault.monthsVault[String(nextMonth)] || { daysData: {} };
+    const prevVault = syncedCalendarVault.monthsVault[getHomeVaultKey(prevYear, prevMonth)] || { daysData: {} };
+    const nextVault = syncedCalendarVault.monthsVault[getHomeVaultKey(nextYear, nextMonth)] || { daysData: {} };
 
     const firstDayDow = new Date(year, month - 1, 1).getDay();
     const daysInMonth = new Date(year, month, 0).getDate();
@@ -7273,26 +7160,31 @@ function formatOpBriefStackedTitleHtml(rawName) {
 
     const enabledMap = {};
     const activeLegendSpans = [];
-    (mVault.legendItems || []).forEach(it => {
-      enabledMap[it.key] = Boolean(it.enabled);
-      if (it.enabled && it.key !== "bases") {
-        const sP = parseCalLegendDateToObj(it.startDate, year, month);
-        const eP = parseCalLegendDateToObj(it.endDate, year, month) || sP;
-        if (sP && eP) {
-          const sUtc = Date.UTC(sP.year, sP.month - 1, sP.day);
-          const eUtc = Date.UTC(eP.year, eP.month - 1, eP.day);
-          const stP = parseCalLegendDateToObj(it.storeDate, eP.year, eP.month);
-          const stUtc = stP ? Date.UTC(stP.year, stP.month - 1, stP.day) : null;
-          activeLegendSpans.push({
-            key: it.key,
-            label: it.label || "Event",
-            sUtc,
-            eUtc,
-            stUtc: (stUtc && stUtc > eUtc) ? stUtc : null
-          });
+    const addHomeSpans = (legList, bY, bM, isCur) => {
+      (legList || []).forEach(it => {
+        if (isCur) enabledMap[it.key] = Boolean(it.enabled);
+        if (it.enabled && it.key !== "bases") {
+          const sP = parseCalLegendDateToObj(it.startDate, bY, bM);
+          const eP = parseCalLegendDateToObj(it.endDate, sP ? sP.year : bY, sP ? sP.month : bM) || sP;
+          if (sP && eP) {
+            const sUtc = Date.UTC(sP.year, sP.month - 1, sP.day);
+            const eUtc = Date.UTC(eP.year, eP.month - 1, eP.day);
+            const stP = parseCalLegendDateToObj(it.storeDate, eP.year, eP.month);
+            const stUtc = stP ? Date.UTC(stP.year, stP.month - 1, stP.day) : null;
+            activeLegendSpans.push({
+              key: it.key,
+              label: it.label || "Event",
+              sUtc,
+              eUtc,
+              stUtc: (stUtc && stUtc > eUtc) ? stUtc : null
+            });
+          }
         }
-      }
-    });
+      });
+    };
+    addHomeSpans(mVault.legendItems || [], year, month, true);
+    addHomeSpans(prevVault.legendItems || [], prevYear, prevMonth, false);
+    addHomeSpans(nextVault.legendItems || [], nextYear, nextMonth, false);
 
     const projectLegendSpansOntoCell = (cellUtc, existingEvents) => {
       const merged = Array.isArray(existingEvents) ? [...existingEvents] : [];
@@ -9265,7 +9157,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       if (rawCal) {
         try {
           const parsedCal = JSON.parse(rawCal);
-          if (parsedCal && parsedCal.monthsVault) {
+          if (parsedCal && parsedCal.monthsVault && (parsedCal.savedAt || 0) >= (syncedCalendarVault.savedAt || 0)) {
             syncedCalendarVault = {
               calYear: parsedCal.calYear || 2026,
               calMonth: parsedCal.calMonth || 11,
@@ -12980,6 +12872,107 @@ function formatOpBriefStackedTitleHtml(rawName) {
       new MutationObserver(syncTier3).observe(vp, { attributes: true, attributeFilter: ["class"] });
       syncTier3();
     }
+  });
+})();
+</script>
+<style id="wtrHomeCalClickableCss">
+  #mainCalendarGrid .event-tag.wtr-cal-clickable {
+    cursor: pointer !important;
+    transition: filter 0.14s ease, transform 0.14s ease;
+  }
+  #mainCalendarGrid .event-tag.wtr-cal-clickable:hover {
+    filter: brightness(1.25);
+    z-index: 6;
+  }
+</style>
+<script id="wtrHomeCalAutoSyncScript">
+(function() {
+  window.handleHomeCalendarEventClick = function(evType, evTitle, evt) {
+    if (evt) evt.stopPropagation();
+    const t = String(evType || "").toLowerCase();
+    const map = {
+      nightmare: "operations",
+      holdout: "holdout",
+      breach: "breach",
+      warpath: "warpath",
+      skirmish1: "skirmish",
+      skirmish2: "skirmish",
+      future: "pvp",
+      phase1: "shadowops",
+      phase2: "shadowops",
+      phase3: "shadowops"
+    };
+    const targetKey = map[t] || "calendar";
+    if (typeof window.openMaster3EventTab === "function") {
+      if (typeof closeInlineModuleViewport === "function") closeInlineModuleViewport(false);
+      window.openMaster3EventTab(targetKey);
+      const m3 = document.getElementById("wtrMaster3Grid");
+      if (m3) m3.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (typeof window.openPopout === "function") {
+      window.openPopout("./2026-calendar.html", "EVENT CALENDAR");
+    }
+  };
+
+  async function syncHomeCalendarFromEventCalendarHtml() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const resp = await fetch("./2026-calendar.html?v=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return;
+      const html = await resp.text();
+      const marker = "const defaultCalendarState = {";
+      const si = html.indexOf(marker);
+      if (si < 0) return;
+      const jStart = si + "const defaultCalendarState = ".length;
+      let ei = html.indexOf("\r\n};\r\n  let calState =", jStart);
+      let nlLen = 2;
+      if (ei < 0) { ei = html.indexOf("\n};\n  let calState =", jStart); nlLen = 1; }
+      if (ei < 0) return;
+      const parsed = JSON.parse(html.substring(jStart, ei + nlLen + 1));
+      if (!parsed || !parsed.monthsVault) return;
+      const fetchedSavedAt = parsed.savedAt || 0;
+      const curSavedAt = (typeof syncedCalendarVault === "object" && syncedCalendarVault && syncedCalendarVault.savedAt) ? syncedCalendarVault.savedAt : 0;
+      if (fetchedSavedAt >= curSavedAt || !curSavedAt) {
+        syncedCalendarVault = {
+          savedAt: fetchedSavedAt,
+          calYear: parsed.calYear || new Date().getFullYear(),
+          calMonth: parsed.calMonth || (new Date().getMonth() + 1),
+          monthsVault: parsed.monthsVault
+        };
+        const now = new Date();
+        if (typeof renderHomeCalendarFromVault === "function") {
+          renderHomeCalendarFromVault(now.getMonth() + 1, now.getFullYear());
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener("storage", function(e) {
+    if (!e || !e.key || e.key.indexOf("wtr_calendar") < 0 || !e.newValue) return;
+    try {
+      const parsed = JSON.parse(e.newValue);
+      if (parsed && parsed.monthsVault) {
+        syncedCalendarVault = {
+          savedAt: parsed.savedAt || Date.now(),
+          calYear: parsed.calYear || new Date().getFullYear(),
+          calMonth: parsed.calMonth || (new Date().getMonth() + 1),
+          monthsVault: parsed.monthsVault
+        };
+        const now = new Date();
+        if (typeof renderHomeCalendarFromVault === "function") {
+          renderHomeCalendarFromVault(now.getMonth() + 1, now.getFullYear());
+        }
+      }
+    } catch (err) {}
+  });
+
+  window.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+      const now = new Date();
+      if (typeof renderHomeCalendarFromVault === "function") {
+        renderHomeCalendarFromVault(now.getMonth() + 1, now.getFullYear());
+      }
+      syncHomeCalendarFromEventCalendarHtml();
+    }, 250);
   });
 })();
 </script>
