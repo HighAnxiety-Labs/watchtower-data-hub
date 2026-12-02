@@ -1,8 +1,8 @@
 // AUTO-GENERATED WATCHTOWER DIRECTORY & LIVE TICKER MANIFEST
 // Updated automatically by Sync-WTR-Folders.bat or live HTTP/GitHub/MASTER_DB scanner.
 window.WTR_DIRECTORY_MANIFEST = {
-    "generatedAt":  "2026-12-01T22:00:00-08:00",
-    "generatedMs":  1796191200858,
+    "generatedAt":  "2026-12-01T22:47:53-08:00",
+    "generatedMs":  1796194073051,
     "activeFiles":  [
                         "2026-calendar.html",
                         "2026-dec-operation-brief.html",
@@ -63,50 +63,50 @@ window.WTR_DIRECTORY_MANIFEST = {
                               "file":  "2026-calendar.html",
                               "path":  "./2026-calendar.html",
                               "title":  "War Commander 2026 Calendar Command Deck",
-                              "modifiedAt":  "2026-12-02T05:58:16Z",
-                              "modifiedMs":  1796191096922
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346798
                           },
                           {
                               "file":  "2026-dec-operation-brief.html",
                               "path":  "./2026-dec-operation-brief.html",
                               "title":  "DEC 2026 OPERATION: COLD FRONT",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196664
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346808
                           },
                           {
                               "file":  "2026-nov-holdout-brief.html",
                               "path":  "./2026-nov-holdout-brief.html",
                               "title":  "NOV 2026 HOLDOUT Tactical Brief \u0026amp; Calculator",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196645
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346814
                           },
                           {
                               "file":  "2026-nov-sector-breach-brief.html",
                               "path":  "./2026-nov-sector-breach-brief.html",
                               "title":  "NOV 2026 SECTOR BREACH Tactical Brief",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196675
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346820
                           },
                           {
                               "file":  "2026-nov-shadow-ops-brief.html",
                               "path":  "./2026-nov-shadow-ops-brief.html",
                               "title":  "SHADOW OPS: DRIFTING DRAGON (Chapter 1–3 Tactical Brief)",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196659
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346822
                           },
                           {
                               "file":  "2026-nov-skirmish-brief.html",
                               "path":  "./2026-nov-skirmish-brief.html",
                               "title":  "NOV 2026 SKIRMISH (Mama Burnes Brief)",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196656
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346811
                           },
                           {
                               "file":  "2026-pvp-season-60-brief.html",
                               "path":  "./2026-pvp-season-60-brief.html",
                               "title":  "PVP SEASON 60 Operational Brief (NOV 12 – DEC 30, 2026)",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196673
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346825
                           },
                           {
                               "file":  "agency-contractors.html",
@@ -168,15 +168,15 @@ window.WTR_DIRECTORY_MANIFEST = {
                               "file":  "event-briefs.html",
                               "path":  "./event-briefs.html",
                               "title":  "Unified Event Briefs \u0026amp; Archive Hub",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196683
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346780
                           },
                           {
                               "file":  "event-calculator.html",
                               "path":  "./event-calculator.html",
                               "title":  "Multi-Event XP \u0026amp; Store Requisition Calculator",
-                              "modifiedAt":  "2026-12-02T04:36:36Z",
-                              "modifiedMs":  1796186196654
+                              "modifiedAt":  "2026-12-02T06:35:46Z",
+                              "modifiedMs":  1796193346792
                           },
                           {
                               "file":  "faction-intel.html",

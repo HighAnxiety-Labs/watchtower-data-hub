@@ -1758,7 +1758,7 @@
       var bar = document.querySelector('.bottom-clock-bar-m1');
       if (bar) {
         bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
-        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#7e22ce;">■</span> CREATED: NOV 4, 2026 • UPDATED: DEC 1, 2026</span>' + '<span class="wtr-sb-center">UNCLASSIFIED // SHADOW OPS BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#7e22ce;">■</span> CREATED: NOV 4, 2026 • UPDATED: DEC 1, 2026</span>' + '<span class="wtr-sb-center">NOV 2026 EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
       }
     });
   </script>
@@ -2954,6 +2954,81 @@
     { "chapter": 2, "phase": 6, "key": "phase3", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P6", "startDate": "DEC 25, 2026", "endDate": "JAN 1, 2027" }
   ]
 }
+</script>
+<style id="wtrMatchFrameTabsCss">
+  .bar-center-label,
+  .wtr-sb-center,
+  .classification-bar .bar-solid-label,
+  .bottom-clock-bar-m1 .bar-solid-label {
+    font-family: "Arial Black", Impact, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0px 2px 5px rgba(0, 0, 0, 0.85) !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+    white-space: nowrap !important;
+  }
+</style>
+<script id="wtrMatchFrameTabsJs">
+(function(){
+  function getTopTab() {
+    return document.querySelector('#topClassCenter, .classification-bar .bar-center-label, .classification-bar .bar-solid-label');
+  }
+  function getBotTab() {
+    return document.querySelector('.wtr-sb-center, .bottom-clock-bar-m1 .bar-solid-label, #bottomClassificationBar .bar-solid-label, #wtrCalBottomBar > span:nth-child(2)');
+  }
+  function measureNaturalWidth(el) {
+    if (!el || el.offsetParent === null) return 0;
+    var prevMin = el.style.minWidth;
+    el.style.setProperty('min-width', '0px', 'important');
+    var w = Math.ceil(el.getBoundingClientRect().width);
+    if (prevMin) el.style.setProperty('min-width', prevMin, 'important');
+    else el.style.removeProperty('min-width');
+    return w;
+  }
+  function syncSelfTabs(parentTopW) {
+    var topEl = getTopTab();
+    var botEl = getBotTab();
+    var tw = topEl ? measureNaturalWidth(topEl) : 0;
+    var bw = botEl ? measureNaturalWidth(botEl) : 0;
+    var maxW = Math.max(tw, bw, Number(parentTopW) || 0);
+    if (maxW > 0) {
+      if (topEl) topEl.style.setProperty('min-width', maxW + 'px', 'important');
+      if (botEl) botEl.style.setProperty('min-width', maxW + 'px', 'important');
+    }
+    if (bw > 0 && window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'wtrChildBotTabWidth', width: bw }, '*'); } catch(e) {}
+    }
+  }
+  window.addEventListener('message', function(ev) {
+    var d = ev && ev.data;
+    if (!d) return;
+    if (d.type === 'wtrParentTopTabWidth' && d.width > 0) {
+      syncSelfTabs(d.width);
+    }
+    if (d.type === 'wtrChildBotTabWidth' && d.width > 0) {
+      var topEl = getTopTab();
+      if (!topEl) return;
+      var tw = measureNaturalWidth(topEl);
+      var maxW = Math.max(tw, Math.ceil(d.width));
+      topEl.style.setProperty('min-width', maxW + 'px', 'important');
+      var fr = document.getElementById('briefFrame');
+      if (fr && fr.contentWindow) {
+        try { fr.contentWindow.postMessage({ type: 'wtrParentTopTabWidth', width: maxW }, '*'); } catch(e) {}
+      }
+    }
+  });
+  window.wtrSyncFrameTabWidths = function() { syncSelfTabs(0); };
+  window.addEventListener('DOMContentLoaded', function(){ setTimeout(window.wtrSyncFrameTabWidths, 120); });
+  window.addEventListener('load', function(){ setTimeout(window.wtrSyncFrameTabWidths, 250); });
+  window.addEventListener('resize', function(){ window.wtrSyncFrameTabWidths(); });
+})();
 </script>
 </body>
 </html>
