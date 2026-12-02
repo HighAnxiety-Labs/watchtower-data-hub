@@ -1935,15 +1935,60 @@
           'NOV:skirmish2': { newU: ['MAMA BURNS'], updU: ['DYAD & TWIN'] },
           'NOV:phase1':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
           'NOV:phase2':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
-          'NOV:phase3':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] }
+          'NOV:phase3':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'OCT:nightmare': { newU: ['DYAD & TWIN'], updU: ['BARON ANANSI'] },
+          'OCT:breach':    { newU: ['JUGGERNAUT'], updU: [] },
+          'OCT:skirmish1': { newU: ['DIXON'], updU: ['DUTCH', 'MR. BRAINES'] },
+          'OCT:phase1':    { newU: ['BARON ANANSI'], updU: [] },
+          'OCT:phase2':    { newU: ['BARON ANANSI'], updU: [] },
+          'OCT:phase3':    { newU: ['BARON ANANSI'], updU: [] },
+          'SEP:nightmare': { newU: ['MYRMIDON'], updU: [] },
+          'SEP:breach':    { newU: ['STORMWAIL'], updU: [] },
+          'SEP:skirmish2': { newU: ['CASTOR & POLLUX'], updU: [] },
+          'AUG:nightmare': { newU: ['BROADSIDE'], updU: [] },
+          'AUG:breach':    { newU: ['BANSHEE'], updU: [] },
+          'AUG:skirmish2': { newU: ['ACHILLES'], updU: [] },
+          'JUL:nightmare': { newU: ['VOIDHAMMER'], updU: [] },
+          'JUL:breach':    { newU: ['ROLLER'], updU: [] },
+          'JUL:skirmish2': { newU: ['MIDWAY'], updU: [] },
+          'JUL:phase1':    { newU: ['WANDERER KABUTO'], updU: [] },
+          'JUL:phase2':    { newU: ['WANDERER KABUTO'], updU: [] },
+          'JUL:phase3':    { newU: ['WANDERER KABUTO'], updU: [] },
+          'JUN:nightmare': { newU: ['VALIANT MKII'], updU: [] },
+          'JUN:breach':    { newU: ['RHINO'], updU: [] },
+          'JUN:skirmish2': { newU: ['ATLAS', 'BURR'], updU: [] },
+          'JUN:phase1':    { newU: ['RECRUITER'], updU: [] },
+          'MAY:breach':    { newU: ['VEGA'], updU: [] },
+          'APR:nightmare': { newU: ['IRONSIDE'], updU: [] },
+          'APR:breach':    { newU: ['VIPER'], updU: [] },
+          'APR:warpath':   { newU: ['GUNSLINGER', 'QUARTERMASTER'], updU: [] },
+          'MAR:nightmare': { newU: ['NOMAD UNIT'], updU: [] },
+          'MAR:breach':    { newU: ['ONYMITE'], updU: [] },
+          'MAR:skirmish2': { newU: ['MARSHAL'], updU: [] },
+          'FEB:breach':    { newU: ['SOLDIER DRONE'], updU: [] },
+          'FEB:skirmish2': { newU: ['MEDJAI'], updU: [] },
+          'JAN:nightmare': { newU: ['EIDOLON'], updU: [] },
+          'JAN:breach':    { newU: ['HOLOSIGHT'], updU: [] }
         };
 
         var hoverTimers = { left: null, right: null };
         var activeHoverKey = null;
 
+        function normUnitKey(s) {
+          return String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
+        }
+
         function findUnitByName(name) {
-          var q = String(name || '').toUpperCase();
-          return masterUnits.find(function(u){ return isNewPlayerAsset(u) && String(u.name || '').toUpperCase() === q; }) || null;
+          var q = String(name || '').toUpperCase().trim();
+          var qn = normUnitKey(q);
+          if (!qn) return null;
+          var exact = masterUnits.find(function(u){ return isNewPlayerAsset(u) && String(u.name || '').toUpperCase() === q; });
+          if (exact) return exact;
+          return masterUnits.find(function(u){
+            if (!isNewPlayerAsset(u)) return false;
+            var un = normUnitKey(u.name);
+            return un === qn || un === qn + 'UNIT' || (qn.length >= 5 && un.indexOf(qn) === 0);
+          }) || null;
         }
 
         function renderHoverBox(container, names, kind) {
@@ -2003,6 +2048,22 @@
           activeHoverKey = evKey;
           var mo = getActiveMonthPrefix();
           var cfg = EVENT_ASSET_MAP[mo + ':' + evKey];
+          if (!cfg && evKey === 'bases' && typeof calState === 'object' && calState.daysData) {
+            var baseSet = [];
+            Object.keys(calState.daysData).forEach(function(dk){
+              var evs = calState.daysData[dk] && calState.daysData[dk].events;
+              if (!Array.isArray(evs)) return;
+              evs.forEach(function(e){
+                if (e && e.type === 'bases' && e.text) {
+                  String(e.text).split(/[\u2022,\-\/]+/).forEach(function(part){
+                    var nm = part.trim();
+                    if (nm && baseSet.indexOf(nm) < 0 && findUnitByName(nm)) baseSet.push(nm);
+                  });
+                }
+              });
+            });
+            if (baseSet.length) cfg = { newU: [], updU: baseSet };
+          }
           if (!cfg) {
             renderHoverBox(leftWing, [], 'left');
             renderHoverBox(rightWing, [], 'right');
@@ -3150,7 +3211,7 @@
   }
 
   const defaultCalendarState = {
-    "savedAt":  1796190000000,
+    "savedAt":  1796230000000,
     "startCollapsedArchive":  false,
     "archiveCutoff":  "2027-01-01",
     "calYear":  2026,
@@ -3405,6 +3466,10 @@
                                                {
                                                    "type":  "holdout",
                                                    "text":  "Holdout"
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                }
                                            ]
                             },
@@ -3414,6 +3479,10 @@
                                                {
                                                    "type":  "holdout",
                                                    "text":  "Holdout"
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                }
                                            ]
                             },
@@ -3424,6 +3493,10 @@
                                                    "type":  "holdout",
                                                    "text":  "🛒 Store Closes",
                                                    "isStoreTail":  true
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                }
                                            ]
                             },
@@ -3466,6 +3539,10 @@
                                                {
                                                    "type":  "breach",
                                                    "text":  "Sector Breach"
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                }
                                            ]
                             },
@@ -3475,6 +3552,10 @@
                                                {
                                                    "type":  "breach",
                                                    "text":  "Sector Breach"
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                }
                                            ]
                             },
@@ -3485,6 +3566,10 @@
                                                    "type":  "breach",
                                                    "text":  "🛒 Store Closes",
                                                    "isStoreTail":  true
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                }
                                            ]
                             },
@@ -3509,6 +3594,10 @@
                                                {
                                                    "type":  "warpath",
                                                    "text":  "Warpath"
+                                               },
+                                               {
+                                                   "type":  "bases",
+                                                   "text":  "Eidolon • Vesper • Ironside • Voidhammer"
                                                }
                                            ]
                             },
@@ -8550,6 +8639,10 @@
                                                                               {
                                                                                   "type":  "holdout",
                                                                                   "text":  "Holdout"
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                                               }
                                                                           ]
                                                            },
@@ -8559,6 +8652,10 @@
                                                                               {
                                                                                   "type":  "holdout",
                                                                                   "text":  "Holdout"
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                                               }
                                                                           ]
                                                            },
@@ -8569,6 +8666,10 @@
                                                                                   "type":  "holdout",
                                                                                   "text":  "🛒 Store Closes",
                                                                                   "isStoreTail":  true
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Sabre • Goliath • Frostpiercer • Chronophage"
                                                                               }
                                                                           ]
                                                            },
@@ -8611,6 +8712,10 @@
                                                                               {
                                                                                   "type":  "breach",
                                                                                   "text":  "Sector Breach"
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                                               }
                                                                           ]
                                                            },
@@ -8620,6 +8725,10 @@
                                                                               {
                                                                                   "type":  "breach",
                                                                                   "text":  "Sector Breach"
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                                               }
                                                                           ]
                                                            },
@@ -8630,6 +8739,10 @@
                                                                                   "type":  "breach",
                                                                                   "text":  "🛒 Store Closes",
                                                                                   "isStoreTail":  true
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Myrmidon • Valiant Mk. II • Broadside • Nomad"
                                                                               }
                                                                           ]
                                                            },
@@ -8654,6 +8767,10 @@
                                                                               {
                                                                                   "type":  "warpath",
                                                                                   "text":  "Warpath"
+                                                                              },
+                                                                              {
+                                                                                  "type":  "bases",
+                                                                                  "text":  "Eidolon • Vesper • Ironside • Voidhammer"
                                                                               }
                                                                           ]
                                                            },
