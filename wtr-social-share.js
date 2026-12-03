@@ -8,6 +8,39 @@
   const WTR_BADGE_REMOTE = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo-badge.png";
   const WTR_BADGE_LOCAL = "./assets/images/wtr-logo-badge.png";
 
+  function ensureOgImageFallback() {
+    const head = document.head || document.getElementsByTagName("head")[0];
+    if (!head) return;
+    let ogImg = head.querySelector('meta[property="og:image"]');
+    const currentOg = ogImg ? String(ogImg.getAttribute("content") || "").trim() : "";
+    const resolvedImg = (currentOg && !/^data:/i.test(currentOg)) ? currentOg : WTR_LOGO_REMOTE;
+    if (!ogImg) {
+      ogImg = document.createElement("meta");
+      ogImg.setAttribute("property", "og:image");
+      head.appendChild(ogImg);
+    }
+    if (!currentOg || /^data:/i.test(currentOg)) {
+      ogImg.setAttribute("content", resolvedImg);
+    }
+    let twCard = head.querySelector('meta[name="twitter:card"]');
+    if (!twCard) {
+      twCard = document.createElement("meta");
+      twCard.setAttribute("name", "twitter:card");
+      twCard.setAttribute("content", "summary_large_image");
+      head.appendChild(twCard);
+    }
+    let twImg = head.querySelector('meta[name="twitter:image"]');
+    const currentTw = twImg ? String(twImg.getAttribute("content") || "").trim() : "";
+    if (!twImg) {
+      twImg = document.createElement("meta");
+      twImg.setAttribute("name", "twitter:image");
+      head.appendChild(twImg);
+    }
+    if (!currentTw || /^data:/i.test(currentTw)) {
+      twImg.setAttribute("content", resolvedImg);
+    }
+  }
+
   function injectStyles() {
     if (document.getElementById("wtrSocialShareStyles")) return;
     const st = document.createElement("style");
@@ -188,9 +221,13 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", injectStyles);
+    document.addEventListener("DOMContentLoaded", () => {
+      injectStyles();
+      ensureOgImageFallback();
+    });
   } else {
     injectStyles();
+    ensureOgImageFallback();
   }
 
   let currentPayloads = null;

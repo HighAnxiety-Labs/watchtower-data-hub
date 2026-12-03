@@ -66,9 +66,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" id="metaOgTitle" content="[-WTR-] Data Hub — NOV 2026 HOLDOUT">
   <meta property="og:description" id="metaOgDesc" content="[-WTR-] WatchToweR Data Hub — November 2026 Holdout Tactical Brief &amp; Interactive XP Calculator.">
-  <meta property="og:image" id="metaOgImage" content="https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM">
+  <meta property="og:image" id="metaOgImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/clock-holdout-nov-2026.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" id="metaTwitterImage" content="https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM">
+  <meta name="twitter:image" id="metaTwitterImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/clock-holdout-nov-2026.jpg">
   <script src="./directory-manifest.js"></script>
   <script src="./wtr-view-mode.js?v=2.4"></script>
   <script src="./wtr-social-share.js?v=1.0"></script>
@@ -5061,8 +5061,8 @@
 
     /* Sync Open Graph / Discord Link Share Preview Image */
     (function() {
-      const mode = masterState.shareImageMode || "NEW_UNIT";
-      const wtrFallback = formatImageUrl(masterState.wtrLogoImg) || "https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png";
+      const mode = masterState.shareImageMode || "WTR_LOGO";
+      const wtrFallback = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png";
       let chosenImg = "";
       if (mode === "WTR_LOGO") {
         chosenImg = wtrFallback;
@@ -5072,20 +5072,6 @@
       } else if (mode === "SITREP_IMG" && masterState.sitrepImgUrl) {
         const sit = formatImageUrl(masterState.sitrepImgUrl);
         if (sit && !sit.startsWith("data:")) chosenImg = sit;
-      }
-      if (!chosenImg) {
-        const firstCard = (masterState.newUnitsCards || masterState.featuredUnitsCards || [])[0];
-        if (firstCard) {
-          const uImg = formatImageUrl(firstCard.customImgUrl || (typeof getUnitImageUrl === "function" ? getUnitImageUrl(firstCard.linkedUnit || firstCard.label, "") : ""));
-          if (uImg && !uImg.startsWith("data:")) chosenImg = uImg;
-        }
-      }
-      if (!chosenImg) {
-        const firstStoreUnit = (masterState.storeCatalog || []).find(it => it && it.unit);
-        if (firstStoreUnit && typeof getUnitImageUrl === "function") {
-          const sImg = formatImageUrl(getUnitImageUrl(firstStoreUnit.unit, ""));
-          if (sImg && !sImg.startsWith("data:")) chosenImg = sImg;
-        }
       }
       if (!chosenImg) chosenImg = wtrFallback;
       const ogImgEl = document.getElementById("metaOgImage");

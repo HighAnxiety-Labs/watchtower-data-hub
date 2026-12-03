@@ -1693,7 +1693,7 @@
     } else if (urlDiv.includes('CONTRACTOR') || urlDiv.includes('AGENCY')) {
       activeGenFilter = 'CONTRACTOR';
       urlDiv = 'ALL';
-    } else if (urlDiv.includes('ONYX') || urlDiv.includes('HOSTILE')) {
+    } else if (urlDiv.includes('ONYX') || urlDiv.includes('HOSTILE') || urlDiv.includes('ZOMBIE') || urlDiv.includes('WINTERFORCE') || urlDiv.includes('WINTER FORCE')) {
       activeGenFilter = 'HOSTILE';
       urlDiv = 'ALL';
     } else if (urlDiv.includes('MERCENARY')) {
@@ -1791,7 +1791,7 @@
       return { key: 'CONTRACTOR', label: 'AGENCY // CONTRACTORS', pillLabel: 'AGENCY', sortRank: 90, accent: '#c084fc', isBuildingGroup: true, subGroupLabel: 'CONTRACTORS', subGroupIcon: '🤝' };
     }
     if (isOnyxRecord(rec)) {
-      return { key: 'HOSTILE', label: 'HOSTILE FORCES (ONYX & KANE)', pillLabel: 'HOSTILES', sortRank: 80, accent: '#ff5252' };
+      return { key: 'HOSTILE', label: 'HOSTILE FORCES (ONYX • WINTERFORCE • ZOMBIE)', pillLabel: 'HOSTILES', sortRank: 80, accent: '#ff5252' };
     }
     if (isMercenaryUnitRecord(rec)) {
       return { key: 'MERCENARY', label: 'MERCENARY // MERCENARY CAMP', pillLabel: 'MERCENARY', sortRank: 70, accent: '#f59e0b', isBuildingGroup: true, subGroupLabel: "MERC'S", subGroupIcon: '🎖️' };
@@ -1901,7 +1901,7 @@
     if (c.includes('HERO')) return 'cls-hero';
     if (c.includes('LEGENDARY') || c.includes('MERCENARY')) return 'cls-legendary';
     if (c.includes('UNIQUE')) return 'cls-unique';
-    if (c.includes('ONYX') || c.includes('KANE') || c.includes('HOSTILE')) return 'cls-hostile';
+    if (c.includes('ONYX') || c.includes('KANE') || c.includes('HOSTILE') || c.includes('ZOMBIE') || c.includes('WINTERFORCE') || c.includes('WINTER FORCE') || c.includes('ENEM')) return 'cls-hostile';
     return 'cls-soldier';
   }
 
@@ -2025,8 +2025,9 @@
   }
 
   function isOnyxRecord(rec) {
-    const combined = `${rec.STAT_FACTION || ''} ${rec.CLASSIFICATION || ''} ${rec.UNIT_DIVISION || ''} ${rec.STAT_BUILDING || ''} ${rec.STAT_GENERATION || ''}`.toUpperCase();
-    return combined.includes('ONYX') || combined.includes('ZOMBIE') || combined.includes('HOSTILE') || combined.includes('ENEMY') || combined.includes('KANE');
+    if (!rec) return false;
+    const combined = `${rec.STAT_FACTION || ''} ${rec.CLASSIFICATION || ''} ${rec.STAT_CLASSIFICATION || ''} ${rec.UNIT_DIVISION || ''} ${rec.STAT_BUILDING || ''} ${rec.STAT_GENERATION || ''} ${rec.UNIT_NAME || ''} ${rec.STAT_TYPE || ''} ${rec.CATEGORY || ''}`.toUpperCase();
+    return /\bZOMBIES?\b|\bWINTER\s*FORCE\b|\bWINTERFORCE\b|\bONYX\b|\bHOSTILES?\b|\bENEM(?:Y|IES)\b|KANE'?S?\s*FORCE|\bKANE\b/.test(combined);
   }
 
   function isPureBuildingRecord(rec) {
@@ -2188,7 +2189,7 @@
       { key: 'UNIQUE', label: 'UNIQUE', alwaysShow: true, title: 'Unique Assets' },
       ...sortedBldgGroups.map(bg => ({ key: bg.key, label: bg.pillLabel, alwaysShow: false, title: `${bg.label} — Associated Assets` })),
       { key: 'MERCENARY', label: 'MERCENARY', alwaysShow: false, title: "Mercenary Camp — Merc's" },
-      { key: 'HOSTILE', label: 'HOSTILES', alwaysShow: false, title: 'Hostile Forces (Onyx & Kane)' },
+      { key: 'HOSTILE', label: 'HOSTILES', alwaysShow: false, title: 'Hostile Forces (Onyx • Winterforce • Zombie)' },
       { key: 'CONTRACTOR', label: 'AGENCY', alwaysShow: false, title: 'Agency — Contractors' }
     ];
 
@@ -2421,7 +2422,9 @@
           const imgUrl = formatImageUrl(rawImg);
           const classif = cleanVal(rec.CLASSIFICATION) || bMeta.label;
           let shortClass = classif.split('//')[0].trim();
-          if (isUniqueUnitRecord(rec) && !shortClass.toUpperCase().includes('UNIQUE')) {
+          if (isOnyxRecord(rec)) {
+            shortClass = 'HOSTILE';
+          } else if (isUniqueUnitRecord(rec) && !shortClass.toUpperCase().includes('UNIQUE')) {
             shortClass = 'UNIQUE';
           }
           const faction = cleanVal(rec.STAT_FACTION);
@@ -2896,7 +2899,7 @@
     appendGroup('🛡️ STANDALONE UNIQUES', uniques.map(u => makeOpt(u, false)));
     appendGroup('🎯 MERCENARIES', mercs.map(m => makeOpt(m, false)));
     appendGroup('🚀 ORDNANCE / SPECIAL', others.map(o => makeOpt(o, false)));
-    appendGroup("☠️ HOSTILES (ZOMBIE • ENEMIES • KANE'S FORCE • WINTER FORCE)", hostiles.map(h => makeOpt(h, false)));
+    appendGroup("☠️ HOSTILES (ONYX • WINTERFORCE • ZOMBIE • KANE'S FORCE)", hostiles.map(h => makeOpt(h, false)));
 
     if (prevVal && Array.from(selEl.options).some(o => o.value === prevVal)) selEl.value = prevVal;
   }
