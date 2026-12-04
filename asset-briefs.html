@@ -104,10 +104,16 @@
   .unit-search-input::placeholder { color: #6f8a7c; font-weight: 500; }
   .unit-search-input:focus { border-color: #00e676; box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.15); }
 
-  /* Generation & Infantry ~ Vehicle ~ Aircraft Filter Strip */
+  /* Generation, Branch & Faction Filter Strip (Multi-Select + Multi-Grouping) */
   .gallery-filter-strip {
     width: 100%; background: #0a100d; border: 1px solid #1b3627; border-radius: 5px;
-    padding: 9px 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 13px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .filter-strip-row {
+    width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  }
+  .filter-strip-row + .filter-strip-row {
+    padding-top: 8px; border-top: 1px solid rgba(38, 74, 54, 0.55);
   }
   .filter-pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .filter-group-lbl {
@@ -129,6 +135,52 @@
   .gal-pill.branch-pill.active {
     background: #ffd700; border-color: #fef08a; color: #141002;
     box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+  }
+  .gal-pill.faction-pill {
+    --fac-color: #38bdf8;
+    border-color: color-mix(in srgb, var(--fac-color) 35%, #21402f);
+  }
+  .gal-pill.faction-pill:hover {
+    border-color: var(--fac-color);
+    background: color-mix(in srgb, var(--fac-color) 14%, #101b15);
+    color: #ffffff;
+  }
+  .gal-pill.faction-pill.active {
+    background: var(--fac-color);
+    border-color: color-mix(in srgb, var(--fac-color) 65%, #ffffff);
+    color: #050a08;
+    box-shadow: 0 0 11px color-mix(in srgb, var(--fac-color) 42%, transparent);
+  }
+  .gal-pill.is-zero-cnt:not(.active) {
+    opacity: 0.45;
+  }
+  .gal-pill.is-zero-cnt:not(.active):hover {
+    opacity: 0.85;
+  }
+  .gal-pill.reset-filters-pill {
+    background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5;
+    padding: 4px 10px; font-size: 11px;
+  }
+  .gal-pill.reset-filters-pill:hover {
+    background: #ef4444; border-color: #fecaca; color: #ffffff;
+  }
+  .group-by-control {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 215, 0, 0.06); border: 1px solid rgba(255, 215, 0, 0.34);
+  }
+  .group-by-control .filter-group-lbl { color: #fde047; margin-right: 0; font-size: 10.5px; }
+  .group-by-select {
+    background: #0b140f; border: 1px solid rgba(255, 215, 0, 0.4); color: #fef08a;
+    border-radius: 999px; padding: 2px 9px; font-size: 11px; font-family: monospace;
+    font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; outline: none;
+  }
+  .group-by-select:hover, .group-by-select:focus {
+    border-color: #ffd700; color: #ffffff; background: #13221a;
+  }
+  .group-by-select option { background: #0a100d; color: #f8fafc; font-weight: 700; }
+  .filter-utility-cluster {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto;
   }
   .gal-pill-cnt {
     font-size: 10.5px; font-family: monospace; opacity: 0.82;
@@ -973,7 +1025,7 @@
       <div>
         <div style="font-family:monospace; font-size:11.5px; font-weight:800; letter-spacing:1.6px; color:#ffd700; text-transform:uppercase; margin-bottom:4px;">ARMORY // LIVE MASTER_DB SYNC</div>
         <h1 style="font-family:'Arial Black',sans-serif; font-size:clamp(20px,2.5vw,28px); font-weight:900; letter-spacing:1.2px; color:#ffffff; text-transform:uppercase; line-height:1.15;">WAR COMMANDER — <span style="color:#ffd700;">ASSET BRIEFS | GALLERY</span></h1>
-        <p style="font-size:14px; color:#94a3b8; margin-top:5px; max-width:680px;">Click any asset portrait across Generations &amp; Branches to inspect full 40-Level stats, Talents, Linked Hero/Soldier pairs, and Workshop loadouts.</p>
+        <p style="font-size:14px; color:#94a3b8; margin-top:5px; max-width:680px;">Click any asset portrait across Generations, Factions &amp; Branches to inspect full 40-Level stats, Talents, Linked Hero/Soldier pairs, and Workshop loadouts.</p>
       </div>
     </div>
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
@@ -1020,24 +1072,54 @@
     </div>
   </div>
 
-  <!-- GENERATION & INFANTRY ~ VEHICLE ~ AIRCRAFT FILTER STRIP -->
+  <!-- GENERATION, BRANCH & FACTION FILTER STRIP (MULTI-SELECT + MULTI-GROUPING) -->
   <div class="gallery-filter-strip" id="galleryFilterStrip">
-    <div class="filter-pill-group" id="genFilterPills">
-      <span class="filter-group-lbl">Generation:</span>
-      <button type="button" class="gal-pill active" onclick="setGenerationFilter('ALL')">ALL</button>
+    <div class="filter-strip-row">
+      <div class="filter-pill-group" id="genFilterPills" title="Click one or more pills to multi-filter Generations">
+        <span class="filter-group-lbl">Generation:</span>
+        <button type="button" class="gal-pill active" onclick="setGenerationFilter('ALL')">ALL</button>
+      </div>
     </div>
-    <div class="filter-pill-group" id="branchFilterPills">
-      <span class="filter-group-lbl">Branch:</span>
-      <button type="button" class="gal-pill branch-pill active" data-branch="ALL" onclick="setBranchFilter('ALL')">ALL</button>
-      <button type="button" class="gal-pill branch-pill" data-branch="INFANTRY" onclick="setBranchFilter('INFANTRY')">🪖 INFANTRY</button>
-      <button type="button" class="gal-pill branch-pill" data-branch="VEHICLE" onclick="setBranchFilter('VEHICLE')">🛡️ VEHICLE</button>
-      <button type="button" class="gal-pill branch-pill" data-branch="AIRCRAFT" onclick="setBranchFilter('AIRCRAFT')">✈️ AIRCRAFT</button>
+    <div class="filter-strip-row">
+      <div class="filter-pill-group" id="factionFilterPills" title="Click one or more pills to multi-filter Factions">
+        <span class="filter-group-lbl">Faction:</span>
+        <button type="button" class="gal-pill faction-pill active" data-faction="ALL" style="--fac-color:#38bdf8;" onclick="setFactionFilter('ALL')">ALL</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="UNIQUE" style="--fac-color:#e879f9;" onclick="setFactionFilter('UNIQUE')">✨ UNIQUE</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="UNFACTIONED" style="--fac-color:#94a3b8;" onclick="setFactionFilter('UNFACTIONED')">◈ UNFACTIONED</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="RANGERS" style="--fac-color:#28c76f;" onclick="setFactionFilter('RANGERS')">🌲 RANGERS</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="EQUINOX" style="--fac-color:#00e5ff;" onclick="setFactionFilter('EQUINOX')">⚡ EQUINOX</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="CORPUS" style="--fac-color:#facc15;" onclick="setFactionFilter('CORPUS')">☣️ CORPUS</button>
+        <button type="button" class="gal-pill faction-pill" data-faction="SENTINELS" style="--fac-color:#f97316;" onclick="setFactionFilter('SENTINELS')">🛡️ SENTINELS</button>
+      </div>
     </div>
-    <div class="vision-img-boost-group" title="3-Step Vision Accessibility Image Size Boost">
-      <span class="filter-group-lbl">👁️ Image Size:</span>
-      <button type="button" class="gal-pill img-size-pill active" data-wtr-img-btn="std" aria-pressed="true" onclick="setGalleryImageBoost('std')" title="Standard Image Size (100%)">IMG</button>
-      <button type="button" class="gal-pill img-size-pill" data-wtr-img-btn="lg" aria-pressed="false" onclick="setGalleryImageBoost('lg')" title="Larger Images (+25% Vision Boost)">IMG+</button>
-      <button type="button" class="gal-pill img-size-pill" data-wtr-img-btn="xl" aria-pressed="false" onclick="setGalleryImageBoost('xl')" title="Extra-Large Images (+50% Max Vision Boost)">IMG++</button>
+    <div class="filter-strip-row">
+      <div class="filter-pill-group" id="branchFilterPills" title="Click one or more pills to multi-filter Branches">
+        <span class="filter-group-lbl">Branch:</span>
+        <button type="button" class="gal-pill branch-pill active" data-branch="ALL" onclick="setBranchFilter('ALL')">ALL</button>
+        <button type="button" class="gal-pill branch-pill" data-branch="INFANTRY" onclick="setBranchFilter('INFANTRY')">🪖 INFANTRY</button>
+        <button type="button" class="gal-pill branch-pill" data-branch="VEHICLE" onclick="setBranchFilter('VEHICLE')">🛡️ VEHICLE</button>
+        <button type="button" class="gal-pill branch-pill" data-branch="AIRCRAFT" onclick="setBranchFilter('AIRCRAFT')">✈️ AIRCRAFT</button>
+      </div>
+      <div class="filter-utility-cluster">
+        <button type="button" id="resetAllFiltersBtn" class="gal-pill reset-filters-pill" style="display:none;" onclick="resetAllGalleryFilters()" title="Clear all active Generation, Faction, Branch, and Search filters">✕ CLEAR FILTERS</button>
+        <div class="group-by-control" title="Choose how the Asset Gallery groups categories (Primary ▸ Sub-Group)">
+          <span class="filter-group-lbl">🗂️ Group:</span>
+          <select id="galleryGroupSelect" class="group-by-select" aria-label="Gallery Multi-Grouping Order" onchange="setGalleryGroupMode(this.value)">
+            <option value="GEN_BRANCH" selected>GEN ▸ BRANCH</option>
+            <option value="GEN_FACTION">GEN ▸ FACTION</option>
+            <option value="FACTION_BRANCH">FACTION ▸ BRANCH</option>
+            <option value="FACTION_GEN">FACTION ▸ GEN</option>
+            <option value="BRANCH_FACTION">BRANCH ▸ FACTION</option>
+            <option value="BRANCH_GEN">BRANCH ▸ GEN</option>
+          </select>
+        </div>
+        <div class="vision-img-boost-group" title="3-Step Vision Accessibility Image Size Boost">
+          <span class="filter-group-lbl">👁️ Image Size:</span>
+          <button type="button" class="gal-pill img-size-pill active" data-wtr-img-btn="std" aria-pressed="true" onclick="setGalleryImageBoost('std')" title="Standard Image Size (100%)">IMG</button>
+          <button type="button" class="gal-pill img-size-pill" data-wtr-img-btn="lg" aria-pressed="false" onclick="setGalleryImageBoost('lg')" title="Larger Images (+25% Vision Boost)">IMG+</button>
+          <button type="button" class="gal-pill img-size-pill" data-wtr-img-btn="xl" aria-pressed="false" onclick="setGalleryImageBoost('xl')" title="Extra-Large Images (+50% Max Vision Boost)">IMG++</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1331,8 +1413,10 @@
   let filteredUnits = [];
   let galleryOrderedUnits = [];
   let currentDivision = 'ALL';
-  let activeGenFilter = 'ALL';
-  let activeBranchFilter = 'ALL';
+  let activeGenFilters = new Set();
+  let activeBranchFilters = new Set();
+  let activeFactionFilters = new Set();
+  let galleryGroupMode = 'GEN_BRANCH';
   let gallerySearchQuery = '';
   let collapsedGenKeys = new Set();
   let savedGalleryScrollY = 0;
@@ -1682,35 +1766,54 @@
 
     let urlDiv = (urlParams.get('division') || urlParams.get('div') || hashParams.get('division') || hashParams.get('div') || '').trim().toUpperCase();
     if (urlDiv === 'BARRACKS' || urlDiv === 'INFANTRY' || urlDiv === 'ACADEMY / INFANTRY' || urlDiv === 'ACADEMY') {
-      activeBranchFilter = 'INFANTRY';
+      activeBranchFilters.add('INFANTRY');
       urlDiv = 'ALL';
     } else if (urlDiv === 'AIRCRAFT HANGER' || urlDiv === 'AIRFIELD' || urlDiv === 'AIR' || urlDiv === 'AIRCRAFT' || urlDiv === 'AIRCRAFT HANGAR' || urlDiv === 'AIRCRAFT HANGAR / AIRCRAFT' || urlDiv === 'AIRCRAFT HANGER / AIRCRAFT') {
-      activeBranchFilter = 'AIRCRAFT';
+      activeBranchFilters.add('AIRCRAFT');
       urlDiv = 'ALL';
     } else if (urlDiv === 'WAR FACTORY' || urlDiv === 'VEHICLE' || urlDiv === 'VEHICLES' || urlDiv === 'TECH CENTER' || urlDiv === 'TECH CENTER / VEHICLE') {
-      activeBranchFilter = 'VEHICLE';
+      activeBranchFilters.add('VEHICLE');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('CONTRACTOR') || urlDiv.includes('AGENCY')) {
-      activeGenFilter = 'CONTRACTOR';
+      activeGenFilters.add('CONTRACTOR');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('ONYX') || urlDiv.includes('HOSTILE') || urlDiv.includes('ZOMBIE') || urlDiv.includes('WINTERFORCE') || urlDiv.includes('WINTER FORCE')) {
-      activeGenFilter = 'HOSTILE';
+      activeGenFilters.add('HOSTILE');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('MERCENARY')) {
-      activeGenFilter = 'MERCENARY';
+      activeGenFilters.add('MERCENARY');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('UNIQUE')) {
-      activeGenFilter = 'UNIQUE';
+      activeGenFilters.add('UNIQUE');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('LEGENDARY')) {
-      activeGenFilter = 'LEGENDARY';
+      activeGenFilters.add('LEGENDARY');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('WARLORD')) {
-      activeGenFilter = 'WARLORDS';
+      activeGenFilters.add('WARLORDS');
       urlDiv = 'ALL';
     } else if (urlDiv.includes('HERO')) {
-      activeGenFilter = 'HEROES';
+      activeGenFilters.add('HEROES');
       urlDiv = 'ALL';
+    }
+
+    const urlFactionRaw = (urlParams.get('faction') || hashParams.get('faction') || '').trim().toUpperCase();
+    if (urlFactionRaw) {
+      urlFactionRaw.split(',').map(s => s.trim()).filter(Boolean).forEach(fTok => {
+        if (fTok.includes('RANGER')) activeFactionFilters.add('RANGERS');
+        else if (fTok.includes('EQUINOX')) activeFactionFilters.add('EQUINOX');
+        else if (fTok.includes('CORPUS')) activeFactionFilters.add('CORPUS');
+        else if (fTok.includes('SENTINEL') || fTok.includes('SENTINAL')) activeFactionFilters.add('SENTINELS');
+        else if (fTok.includes('UNFACTION') || fTok.includes('FACTIONLESS')) activeFactionFilters.add('UNFACTIONED');
+        else if (fTok.includes('UNIQUE')) activeFactionFilters.add('UNIQUE');
+      });
+    }
+
+    const urlGroup = (urlParams.get('group') || hashParams.get('group') || '').trim().toUpperCase();
+    if (['GEN_BRANCH', 'GEN_FACTION', 'FACTION_BRANCH', 'FACTION_GEN', 'BRANCH_FACTION', 'BRANCH_GEN'].includes(urlGroup)) {
+      galleryGroupMode = urlGroup;
+      const grpSel = document.getElementById('galleryGroupSelect');
+      if (grpSel) grpSel.value = galleryGroupMode;
     }
 
     if (divSelect) {
@@ -1719,6 +1822,7 @@
     }
 
     syncBranchFilterButtons();
+    syncFactionFilterButtons();
     applyFilter(true);
   }
 
@@ -1848,6 +1952,36 @@
     AIRCRAFT: { key: 'AIRCRAFT', label: 'AIRCRAFT', icon: '✈️', color: '#38bdf8', order: 3 },
     SPECIAL:  { key: 'SPECIAL',  label: 'SPECIAL / SUPPORT', icon: '⚙️', color: '#c084fc', order: 4 }
   };
+
+  const FACTION_META = {
+    UNIQUE:      { key: 'UNIQUE',      label: 'UNIQUE',      icon: '✨', color: '#e879f9', order: 1 },
+    UNFACTIONED: { key: 'UNFACTIONED', label: 'UNFACTIONED', icon: '◈',  color: '#94a3b8', order: 2 },
+    RANGERS:     { key: 'RANGERS',     label: 'RANGERS',     icon: '🌲', color: '#28c76f', order: 3 },
+    EQUINOX:     { key: 'EQUINOX',     label: 'EQUINOX',     icon: '⚡', color: '#00e5ff', order: 4 },
+    CORPUS:      { key: 'CORPUS',      label: 'CORPUS',      icon: '☣️', color: '#facc15', order: 5 },
+    SENTINELS:   { key: 'SENTINELS',   label: 'SENTINELS',   icon: '🛡️', color: '#f97316', order: 6 },
+    HOSTILE:     { key: 'HOSTILE',     label: 'HOSTILES',    icon: '☠️', color: '#ff5252', order: 7 },
+    CONTRACTOR:  { key: 'CONTRACTOR',  label: 'AGENCY',      icon: '🤝', color: '#c084fc', order: 8 }
+  };
+
+  function resolveUnitFaction(rec) {
+    if (!rec) return 'UNFACTIONED';
+    if (isContractorRecord(rec)) return 'CONTRACTOR';
+    if (isOnyxRecord(rec)) return 'HOSTILE';
+    const fac = cleanVal(rec.STAT_FACTION).toUpperCase();
+    if (fac.includes('RANGER')) return 'RANGERS';
+    if (fac.includes('EQUINOX')) return 'EQUINOX';
+    if (fac.includes('CORPUS')) return 'CORPUS';
+    if (fac.includes('SENTINEL') || fac.includes('SENTINAL')) return 'SENTINELS';
+    if (isUniqueUnitRecord(rec)) return 'UNIQUE';
+    return 'UNFACTIONED';
+  }
+
+  function matchesFactionFilterKey(rec, factionKey) {
+    if (!factionKey || factionKey === 'ALL') return true;
+    if (factionKey === 'UNIQUE') return isUniqueUnitRecord(rec);
+    return resolveUnitFaction(rec) === factionKey;
+  }
 
   function resolveUnitBranch(rec) {
     const uType = cleanVal(rec.STAT_TYPE).toUpperCase();
@@ -2073,7 +2207,13 @@
   }
 
   function setGenerationFilter(genKey) {
-    activeGenFilter = genKey || 'ALL';
+    if (!genKey || genKey === 'ALL') {
+      activeGenFilters.clear();
+    } else if (activeGenFilters.has(genKey)) {
+      activeGenFilters.delete(genKey);
+    } else {
+      activeGenFilters.add(genKey);
+    }
     if (isFullBriefOpen) {
       closeFullBriefReturnToGallery(true);
     }
@@ -2081,8 +2221,52 @@
   }
 
   function setBranchFilter(branchKey) {
-    activeBranchFilter = branchKey || 'ALL';
+    if (!branchKey || branchKey === 'ALL') {
+      activeBranchFilters.clear();
+    } else if (activeBranchFilters.has(branchKey)) {
+      activeBranchFilters.delete(branchKey);
+    } else {
+      activeBranchFilters.add(branchKey);
+    }
     syncBranchFilterButtons();
+    if (isFullBriefOpen) {
+      closeFullBriefReturnToGallery(true);
+    }
+    applyFilter(false);
+  }
+
+  function setFactionFilter(factionKey) {
+    if (!factionKey || factionKey === 'ALL') {
+      activeFactionFilters.clear();
+    } else if (activeFactionFilters.has(factionKey)) {
+      activeFactionFilters.delete(factionKey);
+    } else {
+      activeFactionFilters.add(factionKey);
+    }
+    syncFactionFilterButtons();
+    if (isFullBriefOpen) {
+      closeFullBriefReturnToGallery(true);
+    }
+    applyFilter(false);
+  }
+
+  function setGalleryGroupMode(mode) {
+    const valid = ['GEN_BRANCH', 'GEN_FACTION', 'FACTION_BRANCH', 'FACTION_GEN', 'BRANCH_FACTION', 'BRANCH_GEN'];
+    galleryGroupMode = valid.includes(mode) ? mode : 'GEN_BRANCH';
+    const sel = document.getElementById('galleryGroupSelect');
+    if (sel && sel.value !== galleryGroupMode) sel.value = galleryGroupMode;
+    renderUnitGallery(filteredUnits);
+  }
+
+  function resetAllGalleryFilters() {
+    activeGenFilters.clear();
+    activeBranchFilters.clear();
+    activeFactionFilters.clear();
+    gallerySearchQuery = '';
+    const searchEl = document.getElementById('unitSearchInput');
+    if (searchEl) searchEl.value = '';
+    syncBranchFilterButtons();
+    syncFactionFilterButtons();
     if (isFullBriefOpen) {
       closeFullBriefReturnToGallery(true);
     }
@@ -2091,8 +2275,65 @@
 
   function syncBranchFilterButtons() {
     document.querySelectorAll('#branchFilterPills .branch-pill').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-branch') === activeBranchFilter);
+      const b = btn.getAttribute('data-branch') || '';
+      const isAct = (b === 'ALL') ? activeBranchFilters.size === 0 : activeBranchFilters.has(b);
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
     });
+  }
+
+  function syncFactionFilterButtons() {
+    document.querySelectorAll('#factionFilterPills .faction-pill').forEach(btn => {
+      const f = btn.getAttribute('data-faction') || '';
+      const isAct = (f === 'ALL') ? activeFactionFilters.size === 0 : activeFactionFilters.has(f);
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+  }
+
+  function matchesGallerySearchQuery(rec) {
+    if (!gallerySearchQuery) return true;
+    const hay = [
+      rec.UNIT_NAME,
+      rec.CLASSIFICATION,
+      rec.STAT_GENERATION,
+      rec.STAT_FACTION,
+      resolveUnitFaction(rec),
+      rec.STAT_TYPE,
+      rec.STAT_WEAPON_TYPE,
+      rec.STAT_DAMAGE_TYPE,
+      rec.STAT_ARMOR_TYPE,
+      rec.LINKED_UNIT_NAME,
+      rec.RELEASE_DATE,
+      rec.UNIT_QUOTE,
+      rec.TALENT,
+      rec.TALENT_LVL_1
+    ].filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(gallerySearchQuery);
+  }
+
+  function matchesActiveGenFilters(rec, partnerMap) {
+    const genInfo = resolveUnitGenerationInfo(rec);
+    if (activeGenFilters.size === 0) {
+      return !(genInfo.key === 'CONTRACTOR' && !gallerySearchQuery);
+    }
+    for (const fk of activeGenFilters) {
+      if (matchesGenerationFilterKey(rec, fk, partnerMap)) return true;
+    }
+    return false;
+  }
+
+  function matchesActiveBranchFilters(rec) {
+    if (activeBranchFilters.size === 0) return true;
+    return activeBranchFilters.has(resolveUnitBranch(rec));
+  }
+
+  function matchesActiveFactionFilters(rec) {
+    if (activeFactionFilters.size === 0) return true;
+    for (const fk of activeFactionFilters) {
+      if (matchesFactionFilterKey(rec, fk)) return true;
+    }
+    return false;
   }
 
   function handleGallerySearchInput(val) {
@@ -2103,11 +2344,11 @@
     applyFilter(false);
   }
 
-  function toggleGenSectionCollapse(genKey) {
-    if (collapsedGenKeys.has(genKey)) collapsedGenKeys.delete(genKey);
-    else collapsedGenKeys.add(genKey);
-    const sec = document.querySelector(`.gen-section-card[data-gen-key="${genKey}"]`);
-    if (sec) sec.classList.toggle('collapsed', collapsedGenKeys.has(genKey));
+  function toggleGenSectionCollapse(secKey) {
+    if (collapsedGenKeys.has(secKey)) collapsedGenKeys.delete(secKey);
+    else collapsedGenKeys.add(secKey);
+    const sec = document.querySelector(`.gen-section-card[data-gen-key="${secKey}"]`);
+    if (sec) sec.classList.toggle('collapsed', collapsedGenKeys.has(secKey));
   }
 
   function buildLinkedPartnerMap(allValidUnits) {
@@ -2161,56 +2402,106 @@
 
     const arcMap = new Map();
     const bldgGroupMap = new Map();
+    const crossMatched = allValidUnits.filter(rec =>
+      matchesActiveBranchFilters(rec) &&
+      matchesActiveFactionFilters(rec) &&
+      matchesGallerySearchQuery(rec)
+    );
     let combatTotal = 0;
 
     allValidUnits.forEach(rec => {
       const g = resolveUnitGenerationInfo(rec);
-      if (g.key !== 'CONTRACTOR') combatTotal++;
       if (g.sortRank < 65) {
-        if (!arcMap.has(g.key)) {
-          arcMap.set(g.key, { ...g, count: 0 });
-        }
-        arcMap.get(g.key).count++;
+        if (!arcMap.has(g.key)) arcMap.set(g.key, { ...g, count: 0 });
       } else if (g.key.startsWith('BLDG_')) {
-        if (!bldgGroupMap.has(g.key)) {
-          bldgGroupMap.set(g.key, { ...g, count: 0 });
-        }
-        bldgGroupMap.get(g.key).count++;
+        if (!bldgGroupMap.has(g.key)) bldgGroupMap.set(g.key, { ...g, count: 0 });
       }
+    });
+
+    crossMatched.forEach(rec => {
+      const g = resolveUnitGenerationInfo(rec);
+      if (g.key !== 'CONTRACTOR') combatTotal++;
+      if (arcMap.has(g.key)) arcMap.get(g.key).count++;
+      if (bldgGroupMap.has(g.key)) bldgGroupMap.get(g.key).count++;
     });
 
     const sortedArcs = Array.from(arcMap.values()).sort((a, b) => a.sortRank - b.sortRank || a.label.localeCompare(b.label));
     const sortedBldgGroups = Array.from(bldgGroupMap.values()).sort((a, b) => a.label.localeCompare(b.label));
 
     const tierFilterDefs = [
-      { key: 'HEROES', label: 'HEROES', alwaysShow: true, title: 'Heroes & Linked Soldiers' },
-      { key: 'WARLORDS', label: 'WARLORDS', alwaysShow: true, title: 'Warlords & Linked Soldiers' },
-      { key: 'LEGENDARY', label: 'LEGENDARY', alwaysShow: true, title: 'Legendary Assets & Pairs' },
-      { key: 'UNIQUE', label: 'UNIQUE', alwaysShow: true, title: 'Unique Assets' },
+      { key: 'HEROES', label: 'HEROES', alwaysShow: true, title: 'Heroes & Linked Soldiers (multi-selectable)' },
+      { key: 'WARLORDS', label: 'WARLORDS', alwaysShow: true, title: 'Warlords & Linked Soldiers (multi-selectable)' },
+      { key: 'LEGENDARY', label: 'LEGENDARY', alwaysShow: true, title: 'Legendary Assets & Pairs (multi-selectable)' },
+      { key: 'UNIQUE', label: 'UNIQUE', alwaysShow: true, title: 'Unique Assets (multi-selectable)' },
       ...sortedBldgGroups.map(bg => ({ key: bg.key, label: bg.pillLabel, alwaysShow: false, title: `${bg.label} — Associated Assets` })),
       { key: 'MERCENARY', label: 'MERCENARY', alwaysShow: false, title: "Mercenary Camp — Merc's" },
       { key: 'HOSTILE', label: 'HOSTILES', alwaysShow: false, title: 'Hostile Forces (Onyx • Winterforce • Zombie)' },
       { key: 'CONTRACTOR', label: 'AGENCY', alwaysShow: false, title: 'Agency — Contractors' }
     ];
 
+    const isAllGen = activeGenFilters.size === 0;
     let html = `<span class="filter-group-lbl">Generation:</span>`;
-    html += `<button type="button" class="gal-pill ${activeGenFilter === 'ALL' ? 'active' : ''}" onclick="setGenerationFilter('ALL')">ALL COMBAT <span class="gal-pill-cnt">${combatTotal}</span></button>`;
+    html += `<button type="button" class="gal-pill ${isAllGen ? 'active' : ''}" aria-pressed="${isAllGen ? 'true' : 'false'}" onclick="setGenerationFilter('ALL')">ALL COMBAT <span class="gal-pill-cnt">${combatTotal}</span></button>`;
 
     sortedArcs.forEach(g => {
-      const isAct = activeGenFilter === g.key;
-      html += `<button type="button" class="gal-pill ${isAct ? 'active' : ''}" onclick="setGenerationFilter('${g.key}')">${escapeAttr(g.pillLabel)} <span class="gal-pill-cnt">${g.count}</span></button>`;
+      const isAct = activeGenFilters.has(g.key);
+      const zeroCls = g.count === 0 ? 'is-zero-cnt' : '';
+      html += `<button type="button" class="gal-pill ${isAct ? 'active' : ''} ${zeroCls}" aria-pressed="${isAct ? 'true' : 'false'}" onclick="setGenerationFilter('${g.key}')">${escapeAttr(g.pillLabel)} <span class="gal-pill-cnt">${g.count}</span></button>`;
     });
 
     html += `<span class="gal-pill-sep"></span>`;
 
     tierFilterDefs.forEach(td => {
-      const cnt = allValidUnits.reduce((sum, r) => sum + (matchesGenerationFilterKey(r, td.key, partnerMap) ? 1 : 0), 0);
-      if (!td.alwaysShow && cnt === 0) return;
-      const isAct = activeGenFilter === td.key;
-      html += `<button type="button" class="gal-pill ${isAct ? 'active' : ''}" title="${escapeAttr(td.title)}" onclick="setGenerationFilter('${td.key}')">${escapeAttr(td.label)} <span class="gal-pill-cnt">${cnt}</span></button>`;
+      const totalEver = allValidUnits.reduce((sum, r) => sum + (matchesGenerationFilterKey(r, td.key, partnerMap) ? 1 : 0), 0);
+      if (!td.alwaysShow && totalEver === 0) return;
+      const cnt = crossMatched.reduce((sum, r) => sum + (matchesGenerationFilterKey(r, td.key, partnerMap) ? 1 : 0), 0);
+      const isAct = activeGenFilters.has(td.key);
+      const zeroCls = cnt === 0 ? 'is-zero-cnt' : '';
+      html += `<button type="button" class="gal-pill ${isAct ? 'active' : ''} ${zeroCls}" aria-pressed="${isAct ? 'true' : 'false'}" title="${escapeAttr(td.title)}" onclick="setGenerationFilter('${td.key}')">${escapeAttr(td.label)} <span class="gal-pill-cnt">${cnt}</span></button>`;
     });
 
     wrap.innerHTML = html;
+  }
+
+  function buildFactionFilterCounts(allValidUnits, partnerMap) {
+    const wrap = document.getElementById('factionFilterPills');
+    if (!wrap) return;
+    const keys = ['UNIQUE', 'UNFACTIONED', 'RANGERS', 'EQUINOX', 'CORPUS', 'SENTINELS'];
+    const counts = { ALL: 0, UNIQUE: 0, UNFACTIONED: 0, RANGERS: 0, EQUINOX: 0, CORPUS: 0, SENTINELS: 0 };
+
+    (allValidUnits || []).forEach(rec => {
+      if (!rec) return;
+      if (!matchesActiveGenFilters(rec, partnerMap)) return;
+      if (!matchesActiveBranchFilters(rec)) return;
+      if (!matchesGallerySearchQuery(rec)) return;
+      counts.ALL++;
+      keys.forEach(k => {
+        if (matchesFactionFilterKey(rec, k)) counts[k]++;
+      });
+    });
+
+    const labels = {
+      ALL: 'ALL',
+      UNIQUE: '✨ UNIQUE',
+      UNFACTIONED: '◈ UNFACTIONED',
+      RANGERS: '🌲 RANGERS',
+      EQUINOX: '⚡ EQUINOX',
+      CORPUS: '☣️ CORPUS',
+      SENTINELS: '🛡️ SENTINELS'
+    };
+
+    wrap.querySelectorAll('.faction-pill').forEach(btn => {
+      const f = btn.getAttribute('data-faction') || '';
+      const cnt = counts[f] || 0;
+      if (labels[f]) {
+        btn.innerHTML = `${labels[f]} <span class="gal-pill-cnt">${cnt}</span>`;
+        btn.title = `${labels[f].replace(/^[^\w]+/, '')} (${cnt} matching assets — click to multi-select)`;
+      }
+      const isAct = (f === 'ALL') ? activeFactionFilters.size === 0 : activeFactionFilters.has(f);
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('is-zero-cnt', f !== 'ALL' && cnt === 0);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
   }
 
   function setGalleryImageBoost(level) {
@@ -2235,19 +2526,13 @@
     const wrap = document.getElementById('branchFilterPills');
     if (!wrap) return;
     const counts = { ALL: 0, INFANTRY: 0, VEHICLE: 0, AIRCRAFT: 0 };
+    const includeNonAllied = activeGenFilters.has('HOSTILE') || activeGenFilters.has('CONTRACTOR');
     (allValidUnits || []).forEach(rec => {
-      if (!rec || isOnyxRecord(rec) || isContractorRecord(rec)) return;
-      if (activeGenFilter !== 'ALL' && activeGenFilter !== 'HOSTILE' && activeGenFilter !== 'CONTRACTOR') {
-        if (!matchesGenerationFilterKey(rec, activeGenFilter, partnerMap)) return;
-      }
-      if (gallerySearchQuery) {
-        const hay = [
-          rec.UNIT_NAME, rec.CLASSIFICATION, rec.STAT_GENERATION, rec.STAT_FACTION,
-          rec.STAT_TYPE, rec.STAT_WEAPON_TYPE, rec.STAT_DAMAGE_TYPE, rec.STAT_ARMOR_TYPE,
-          rec.LINKED_UNIT_NAME, rec.RELEASE_DATE, rec.UNIT_QUOTE, rec.TALENT, rec.TALENT_LVL_1
-        ].filter(Boolean).join(' ').toLowerCase();
-        if (!hay.includes(gallerySearchQuery)) return;
-      }
+      if (!rec) return;
+      if (!includeNonAllied && (isOnyxRecord(rec) || isContractorRecord(rec))) return;
+      if (!matchesActiveGenFilters(rec, partnerMap)) return;
+      if (!matchesActiveFactionFilters(rec)) return;
+      if (!matchesGallerySearchQuery(rec)) return;
       const bKey = resolveUnitBranch(rec);
       counts.ALL++;
       if (counts[bKey] !== undefined) counts[bKey]++;
@@ -2260,11 +2545,15 @@
     };
     wrap.querySelectorAll('.branch-pill').forEach(btn => {
       const b = btn.getAttribute('data-branch') || '';
+      const cnt = counts[b] || 0;
       if (labels[b]) {
-        btn.innerHTML = `${labels[b]} <span class="gal-pill-cnt">${counts[b] || 0}</span>`;
-        btn.title = `${labels[b].replace(/^[^\w]+/, '')} (${counts[b] || 0} Allied Assets — Hostiles Excluded)`;
+        btn.innerHTML = `${labels[b]} <span class="gal-pill-cnt">${cnt}</span>`;
+        btn.title = `${labels[b].replace(/^[^\w]+/, '')} (${cnt} matching assets — click to multi-select)`;
       }
-      btn.classList.toggle('active', b === activeBranchFilter);
+      const isAct = (b === 'ALL') ? activeBranchFilters.size === 0 : activeBranchFilters.has(b);
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('is-zero-cnt', b !== 'ALL' && cnt === 0);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
     });
   }
 
@@ -2274,44 +2563,21 @@
     const partnerMap = buildLinkedPartnerMap(allValidUnits);
 
     buildGenerationFilterPills(allValidUnits, partnerMap);
+    buildFactionFilterCounts(allValidUnits, partnerMap);
     buildBranchFilterCounts(allValidUnits, partnerMap);
 
-    filteredUnits = allValidUnits.filter(rec => {
-      const genInfo = resolveUnitGenerationInfo(rec);
-      const branchKey = resolveUnitBranch(rec);
+    const resetBtn = document.getElementById('resetAllFiltersBtn');
+    if (resetBtn) {
+      const hasAnyFilter = activeGenFilters.size > 0 || activeBranchFilters.size > 0 || activeFactionFilters.size > 0 || Boolean(gallerySearchQuery);
+      resetBtn.style.display = hasAnyFilter ? 'inline-flex' : 'none';
+    }
 
-      // Keep Agency Contractors out of default "ALL COMBAT" unless explicitly filtered via CONTRACTORS pill or search
-      if (activeGenFilter === 'ALL') {
-        if (genInfo.key === 'CONTRACTOR' && !gallerySearchQuery) return false;
-      } else if (!matchesGenerationFilterKey(rec, activeGenFilter, partnerMap)) {
-        return false;
-      }
-
-      if (activeBranchFilter !== 'ALL' && branchKey !== activeBranchFilter) {
-        return false;
-      }
-
-      if (gallerySearchQuery) {
-        const hay = [
-          rec.UNIT_NAME,
-          rec.CLASSIFICATION,
-          rec.STAT_GENERATION,
-          rec.STAT_FACTION,
-          rec.STAT_TYPE,
-          rec.STAT_WEAPON_TYPE,
-          rec.STAT_DAMAGE_TYPE,
-          rec.STAT_ARMOR_TYPE,
-          rec.LINKED_UNIT_NAME,
-          rec.RELEASE_DATE,
-          rec.UNIT_QUOTE,
-          rec.TALENT,
-          rec.TALENT_LVL_1
-        ].filter(Boolean).join(' ').toLowerCase();
-        if (!hay.includes(gallerySearchQuery)) return false;
-      }
-
-      return true;
-    });
+    filteredUnits = allValidUnits.filter(rec =>
+      matchesActiveGenFilters(rec, partnerMap) &&
+      matchesActiveBranchFilters(rec) &&
+      matchesActiveFactionFilters(rec) &&
+      matchesGallerySearchQuery(rec)
+    );
 
     renderUnitGallery(filteredUnits);
 
@@ -2333,8 +2599,8 @@
         }
         if (matchRec) {
           const mGen = resolveUnitGenerationInfo(matchRec);
-          if (mGen.key === 'CONTRACTOR' && activeGenFilter === 'ALL') {
-            activeGenFilter = 'CONTRACTOR';
+          if (mGen.key === 'CONTRACTOR' && activeGenFilters.size === 0) {
+            activeGenFilters.add('CONTRACTOR');
             applyFilter(false);
           }
           openUnitBriefByName(matchRec.UNIT_NAME, { fromDeepLink: true });
@@ -2342,6 +2608,45 @@
         }
       }
     }
+  }
+
+  function resolveGalleryDimensionMeta(rec, dimKey) {
+    if (dimKey === 'GEN') {
+      const g = resolveUnitGenerationInfo(rec);
+      return {
+        key: g.key,
+        label: g.label,
+        shortLabel: g.pillLabel || g.label,
+        icon: g.subGroupIcon || '◈',
+        color: g.accent || '#00e676',
+        sortRank: g.sortRank,
+        isBuildingGroup: Boolean(g.isBuildingGroup),
+        subGroupLabel: g.subGroupLabel || '',
+        subGroupIcon: g.subGroupIcon || ''
+      };
+    }
+    if (dimKey === 'FACTION') {
+      const fKey = resolveUnitFaction(rec);
+      const fm = FACTION_META[fKey] || FACTION_META.UNFACTIONED;
+      return {
+        key: fm.key,
+        label: `${fm.icon} ${fm.label}`,
+        shortLabel: fm.label,
+        icon: fm.icon,
+        color: fm.color,
+        sortRank: fm.order
+      };
+    }
+    const bKey = resolveUnitBranch(rec);
+    const bm = BRANCH_META[bKey] || BRANCH_META.SPECIAL;
+    return {
+      key: bm.key,
+      label: `${bm.icon} ${bm.label}`,
+      shortLabel: bm.label,
+      icon: bm.icon,
+      color: bm.color,
+      sortRank: bm.order
+    };
   }
 
   function renderUnitGallery(unitsList) {
@@ -2353,64 +2658,77 @@
     if (!unitsList || unitsList.length === 0) {
       galleryEl.innerHTML = `
         <div style="width: 100%; padding: 34px 20px; text-align: center; background: #0d1210; border: 1px solid #1f3b2b; border-radius: 6px; color: #90a4ae;">
-          No assets matched your current Generation / Branch / Search filter.
+          No assets matched your current Generation / Faction / Branch / Search filter.
           <div style="margin-top: 10px;">
-            <button type="button" class="gal-pill active" onclick="activeGenFilter='ALL'; activeBranchFilter='ALL'; gallerySearchQuery=''; document.getElementById('unitSearchInput').value=''; syncBranchFilterButtons(); applyFilter(false);">Reset All Filters</button>
+            <button type="button" class="gal-pill active" onclick="resetAllGalleryFilters()">Reset All Filters</button>
           </div>
         </div>
       `;
       return;
     }
 
-    const genBuckets = new Map();
+    const [primaryDim, secondaryDim] = String(galleryGroupMode || 'GEN_BRANCH').split('_');
+    const primaryBuckets = new Map();
+
     unitsList.forEach(rec => {
-      const g = resolveUnitGenerationInfo(rec);
-      const b = resolveUnitBranch(rec);
-      if (!genBuckets.has(g.key)) {
-        genBuckets.set(g.key, {
-          info: g,
-          branches: { INFANTRY: [], VEHICLE: [], AIRCRAFT: [], SPECIAL: [] }
+      const pMeta = resolveGalleryDimensionMeta(rec, primaryDim);
+      const sMeta = resolveGalleryDimensionMeta(rec, secondaryDim);
+      if (!primaryBuckets.has(pMeta.key)) {
+        primaryBuckets.set(pMeta.key, {
+          info: pMeta,
+          subBuckets: new Map()
         });
       }
-      genBuckets.get(g.key).branches[b].push(rec);
+      const pBucket = primaryBuckets.get(pMeta.key);
+      if (!pBucket.subBuckets.has(sMeta.key)) {
+        pBucket.subBuckets.set(sMeta.key, {
+          info: sMeta,
+          units: []
+        });
+      }
+      pBucket.subBuckets.get(sMeta.key).units.push(rec);
     });
 
-    const orderedGens = Array.from(genBuckets.values()).sort((a, b) =>
+    const orderedPrimaries = Array.from(primaryBuckets.values()).sort((a, b) =>
       a.info.sortRank - b.info.sortRank || a.info.label.localeCompare(b.info.label)
     );
 
-    const branchOrderKeys = ['INFANTRY', 'VEHICLE', 'AIRCRAFT', 'SPECIAL'];
     let html = '';
 
-    orderedGens.forEach(genGroup => {
-      const gInfo = genGroup.info;
-      let totalInGen = 0;
+    orderedPrimaries.forEach(primaryGroup => {
+      const pInfo = primaryGroup.info;
+      const orderedSubs = Array.from(primaryGroup.subBuckets.values()).sort((a, b) =>
+        a.info.sortRank - b.info.sortRank || a.info.shortLabel.localeCompare(b.info.shortLabel)
+      );
+
+      let totalInPrimary = 0;
       const summaryParts = [];
 
-      branchOrderKeys.forEach(bKey => {
-        const arr = genGroup.branches[bKey];
-        arr.sort((a, b) => {
+      orderedSubs.forEach(sub => {
+        sub.units.sort((a, b) => {
           const wDiff = unitClassSortWeight(a) - unitClassSortWeight(b);
           if (wDiff !== 0) return wDiff;
           return String(a.UNIT_NAME || '').localeCompare(String(b.UNIT_NAME || ''), undefined, { numeric: true, sensitivity: 'base' });
         });
-        if (arr.length > 0) {
-          totalInGen += arr.length;
-          const sumLbl = (gInfo.isBuildingGroup && bKey === 'SPECIAL' && gInfo.subGroupLabel) ? gInfo.subGroupLabel : BRANCH_META[bKey].label;
-          summaryParts.push(`${sumLbl}: ${arr.length}`);
+        if (sub.units.length > 0) {
+          totalInPrimary += sub.units.length;
+          const isBldgSpecial = (primaryDim === 'GEN' && secondaryDim === 'BRANCH' && pInfo.isBuildingGroup && sub.info.key === 'SPECIAL' && pInfo.subGroupLabel);
+          const sumLbl = isBldgSpecial ? pInfo.subGroupLabel : sub.info.shortLabel;
+          summaryParts.push(`${sumLbl}: ${sub.units.length}`);
         }
       });
 
-      const isCollapsed = collapsedGenKeys.has(gInfo.key);
-      let branchesHtml = '';
+      const collapseKey = `${galleryGroupMode}:${pInfo.key}`;
+      const isCollapsed = collapsedGenKeys.has(collapseKey);
+      let subGroupsHtml = '';
 
-      branchOrderKeys.forEach(bKey => {
-        const arr = genGroup.branches[bKey];
+      orderedSubs.forEach(sub => {
+        const arr = sub.units;
         if (!arr || arr.length === 0) return;
-        const baseMeta = BRANCH_META[bKey];
-        const bMeta = (gInfo.isBuildingGroup && bKey === 'SPECIAL' && gInfo.subGroupLabel)
-          ? { ...baseMeta, label: gInfo.subGroupLabel, icon: gInfo.subGroupIcon || '🏗️', color: gInfo.accent || baseMeta.color }
-          : baseMeta;
+        const isBldgSpecial = (primaryDim === 'GEN' && secondaryDim === 'BRANCH' && pInfo.isBuildingGroup && sub.info.key === 'SPECIAL' && pInfo.subGroupLabel);
+        const sMeta = isBldgSpecial
+          ? { ...sub.info, shortLabel: pInfo.subGroupLabel, icon: pInfo.subGroupIcon || '🏗️', color: pInfo.color || sub.info.color }
+          : sub.info;
         const { pairs, solos } = groupBranchUnitsIntoPairsAndSolos(arr);
 
         const buildUnitTileHtml = (rec, isInsidePair) => {
@@ -2420,7 +2738,7 @@
           const safeJsName = escapeAttr(uName).replace(/'/g, "\\'");
           const rawImg = cleanVal(rec.UNIT_IMAGE_URL) || cleanVal(rec.IMAGE_URL) || cleanVal(rec.UNIT_IMG_URL);
           const imgUrl = formatImageUrl(rawImg);
-          const classif = cleanVal(rec.CLASSIFICATION) || bMeta.label;
+          const classif = cleanVal(rec.CLASSIFICATION) || sMeta.shortLabel;
           let shortClass = classif.split('//')[0].trim();
           if (isOnyxRecord(rec)) {
             shortClass = 'HOSTILE';
@@ -2433,18 +2751,18 @@
           const dmgOrWep = cleanVal(rec.STAT_WEAPON_TYPE) || cleanVal(rec.STAT_DAMAGE_TYPE) || cleanVal(rec.STAT_TYPE);
           const subLine = (!isInsidePair && linkedRaw && !isOnyxRecord(rec))
             ? `⇄ ${linkedRaw}`
-            : ([relDate, dmgOrWep].filter(Boolean).join(' • ') || bMeta.label);
+            : ([relDate, dmgOrWep].filter(Boolean).join(' • ') || sMeta.shortLabel);
           const isRecent = lastViewedUnitKey && lastViewedUnitKey === uNorm;
 
           const portraitInner = imgUrl
             ? `<img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(uName)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                <div class="ugt-monogram" style="display:none;">
                  <span class="ugt-monogram-initials">${escapeAttr(getUnitInitials(uName))}</span>
-                 <span class="ugt-monogram-sub">${escapeAttr(bMeta.label)}</span>
+                 <span class="ugt-monogram-sub">${escapeAttr(sMeta.shortLabel)}</span>
                </div>`
             : `<div class="ugt-monogram">
                  <span class="ugt-monogram-initials">${escapeAttr(getUnitInitials(uName))}</span>
-                 <span class="ugt-monogram-sub">${escapeAttr(bMeta.label)}</span>
+                 <span class="ugt-monogram-sub">${escapeAttr(sMeta.shortLabel)}</span>
                </div>`;
 
           const isPinned = (typeof window.wtrIsUnitComparePinned === 'function') && window.wtrIsUnitComparePinned(uNorm);
@@ -2491,10 +2809,10 @@
 
         const grpSizeCls = arr.length <= 6 ? 'is-compact-group' : 'is-large-group';
 
-        branchesHtml += `
-          <div class="branch-subgroup ${grpSizeCls}" data-grp-cols="${arr.length}" style="--branch-color: ${bMeta.color}; --grp-cols: ${arr.length};">
+        subGroupsHtml += `
+          <div class="branch-subgroup ${grpSizeCls}" data-grp-cols="${arr.length}" style="--branch-color: ${sMeta.color}; --grp-cols: ${arr.length};">
             <div class="branch-subheader">
-              <span class="branch-pill-tag" style="--branch-color: ${bMeta.color};">${bMeta.icon} ${escapeAttr(bMeta.label)} (${arr.length})</span>
+              <span class="branch-pill-tag" style="--branch-color: ${sMeta.color};">${sMeta.icon} ${escapeAttr(sMeta.shortLabel)} (${arr.length})</span>
               ${pairs.length > 0 && arr.length > 2 ? `<span class="branch-pair-count-tag">⇄ ${pairs.length} LINKED ${pairs.length === 1 ? 'PAIR' : 'PAIRS'}</span>` : ''}
               <span class="branch-divider-line"></span>
             </div>
@@ -2505,23 +2823,23 @@
         `;
       });
 
-      const secSizeCls = totalInGen <= 4 ? 'is-compact-section' : (totalInGen <= 6 ? 'is-medium-section' : '');
-      const showSummaryLine = !(summaryParts.length <= 1 && totalInGen <= 2);
+      const secSizeCls = totalInPrimary <= 4 ? 'is-compact-section' : (totalInPrimary <= 6 ? 'is-medium-section' : '');
+      const showSummaryLine = !(summaryParts.length <= 1 && totalInPrimary <= 2);
 
       html += `
-        <section class="gen-section-card ${secSizeCls} ${isCollapsed ? 'collapsed' : ''}" data-gen-key="${escapeAttr(gInfo.key)}" style="--gen-accent: ${gInfo.accent}; --sec-cols: ${totalInGen}; --sec-groups: ${Math.max(1, summaryParts.length)};">
-          <div class="gen-section-header" onclick="toggleGenSectionCollapse('${escapeAttr(gInfo.key)}')">
+        <section class="gen-section-card ${secSizeCls} ${isCollapsed ? 'collapsed' : ''}" data-gen-key="${escapeAttr(collapseKey)}" style="--gen-accent: ${pInfo.color}; --sec-cols: ${totalInPrimary}; --sec-groups: ${Math.max(1, summaryParts.length)};">
+          <div class="gen-section-header" onclick="toggleGenSectionCollapse('${escapeAttr(collapseKey)}')">
             <div class="gen-hdr-left">
-              <span class="gen-title-badge">${escapeAttr(gInfo.label)}</span>
+              <span class="gen-title-badge">${escapeAttr(pInfo.label)}</span>
               ${showSummaryLine ? `<span class="gen-branch-summary">${escapeAttr(summaryParts.join('  ~  '))}</span>` : ''}
             </div>
             <div class="gen-hdr-right">
-              <span class="gen-count-pill">${totalInGen} ${totalInGen === 1 ? 'ASSET' : 'ASSETS'}</span>
+              <span class="gen-count-pill">${totalInPrimary} ${totalInPrimary === 1 ? 'ASSET' : 'ASSETS'}</span>
               <span class="gen-chevron">▼</span>
             </div>
           </div>
           <div class="gen-section-body">
-            ${branchesHtml}
+            ${subGroupsHtml}
           </div>
         </section>
       `;

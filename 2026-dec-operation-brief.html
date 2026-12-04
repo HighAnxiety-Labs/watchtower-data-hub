@@ -91,7 +91,7 @@
   <!-- Open Graph / Discord / Social Link Preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" id="metaOgTitle" content="[-WTR-] Data Hub — DEC 2026 OPERATION: COLD FRONT">
-  <meta property="og:description" id="metaOgDesc" content="Operation: Cold Front Operational Brief & Interactive XP Calculator — Featured New Units: COALHEART & MAMA BURNES.">
+  <meta property="og:description" id="metaOgDesc" content="Operation: Cold Front Operational Brief & Interactive XP Calculator — Featured New Unit: COALHEART • Newly Updated: MAMA BURNES & ARGUS.">
   <meta property="og:image" id="metaOgImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" id="metaTwitterImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
@@ -2801,13 +2801,13 @@
                 <div class="bt-two-col-grid">
                   <div class="bt-text-col">
                     <span class="track-title" id="displayBtTitle" style="color: var(--accent-green);">Basic Training Brief</span>
-                    <p class="track-desc" id="displayBtDesc" style="margin-bottom: 0;">Designed for combat using <strong style="color:#ffffff; font-weight:900;">Units available in the Supply Store</strong> or higher-tier forces, Basic Training Bases offer a holdout-style target experience.<span class="sentence-line-break"></span><span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Rewards Structure</strong><span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Base Experience:</strong> Earn 200 XP for completing the target, plus an additional 200 XP for each of the 5 random crates that spawn within the base (up to 1,000 XP total).<span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">First 5 Completions:</strong> Unlocks ARGUS, DYAD, and Build Logistics for both.<span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Subsequent Runs: </strong>After your 5th completion, the target awards XP only.</p>
+                    <p class="track-desc" id="displayBtDesc" style="margin-bottom: 0;">Designed for combat using <strong style="color:#ffffff; font-weight:900;">Units available in the Supply Store</strong> or higher-tier forces, Basic Training Bases offer a holdout-style target experience.<span class="sentence-line-break"></span><span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Rewards Structure</strong><span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Base Experience:</strong> Earn 200 XP per run (5 runs max for up to 1,000 XP total).<span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">First 5 Completions:</strong> Unlocks ARGUS, COALHEART, and Build Logistics for both.<span class="sentence-line-break"></span><strong style="color:#ffffff; font-weight:900;">Subsequent Runs: </strong>After your 5th completion, the target awards XP only.</p>
                   </div>
 
                   <div class="bt-calc-col">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                       <span style="font-family: monospace; font-size: 11.5px; font-weight: 900; color: var(--text-gold); text-transform: uppercase;">🧮 Calculator Sync:</span>
-                      <span class="bt-status-pill" id="btTopStatusPill" style="font-size: 11px; padding: 2px 8px;">✅ 5/5 (+1,000 XP • -5 ARGUS)</span>
+                      <span class="bt-status-pill" id="btTopStatusPill" style="font-size: 11px; padding: 2px 8px;">✅ 5/5 (+1,000 XP • -5 COALHEART)</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 8px;">
                       <select id="btStageSelectTop" class="bt-stage-select" style="flex: 1;" onchange="setBasicTrainingStages(this.value)">
@@ -2820,7 +2820,7 @@
                       </select>
                       <button type="button" class="btn-calc-action btn-gold" onclick="setBasicTrainingStages(basicTrainingStages === 5 ? 0 : 5)" title="Toggle 0/5 or 5/5">⚡ 5/5</button>
                     </div>
-                    <div id="btSummaryRightText" style="font-family: monospace; font-size: 11px; color: var(--text-cyan); font-weight: 800; text-align: right;">Saves 30,000 Store XP (5 fewer ARGUS to buy) + 1,000 Earned XP</div>
+                    <div id="btSummaryRightText" style="font-family: monospace; font-size: 11px; color: var(--text-cyan); font-weight: 800; text-align: right;">Saves 30,000 Store XP (5 fewer COALHEART to buy) + 1,000 Earned XP</div>
                   </div>
                 </div>
               </div>
@@ -3201,14 +3201,15 @@
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                   <span style="font-family: monospace; font-size: 12px; font-weight: 900; color: var(--accent-green); text-transform: uppercase;">🎖️ Basic Training (5×200 XP + 5×1 Free Unit):</span>
                   <select id="btStageSelectCalc" class="bt-stage-select" onchange="setBasicTrainingStages(this.value)">
-                    <option value="0">0 / 4 Stages (0 XP • 0 Free Units)</option>
-                    <option value="1">1 / 4 Stages (+1,000 XP • -1 Unit)</option>
-                    <option value="2">2 / 4 Stages (+2,000 XP • -2 Units)</option>
-                    <option value="3">3 / 4 Stages (+3,000 XP • -3 Units)</option>
-                    <option value="4" selected="">4 / 4 Completed (+4,000 XP • -4 Units)</option>
+                    <option value="0">0 / 5 Stages (0 XP • 0 Free Units)</option>
+                    <option value="1">1 / 5 Stages (+200 XP • -1 Unit)</option>
+                    <option value="2">2 / 5 Stages (+400 XP • -2 Units)</option>
+                    <option value="3">3 / 5 Stages (+600 XP • -3 Units)</option>
+                    <option value="4">4 / 5 Stages (+800 XP • -4 Units)</option>
+                    <option value="5" selected="">5 / 5 Completed (+1,000 XP • -5 Units)</option>
                   </select>
                 </div>
-                <span id="btCalcCreditBadge" style="font-family: monospace; font-size: 11.5px; font-weight: 900; color: var(--text-gold);">✅ +1,000 XP Credit Applied • ARGUS Maxbuildable Reduced from 24 → 19</span>
+                <span id="btCalcCreditBadge" style="font-family: monospace; font-size: 11.5px; font-weight: 900; color: var(--text-gold);">✅ +1,000 XP Credit Applied • COALHEART Maxbuildable Reduced from 22 → 17</span>
               </div>
 
               <div class="calc-progress-track">
@@ -3520,19 +3521,11 @@
 
           <div class="section-content-wrap">
             <div class="unit-gallery-dynamic" id="newUnitsGalleryGrid">
-          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=ARGUS#unit=ARGUS" data-unit="ARGUS" class="unit-poster-card">
+          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=COALHEART#unit=COALHEART" data-unit="COALHEART" class="unit-poster-card">
             <div class="unit-poster-frame">
-              <img src="https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM" alt="ARGUS">
+              <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324" alt="COALHEART">
             </div>
-            <div class="unit-poster-title">ARGUS</div>
-            <div class="unit-poster-sub">🖥️ CLICK FOR IN-PAGE OVERLAY</div>
-          </a>
-        
-          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=BARON%20ANANSI#unit=BARON%20ANANSI" data-unit="BARON ANANSI" class="unit-poster-card">
-            <div class="unit-poster-frame">
-              <img src="./assets/images/UNITS/baron-anansi.jpg" alt="BARON ANANSI">
-            </div>
-            <div class="unit-poster-title">BARON ANANSI</div>
+            <div class="unit-poster-title">COALHEART</div>
             <div class="unit-poster-sub">🖥️ CLICK FOR IN-PAGE OVERLAY</div>
           </a>
         </div>
@@ -3555,19 +3548,19 @@
 
           <div class="section-content-wrap">
             <div class="unit-gallery-dynamic" id="updatedUnitsGalleryGrid">
-          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=DIXON#unit=DIXON" data-unit="DIXON" class="unit-poster-card">
+          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=MAMA%20BURNES#unit=MAMA%20BURNES" data-unit="MAMA BURNES" class="unit-poster-card">
             <div class="unit-poster-frame">
-              <img src="https://lh3.googleusercontent.com/d/1hgov7velVyk5oxiD7aRr9JjzCgyHD2YT" alt="DIXON">
+              <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/82dee31b-a2e4-4cae-ab87-58db4a147489" alt="MAMA BURNES">
             </div>
-            <div class="unit-poster-title">DIXON</div>
+            <div class="unit-poster-title">MAMA BURNES</div>
             <div class="unit-poster-sub">🖥️ CLICK FOR IN-PAGE OVERLAY</div>
           </a>
-        
-          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=DYAD#unit=DYAD" data-unit="DYAD" class="unit-poster-card">
+
+          <a href="https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=ARGUS#unit=ARGUS" data-unit="ARGUS" class="unit-poster-card">
             <div class="unit-poster-frame">
-              <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/af1738c0-be86-4198-a17c-a8171783c5ad" alt="DYAD">
+              <img src="https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM" alt="ARGUS">
             </div>
-            <div class="unit-poster-title">DYAD</div>
+            <div class="unit-poster-title">ARGUS</div>
             <div class="unit-poster-sub">🖥️ CLICK FOR IN-PAGE OVERLAY</div>
           </a>
         </div>
@@ -3932,8 +3925,8 @@ Turrets are equipped with Anti Air (Energy Blast)" data-preview-img="https://d2d
   "sitrepQuote": "",
   "sitrepBody": "In **OPERATION: COLD FRONT**, Commanders will take to the battlefield in the monthly Main Event that includes Basic Training Targets, the Incursion Track, the Tactical Strike Track, the Proving Grounds, and the brand-new **DEATHWISH BASE (16,000 XP, unlocked via 4,000 XP Event Trophy)**.  Unlock the story in the Incursion and Tactical tracks, earn Event XP, and use the **Integrated Event Store Calculator** below to plan your exact runs and prize requisitions.",
   "btTitle": "Basic Training Brief",
-  "btDesc": "Designed for combat using **Units available in the Supply Store** or higher-tier forces, Basic Training Bases offer a holdout-style target experience.\n\n**Rewards Structure**\n**Base Experience:** Earn 200 XP for completing the target, plus an additional 200 XP for each of the 4 random crates that spawn within the base (up to 1,000 XP total).\n**First 4 Completions:** Unlocks ARGUS, COALHEART, and Build Logistics for both.\n**Subsequent Runs:** After your 4th completion, the target awards XP only.",
-  "btXpPerStage": 1000,
+  "btDesc": "Designed for combat using **Units available in the Supply Store** or higher-tier forces, Basic Training Bases offer a holdout-style target experience.\n\n**Rewards Structure**\n**Base Experience:** Earn 200 XP per run (5 runs max for up to 1,000 XP total).\n**First 5 Completions:** Unlocks ARGUS, COALHEART, and Build Logistics for both.\n**Subsequent Runs:** After your 5th completion, the target awards XP only.",
+  "btXpPerStage": 200,
   "btUnitsPerStage": 1,
   "incTitle": "Incursion Base Brief (2-Base Set)",
   "incDesc": "This set of bases is designed for a **Platoon of the newest Unit** being offered in the current Main Event **(Coalheart)**, and only **Rangers** Units can be deployed. This set will also contain the story for the Main Event.\nCompleting both bases (Base I & II) automatically unlocks the ==+4,000 XP Set Completion Bonus==.",
@@ -3978,7 +3971,7 @@ Turrets are equipped with Anti Air (Energy Blast)" data-preview-img="https://d2d
   "chest15Desc": "**x1.5 XP Boost (2H)** + Random Roll: Repair All Logistics, 12K Iridium, or 20K Adv Mats.",
   "chest20Title": "GOLD CHEST (Replaces Silver)",
   "chest20Desc": "**x2.0 XP Boost (2H)** + Random Roll: Universal Unique / Newest / Faction Repair, 18K Iridium, or 30K Adv Mats.",
-  "featuredItemsText": "New! Rangers Unit - COALHEART\nSpec Op: Coalheart Promotion (Free & 40K)\nCoalheart Upgrade Token (10)\nCoalheart Maxbuildable (22 — -4 Free via Basic Training)\nCoalheart 24 Hr Build Logistic (5)\nMama Burnes Unlock Parts (80)\nMama Burnes Upgrade Token (20)\nMama Burnes Tech: Embershield Protocol (Spark / Defense)\nMama Burnes Tech: Wildfire Sweep (Singe / Offense)\nMama Burnes Tech: Pyresong Harmonics (Scorch / Hybrid)\nArgus Upgrade Token (Level 10-15) (20)\nArgus Tech: Resonance Charges (+30-70% Building Dmg + BUSTED)\nArgus Tech: Signal Scrambler (-20-40% Turret Dmg + IMMUNE TO TURBULENCE)\nDyad Upgrade Token\nNEW: Deathwish Base (16,000 XP — Cold Front Trophy Unlock)",
+  "featuredItemsText": "New! Rangers Unit - COALHEART\nSpec Op: Coalheart Promotion (Free & 40K)\nCoalheart Upgrade Token (10)\nCoalheart Maxbuildable (22 — -5 Free via Basic Training)\nCoalheart 24 Hr Build Logistic (5)\nMama Burnes Unlock Parts (80)\nMama Burnes Upgrade Token (20)\nMama Burnes Tech: Embershield Protocol (Spark / Defense)\nMama Burnes Tech: Wildfire Sweep (Singe / Offense)\nMama Burnes Tech: Pyresong Harmonics (Scorch / Hybrid)\nArgus Upgrade Token (Level 10-15) (20)\nArgus Tech: Resonance Charges (+30-70% Building Dmg + BUSTED)\nArgus Tech: Signal Scrambler (-20-40% Turret Dmg + IMMUNE TO TURBULENCE)\nNEW: Deathwish Base (16,000 XP — Cold Front Trophy Unlock)",
   "storeCatalog": [
     { "name": "Cold Front Event Trophy", "maxLimit": 1, "cost": 4000, "costLabel": "4,000", "unit": "", "defaultChecked": true, "isBtUnitTarget": false },
     { "name": "Spec Ops: Coalheart PROMOTION - FREE", "maxLimit": 1, "cost": 0, "costLabel": "FREE", "unit": "COALHEART", "defaultChecked": true, "isBtUnitTarget": false },
@@ -3996,12 +3989,11 @@ Turrets are equipped with Anti Air (Energy Blast)" data-preview-img="https://d2d
     { "name": "Argus Tech: Signal Scrambler", "maxLimit": 24, "cost": 10000, "costLabel": "10,000 / Each", "unit": "ARGUS", "defaultChecked": true, "isBtUnitTarget": false }
   ],
   "newUnitsCards": [
-    { "order": 1, "label": "COALHEART", "linkedUnit": "COALHEART", "customImgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324" },
-    { "order": 2, "label": "MAMA BURNES", "linkedUnit": "MAMA BURNES", "customImgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/82dee31b-a2e4-4cae-ab87-58db4a147489" }
+    { "order": 1, "label": "COALHEART", "linkedUnit": "COALHEART", "customImgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324" }
   ],
   "updatedUnitsCards": [
-    { "order": 1, "label": "ARGUS", "linkedUnit": "ARGUS", "customImgUrl": "https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM" },
-    { "order": 2, "label": "DYAD", "linkedUnit": "DYAD", "customImgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/af1738c0-be86-4198-a17c-a8171783c5ad" }
+    { "order": 1, "label": "MAMA BURNES", "linkedUnit": "MAMA BURNES", "customImgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/82dee31b-a2e4-4cae-ab87-58db4a147489" },
+    { "order": 2, "label": "ARGUS", "linkedUnit": "ARGUS", "customImgUrl": "https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM" }
   ],
   "enemyForcesCards": [
     { "order": 1, "name": "KRAMPUS", "linkedUnit": "", "hvtBadge": "", "desc": "", "imgUrl": "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d7b82044-3996-4572-808a-a0f71bf2fda7" },
