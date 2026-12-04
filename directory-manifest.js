@@ -1,10 +1,10 @@
-﻿// AUTO-GENERATED WATCHTOWER DIRECTORY & LIVE TICKER MANIFEST
+// AUTO-GENERATED WATCHTOWER DIRECTORY & LIVE TICKER MANIFEST
 // Updated automatically by Sync-WTR-Folders.bat or live HTTP/GitHub/MASTER_DB scanner.
 window.WTR_DIRECTORY_MANIFEST = {
     "generatedAt":  "2026-12-02T09:04:12-08:00",
     "generatedMs":  1796194073051,
     "activeFiles":  [
-                        "2026-calendar.html",
+                        "event-calendar.html",
                         "2026-dec-operation-brief.html",
                         "2026-nov-holdout-brief.html",
                         "2026-nov-sector-breach-brief.html",
@@ -60,8 +60,8 @@ window.WTR_DIRECTORY_MANIFEST = {
                    ],
     "pageRevisions":  [
                           {
-                              "file":  "2026-calendar.html",
-                              "path":  "./2026-calendar.html",
+                              "file":  "event-calendar.html",
+                              "path":  "./event-calendar.html",
                               "title":  "War Commander 2026 Calendar Command Deck",
                               "modifiedAt":  "2026-12-02T16:36:34Z",
                               "modifiedMs":  1796229394716

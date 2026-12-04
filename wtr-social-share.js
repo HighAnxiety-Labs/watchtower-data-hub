@@ -614,7 +614,7 @@
       icon: "📡", title: "CC22 PRE-RELEASE INTEL",
       detail: "**Preview Intel:** Upcoming CC22 Unlocks & Base Changes"
     },
-    "2026-calendar.html": {
+    "event-calendar.html": {
       icon: "📅", title: "2026 WAR COMMANDER EVENT CALENDAR",
       detail: "**Full Year Schedule:** Operations, Holdout, Sector Breach & Skirmish Dates"
     },

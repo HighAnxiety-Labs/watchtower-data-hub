@@ -2799,7 +2799,7 @@
     opBriefs: {
       accent: "var(--dir-btn4)", colorHex: "#c45a22",
       cards: [
-        { enabled: true, isSubPage: false, order: 1, symbol: "CALCULATOR", title: "2026 EVENT CALENDAR", url: "./2026-calendar.html", embedCode: "", openInIframe: true, isPinnedCalendar: true },
+        { enabled: true, isSubPage: false, order: 1, symbol: "CALCULATOR", title: "2026 EVENT CALENDAR", url: "./event-calendar.html", embedCode: "", openInIframe: true, isPinnedCalendar: true },
         { enabled: true, isSubPage: false, order: 2, symbol: "CALCULATOR", title: "MULTI-EVENT XP CALCULATOR", url: "./event-calculator.html", embedCode: "", openInIframe: true, isPinnedCalculator: true },
         { enabled: true, isSubPage: false, order: 2.5, symbol: "LIVE", title: "UNIFIED EVENT BRIEFS & ARCHIVES", url: "./event-briefs.html", embedCode: "", openInIframe: true, isPinnedUnifiedBriefs: true },
         { enabled: true, isSubPage: false, order: 3, symbol: "LIVE", title: "DEC 2026 • OPERATION: COLD FRONT", url: "./2026-dec-operation-brief.html", embedCode: "", openInIframe: true, eventCategory: "OPERATIONS" },
@@ -3096,7 +3096,7 @@
       targetWorkspaces.opIntel.cards = targetWorkspaces.opIntel.cards.filter(c => {
         const t = String(c?.title || "").toUpperCase().trim();
         const u = String(c?.url || "").toLowerCase();
-        return !t.includes("EVENT CALENDAR") && !u.includes("2026-calendar") && t !== "BASE DEFENSE PLANNING" && !t.includes("VIDEO RECON") && !u.includes("video-recon");
+        return !t.includes("EVENT CALENDAR") && !u.includes("event-calendar") && !u.includes("2026-calendar") && t !== "BASE DEFENSE PLANNING" && !t.includes("VIDEO RECON") && !u.includes("video-recon");
       });
       if (movedBaseDefenseCard && !targetWorkspaces.opIntel.cards.some(c => String(c?.title || "").toUpperCase().includes("BASE DEFENSE & LAYOUTS"))) {
         targetWorkspaces.opIntel.cards.push(movedBaseDefenseCard);
@@ -3123,7 +3123,7 @@
       { secKey: "opIntel",        match: "DAMAGE TYPE",             urlHint: "damage-type",           file: "./damage-type.html",              defaultTitle: "DAMAGE TYPE MATRIX",        defaultSym: "CALCULATOR", ensurePresent: true },
       { secKey: "opIntel",        match: "SECTOR STATUS",           urlHint: "sector-status-sheet",   file: "./sector-status-sheet.html",      defaultTitle: "SECTOR STATUS SHEET",       defaultSym: "CALCULATOR", ensurePresent: true },
       { secKey: "videoRecon",     match: "VIDEO",                   urlHint: "video-recon",           file: "./video-recon.html",              defaultTitle: "VIDEO RECON DESK",          defaultSym: "VIDEO",     ensurePresent: true },
-      { secKey: "opBriefs",       match: "CALENDAR",       urlHint: "2026-calendar",         file: "./2026-calendar.html",           defaultTitle: "2026 EVENT CALENDAR",    defaultSym: "CALCULATOR", ensureFirst: true },
+      { secKey: "opBriefs",       match: "CALENDAR",       urlHint: "event-calendar",        file: "./event-calendar.html",          defaultTitle: "2026 EVENT CALENDAR",    defaultSym: "CALCULATOR", ensureFirst: true },
       { secKey: "opBriefs",       match: "SKIRMISH",       urlHint: "skirmish",              file: "./2026-nov-skirmish-brief.html", defaultTitle: "NOV 2026 • SKIRMISH BRIEF", defaultSym: "LIVE" },
       { secKey: "opBriefs",       match: "OPERATION:",     urlHint: "operation",             file: "./2026-dec-operation-brief.html", defaultTitle: "DEC 2026 • OPERATION: COLD FRONT", defaultSym: "LIVE", renameLegacyTitles: ["NOV 2026 • OPERATION: BLUE BARON BRIEF", "OPERATION: BLUE BARON", "DEC 2026 • OPERATION: TBD"] },
       { secKey: "opBriefs",       match: "PVP SEASON",     urlHint: "pvp-season",            file: "./2026-pvp-season-60-brief.html",defaultTitle: "NOV–DEC 2026 • PVP SEASON 60 BRIEF", defaultSym: "LIVE" },
@@ -4888,7 +4888,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
   }
 
   function renderOpBriefsHorizontalLineup(sortedGroups, parentColor, isMasterStudio) {
-    const calGroup = sortedGroups.find(g => g.parent && (g.parent.isPinnedCalendar || String(g.parent.url || "").toLowerCase().includes("2026-calendar.html")));
+    const calGroup = sortedGroups.find(g => g.parent && (g.parent.isPinnedCalendar || String(g.parent.url || "").toLowerCase().includes("event-calendar.html") || String(g.parent.url || "").toLowerCase().includes("2026-calendar.html")));
     const eventGroups = sortedGroups.filter(g => g !== calGroup);
     const belowSigLists = [];
     eventGroups.forEach(g => {
@@ -7811,7 +7811,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       else if (rawCheck.includes("sector-breach") || rawCheck.includes("sector breach")) evKey = "breach";
       else if (rawCheck.includes("operation") || rawCheck.includes("cold front") || rawCheck.includes("nightmare")) evKey = "operations";
       else if (rawCheck.includes("warpath")) evKey = "warpath";
-      else if (rawCheck.includes("2026-calendar")) evKey = "calendar";
+      else if (rawCheck.includes("event-calendar") || rawCheck.includes("2026-calendar")) evKey = "calendar";
       if (evKey) {
         window.openMaster3EventTab(evKey);
         const m3 = document.getElementById("wtrMaster3Grid");
@@ -10189,7 +10189,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
    */
   var WTR_DEFAULT_DIRECTORY_MANIFEST = {
     activeFiles: [
-      "2026-calendar.html",
+      "event-calendar.html",
       "2026-dec-operation-brief.html",
       "2026-nov-holdout-brief.html",
       "2026-nov-shadow-ops-brief.html",
@@ -10265,7 +10265,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
   function parseWtrDirectoryFile(fileName, folderSubpath = "") {
     const clean = String(fileName || "").trim();
     const lower = clean.toLowerCase();
-    const ignored = ["command-center.html", "hub-home.html", "2026-calendar.html", "cc-22-pre-release.html", "cc22-upgrade-path.html", "vault-event-history.html", "building-briefs.html", "asset-briefs.html", "asset-matchup.html", "agency-contractors.html", "event-calculator.html", "platoon-guide.html", "keyboard-commands.html", "whats-broken.html", "report-war-crimes.html", "sector-status-sheet.html", "faction-intel.html", "damage-type.html", "base-defense-planning.html", "video-recon.html", "index.html"];
+    const ignored = ["command-center.html", "hub-home.html", "event-calendar.html", "2026-calendar.html", "cc-22-pre-release.html", "cc22-upgrade-path.html", "vault-event-history.html", "building-briefs.html", "asset-briefs.html", "asset-matchup.html", "agency-contractors.html", "event-calculator.html", "platoon-guide.html", "keyboard-commands.html", "whats-broken.html", "report-war-crimes.html", "sector-status-sheet.html", "faction-intel.html", "damage-type.html", "base-defense-planning.html", "video-recon.html", "index.html"];
     if (!lower.endsWith(".html") || ignored.includes(lower)) return null;
 
     let category = null;
@@ -10423,7 +10423,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       else if (rawCheck.includes("sector-breach") || rawCheck.includes("sector breach")) evKey = "breach";
       else if (rawCheck.includes("operation") || rawCheck.includes("cold front") || rawCheck.includes("nightmare")) evKey = "operations";
       else if (rawCheck.includes("warpath")) evKey = "warpath";
-      else if (rawCheck.includes("2026-calendar")) evKey = "calendar";
+      else if (rawCheck.includes("event-calendar") || rawCheck.includes("2026-calendar")) evKey = "calendar";
       if (evKey) {
         if (typeof closeInlineModuleViewport === "function") closeInlineModuleViewport(false);
         window.openMaster3EventTab(evKey);
@@ -10495,7 +10495,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
   }
 
   function getEventSoonestSortMetrics(item) {
-    if (item && (item.isPinnedCalendar || String(item.url || "").toLowerCase().includes("2026-calendar.html"))) {
+    if (item && (item.isPinnedCalendar || String(item.url || "").toLowerCase().includes("event-calendar.html") || String(item.url || "").toLowerCase().includes("2026-calendar.html"))) {
       return { stagePriority: -1, targetTime: 0, catOrder: 0, scheduleHint: "🗓️ FULL-YEAR OPERATIONAL SCHEDULE • ALL EVENTS" };
     }
     if (item && (item.isPinnedCalculator || String(item.url || "").toLowerCase().includes("event-calculator.html"))) {
@@ -10668,7 +10668,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         otherCards.splice(parentIdx + 1, 0, calcCard);
       } else {
         calcCard.isSubPage = false;
-        const calIdx = otherCards.findIndex(c => c.isPinnedCalendar || String(c.url || "").toLowerCase().includes("2026-calendar.html"));
+        const calIdx = otherCards.findIndex(c => c.isPinnedCalendar || String(c.url || "").toLowerCase().includes("event-calendar.html") || String(c.url || "").toLowerCase().includes("2026-calendar.html"));
         otherCards.splice(calIdx !== -1 ? calIdx + 1 : 0, 0, calcCard);
       }
     }
@@ -10762,7 +10762,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         order: 1,
         symbol: "CALCULATOR",
         title: "2026 EVENT CALENDAR",
-        url: `${prefix}2026-calendar.html`,
+        url: `${prefix}event-calendar.html`,
         embedCode: "",
         openInIframe: true,
         isPinnedCalendar: true,
@@ -11237,7 +11237,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         headline: pinText,
         meta: `Pinned Command Broadcast • Auto-clears in ${typeof formatTimeDelta === "function" ? formatTimeDelta(expMs - now) : formatRelativeAge(expMs - now)}`,
         cta: "🗓️ CALENDAR",
-        action: () => openHubTargetUrl("2026-calendar.html", "2026 EVENT CALENDAR", "#f43f5e")
+        action: () => openHubTargetUrl("event-calendar.html", "2026 EVENT CALENDAR", "#f43f5e")
       }];
     }
 
@@ -11249,7 +11249,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         { key: "shadowops", cardId: "carouselCardShadowOps", titleId: "clockTitleShadowOps", btnId: "clockBtnShadowOps", fallback: "SHADOW OPS", brief: "2026-nov-shadow-ops-brief.html" },
         { key: "breach",    cardId: "carouselCardBreach",    titleId: "clockTitleBreach",    btnId: "clockBtnBreach",    fallback: "SECTOR BREACH", brief: "2026-nov-sector-breach-brief.html" },
         { key: "skirmish",  cardId: "carouselCardSkirmish",  titleId: "clockTitleSkirmish",  btnId: "clockBtnSkirmish",  fallback: "SKIRMISH",   brief: "2026-nov-skirmish-brief.html" },
-        { key: "warpath",   cardId: "carouselCardWarpath",   titleId: "clockTitleWarpath",   btnId: "clockBtnWarpath",   fallback: "WARPATH",    brief: "2026-calendar.html" },
+        { key: "warpath",   cardId: "carouselCardWarpath",   titleId: "clockTitleWarpath",   btnId: "clockBtnWarpath",   fallback: "WARPATH",    brief: "event-calendar.html" },
         { key: "future",    cardId: "carouselCardFuture",    titleId: "clockTitleFuture",    btnId: "clockBtnFuture",    fallback: "PVP SEASON", brief: "2026-pvp-season-60-brief.html" }
       ];
 
@@ -11504,7 +11504,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
             headline: "NO MODULE REVISIONS PUBLISHED IN THE LAST 24 HOURS",
             meta: "Monitoring directory-manifest.js & GitHub Commits feed automatically",
             cta: "🗓️ CALENDAR",
-            action: () => openHubTargetUrl("2026-calendar.html", "2026 EVENT CALENDAR", "#a78bfa")
+            action: () => openHubTargetUrl("event-calendar.html", "2026 EVENT CALENDAR", "#a78bfa")
           }];
         } else if (state.filter === "LIVE") {
           nextQueue = [{
@@ -11517,7 +11517,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
             headline: "NO ACTIVE COMBAT WINDOW AT THIS MOMENT — CHECK UPCOMING EVENT TIMERS BELOW",
             meta: "Ended events clear automatically • Next launch triggers live alert on schedule",
             cta: "🗓️ EVENT CALENDAR",
-            action: () => openHubTargetUrl("2026-calendar.html", "2026 EVENT CALENDAR", "#22c55e")
+            action: () => openHubTargetUrl("event-calendar.html", "2026 EVENT CALENDAR", "#22c55e")
           }];
         } else {
           nextQueue = [{
@@ -11530,7 +11530,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
             headline: "ALL WATCHTOWER SYSTEMS NOMINAL — MONITORING LIVE EVENTS & GALLERIES",
             meta: "Real-time telemetry active across Event Clocks, MASTER_DB Galleries, and Defect Registry",
             cta: "🗓️ CALENDAR",
-            action: () => openHubTargetUrl("2026-calendar.html", "2026 EVENT CALENDAR", "#22c55e")
+            action: () => openHubTargetUrl("event-calendar.html", "2026 EVENT CALENDAR", "#22c55e")
           }];
         }
       }
@@ -12909,14 +12909,14 @@ function formatOpBriefStackedTitleHtml(rawName) {
       const m3 = document.getElementById("wtrMaster3Grid");
       if (m3) m3.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (typeof window.openPopout === "function") {
-      window.openPopout("./2026-calendar.html", "EVENT CALENDAR");
+      window.openPopout("./event-calendar.html", "EVENT CALENDAR");
     }
   };
 
   async function syncHomeCalendarFromEventCalendarHtml() {
     if (window.location.protocol === "file:") return;
     try {
-      const resp = await fetch("./2026-calendar.html?v=" + Date.now(), { cache: "no-store" });
+      const resp = await fetch("./event-calendar.html?v=" + Date.now(), { cache: "no-store" });
       if (!resp.ok) return;
       const html = await resp.text();
       const marker = "const defaultCalendarState = {";
