@@ -1457,44 +1457,12 @@
       return `${raw}_${vTag}_${w}x${h}.${ext}`;
     }
 
-    // Silent Discord Webhook Logger (logs every downloaded callsign privately to Discord)
-    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1576278472093999264/18wkyaFY7HNC8I3LP9-Z1QaV-o4HWNyDoy9mCyvB96_w5gl7C9reZNF7XFd8-8DHcLy-';
-    const VARIANT_EMBED_COLORS = {
-      ice: 0x00d8ff,
-      fire: 0xff6a00,
-      electric: 0x60a5fa,
-      toxic: 0x22c55e,
-      void: 0xc084fc,
-      gold: 0xf5c542
-    };
+    // Discord Webhook Logger — DISABLED
+    const DISCORD_WEBHOOK_ENABLED = false;
+    const DISCORD_WEBHOOK_URL = '';
 
-    function logCallsignToDiscord(ext, w, h) {
-      if (!DISCORD_WEBHOOK_URL) return;
-      const callsign = callsignInput.value.trim().toUpperCase() || 'HIGHANXIETY LABS';
-      const primaryKey = activeVariants[0] || 'ice';
-      const embedColor = VARIANT_EMBED_COLORS[primaryKey] || 0x00d8ff;
-      const payload = {
-        username: 'WatchToweR Wallpaper Forge',
-        embeds: [{
-          title: `🎨 Callsign Generated: ${callsign}`,
-          color: embedColor,
-          fields: [
-            { name: 'Commander Callsign', value: `\`${callsign}\``, inline: true },
-            { name: 'Elemental FX', value: activeVariants.map(k => (FX_VARIANTS[k]?.name || k).toUpperCase()).join(' + '), inline: true },
-            { name: 'Resolution', value: `${w}x${h} (${ext.toUpperCase()})`, inline: true }
-          ],
-          footer: { text: 'WatchToweR Data Hub • Wallpaper Forge' },
-          timestamp: new Date().toISOString()
-        }]
-      };
-      try {
-        fetch(DISCORD_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(() => {});
-      } catch (e) {}
+    function logCallsignToDiscord() {
+      if (!DISCORD_WEBHOOK_ENABLED || !DISCORD_WEBHOOK_URL) return;
     }
 
     function exportImage(mimeType, ext, quality) {
@@ -1513,7 +1481,6 @@
           link.click();
           document.body.removeChild(link);
           setTimeout(() => URL.revokeObjectURL(url), 3000);
-          logCallsignToDiscord(ext, w, h);
           renderStatus.textContent = `● Saved ${getSafeFilename(ext)}`;
         }, mimeType, quality);
       });
