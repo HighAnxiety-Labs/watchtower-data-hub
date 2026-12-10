@@ -7510,6 +7510,54 @@ Turrets are equipped with Anti Air (Energy Blast)" data-preview-img="https://d2d
         })();
       </script>
     <style id="wtrMatchFrameTabsCss">
+  .classification-bar {
+    background: #05080d !important;
+    border-bottom: 1px solid var(--primary-bar-bg) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+  }
+  .classification-bar .corner-block-4 {
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    padding: 6px 14px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .classification-bar .corner-top-left {
+    justify-self: start !important;
+  }
+  .classification-bar .corner-top-right {
+    justify-self: end !important;
+  }
+  .classification-bar .bar-solid-label {
+    justify-self: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--primary-bar-bg) !important;
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%) !important;
+  }
+  .wtr-std-bottom-bar,
+  .bottom-clock-bar-m1 {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  .wtr-std-bottom-bar > :first-child {
+    justify-self: start !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .wtr-std-bottom-bar > :last-child {
+    justify-self: end !important;
+    min-width: 0 !important;
+  }
   .bar-center-label,
   .wtr-sb-center,
   .classification-bar .bar-solid-label,
@@ -7524,8 +7572,8 @@ Turrets are equipped with Anti Air (Energy Blast)" data-preview-img="https://d2d
     box-sizing: border-box !important;
     min-width: 0 !important;
     width: auto !important;
-    padding-left: 34px !important;
-    padding-right: 34px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
     white-space: nowrap !important;
   }
 </style>
