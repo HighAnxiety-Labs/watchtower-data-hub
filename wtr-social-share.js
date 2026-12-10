@@ -558,6 +558,10 @@
         { icon: "🧮", label: "Event Calculator", url: HUB_BASE + "event-calculator.html?mode=operations" }
       ]
     },
+    "2026-dec-shadow-ops-brief.html": {
+      icon: "🐉", title: "DEC 2026 SHADOW OPS — DRIFTING DRAGON CH.2",
+      detail: "**Phases 4–6 (Dec 11 – Jan 6):** Unique Hover Tank THE KOMODO (Up to x3 Parts) & 4 Coalheart Techs"
+    },
     "2026-nov-shadow-ops-brief.html": {
       icon: "🐉", title: "NOV 2026 SHADOW OPS — DRIFTING DRAGON",
       detail: "**Event Brief:** Active Shadow Ops Schedule, Parts & Rewards"

@@ -1926,9 +1926,9 @@
           'DEC:nightmare': { newU: ['COALHEART'], updU: ['MAMA BURNS', 'ARGUS'] },
           'DEC:holdout':   { newU: [], updU: ['COALHEART', 'ARGUS', 'MAMA BURNS', 'BARON ANANSI'] },
           'DEC:skirmish2': { newU: ['MAMA BURNS'], updU: ['DYAD & TWIN'] },
-          'DEC:phase1':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
-          'DEC:phase2':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
-          'DEC:phase3':    { newU: [], updU: ['BARON ANANSI', 'ARGUS'] },
+          'DEC:phase1':    { newU: ['THE KOMODO'], updU: ['COALHEART'] },
+          'DEC:phase2':    { newU: ['THE KOMODO'], updU: ['COALHEART'] },
+          'DEC:phase3':    { newU: ['THE KOMODO'], updU: ['COALHEART'] },
           'NOV:skirmish1': { newU: ['DIXON'], updU: ['DUTCH', 'MR. BRAINES'] },
           'NOV:nightmare': { newU: ['ARGUS'], updU: ['DIXON', 'DYAD & TWIN', 'BARON ANANSI'] },
           'NOV:holdout':   { newU: [], updU: ['DYAD & TWIN', 'ARGUS', 'BARON ANANSI', 'LANDLOCKE'] },
@@ -11410,7 +11410,7 @@
   async function autoPullShadowOpsSchedule() {
     if (window.location.protocol === "file:") return;
     try {
-      const resp = await fetch("./2026-nov-shadow-ops-brief.html?v=" + Date.now(), { cache: "no-store" });
+      const resp = await fetch("./2026-dec-shadow-ops-brief.html?v=" + Date.now(), { cache: "no-store" });
       if (!resp.ok) return;
       const html = await resp.text();
       const m = html.match(/<script[^>]*id=["']wtrShadowOpsScheduleJson["'][^>]*>([\s\S]*?)<\/script>/i);

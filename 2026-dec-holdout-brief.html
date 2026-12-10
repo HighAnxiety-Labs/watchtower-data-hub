@@ -2343,8 +2343,11 @@
     window.addEventListener('DOMContentLoaded', function(){
       var bar = document.querySelector('.bottom-clock-bar-m1');
       if (bar) {
+        var now = new Date();
+        var mNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var curMonthYear = mNames[now.getMonth()] + ' ' + now.getFullYear();
         bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
-        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#047857;">■</span> CREATED: DEC 10, 2026 • UPDATED: DEC 10, 2026</span>' + '<span class="wtr-sb-center">DEC 2026 EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#047857;">■</span> CREATED: DEC 10, 2026 • UPDATED: DEC 10, 2026</span>' + '<span class="wtr-sb-center">' + curMonthYear + ' EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
       }
     });
   </script>

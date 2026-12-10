@@ -7,6 +7,7 @@ window.WTR_DIRECTORY_MANIFEST = {
                         "event-calendar.html",
                         "2026-dec-holdout-brief.html",
                         "2026-dec-operation-brief.html",
+                        "2026-dec-shadow-ops-brief.html",
                         "2026-nov-holdout-brief.html",
                         "2026-nov-sector-breach-brief.html",
                         "2026-nov-shadow-ops-brief.html",
@@ -94,6 +95,13 @@ window.WTR_DIRECTORY_MANIFEST = {
                               "title":  "NOV 2026 SECTOR BREACH Tactical Brief",
                               "modifiedAt":  "2026-12-02T06:35:46Z",
                               "modifiedMs":  1796193346820
+                          },
+                          {
+                              "file":  "2026-dec-shadow-ops-brief.html",
+                              "path":  "./2026-dec-shadow-ops-brief.html",
+                              "title":  "DEC 2026 SHADOW OPS — DRIFTING DRAGON CH.2",
+                              "modifiedAt":  "2026-12-10T19:58:00Z",
+                              "modifiedMs":  1796932680000
                           },
                           {
                               "file":  "2026-nov-shadow-ops-brief.html",

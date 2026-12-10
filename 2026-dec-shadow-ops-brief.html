@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<!-- WATCHTOWER LIVE TACTICAL REPORT // SHADOW OPS: DRIFTING DRAGON (CHAPTERS 1–3) -->
+<html lang="en">
+<head>
+  <!-- [-WTR-] Google Analytics 4 & Telemetry (G-XJ4S885L7Z / Property 397291260) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJ4S885L7Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XJ4S885L7Z');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>[-WTR-] Data Hub — SHADOW OPS: DRIFTING DRAGON — Chapter 2 (Phases 4–6 Tactical Brief)</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[-WTR-] Shadow Ops: Drifting Dragon — Chapter 2 (Phases 4–6) Tactical Brief">
+  <meta property="og:description" content="Unique Unit: The Komodo (Up to x3 Parts — Customizable Hover Tank) • 4 Coalheart Techs (Lv 1–5: Flash Frozen Steel, Extra Padding, Prototype Thermate, Napalm Nebulizers) • Dec 11 – Jan 6.">
+  <meta property="og:image" content="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9f806215-9b5a-4a7d-8f6d-d8ab53f8da6c">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9f806215-9b5a-4a7d-8f6d-d8ab53f8da6c">
+  <script src="./wtr-view-mode.js?v=2.4"></script>
+  <style>
+    :root {
+      --primary-color: #465299;
+      --primary-bar-bg: #465299;
+      --accent-indigo: #8c9eff;
+      --accent-green: #00e676;
+      --theme-glow: rgba(70, 82, 153, 0.42);
+      --border-dark: #202642;
+      --bg-dark: #070a0e;
+      --bg-panel: #10151c;
+      --bg-header: #0c1117;
+      --text-main: #dbe2ea;
+      --text-muted: #94a3b8;
+      --text-gold: #ffd54f;
+      --text-cyan: #38bdf8;
+      --text-orange: #fb923c;
+      --text-red: #f43f5e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 10px;
+      line-height: 1.45;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .report-card {
+      width: 100%;
+      max-width: 1448px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), 0 0 16px rgba(70, 82, 153, 0.18);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .report-card.brief-collapsed .so-collapsible-section {
+      display: none !important;
+    }
+
+    /* ==================== FLEX V-BACKED UPPER & LOWER BARS (UNCOMPRESSED BLACK OUTER CORNERS) ==================== */
+    .locked-top-hud {
+      flex-shrink: 0;
+      width: 100%;
+      background: #080c0a;
+      z-index: 40;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .classification-bar,
+    .bottom-clock-bar-m1 {
+      position: relative;
+      background: linear-gradient(180deg, #5563b0 0%, var(--primary-bar-bg) 52%, #37417d 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      font-family: "Arial Black", Impact, sans-serif;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 38px;
+      padding: 0;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .bottom-clock-bar-m1 {
+      border-bottom: none;
+      border-top: 2px solid rgba(0, 0, 0, 0.45);
+      z-index: 35;
+    }
+
+    .bar-solid-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 1.2px;
+      text-align: center;
+      text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px  2px 5px rgba(0, 0, 0, 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .corner-block-4 {
+      flex: 0 0 auto;
+      min-width: 240px;
+      background: #080c0a;
+      color: #e2e8f0;
+      text-shadow: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+      position: relative;
+      z-index: 3;
+    }
+
+    .corner-top-left {
+      justify-content: flex-start;
+      padding: 6px 26px 6px 16px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner-top-left::before,
+    .corner-bottom-left::before,
+    .corner-bottom-right::before {
+      content: "■";
+      color: var(--accent-indigo);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .corner-top-right {
+      justify-content: flex-end;
+      padding: 6px 16px 6px 26px;
+      border: none;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%);
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.55);
+      transition: filter 0.15s ease;
+    }
+
+    .corner-top-right:hover {
+      filter: brightness(1.2);
+    }
+
+    .corner-bottom-left {
+      justify-content: flex-start;
+      padding: 6px 26px 6px 16px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .corner-bottom-left .clock-lbl {
+      color: var(--text-gold);
+      font-size: 12px;
+      letter-spacing: 0.7px;
+    }
+
+    .corner-bottom-left .dyn-clock-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-green);
+      letter-spacing: 0.6px;
+      text-transform: none;
+    }
+
+    .corner-bottom-right {
+      justify-content: flex-end;
+      padding: 6px 16px 6px 26px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--accent-green);
+      clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==================== HEADER: HIGH-RES MASTER WTR RADAR LOGO LEFT | DATES META RIGHT ==================== */
+    .event-header {
+      padding: 18px 30px;
+      background: var(--bg-header);
+      border-bottom: 2px solid #1d2540;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .header-classified-watermark {
+      position: absolute;
+      right: 345px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-7deg);
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, 0.025);
+      border: 3px solid rgba(255, 255, 255, 0.03);
+      padding: 2px 12px;
+      border-radius: 4px;
+      pointer-events: none;
+      user-select: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .header-left-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex: 1 1 420px;
+      min-width: 260px;
+    }
+
+    /* Master Hub & Event Brief Emblem Frame (600×600 Master PNG, Isolated GPU Spin Layer for Crisp Rendering) */
+    .header-logo-link {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #41586f 0%, #151e29 50%, var(--primary-color) 100%);
+      box-shadow: 0 0 20px var(--theme-glow), inset 0 0 10px rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      position: relative;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .header-logo-link:hover {
+      box-shadow: 0 0 28px rgba(0, 230, 118, 0.65), inset 0 0 10px rgba(0, 0, 0, 0.92);
+    }
+
+    .logo-radar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 255deg, var(--accent-green) 360deg);
+      animation: radarSpin 4s linear infinite;
+      will-change: transform;
+      z-index: 1;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .header-logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #000;
+      position: relative;
+      z-index: 2;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .event-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-sub-tag {
+      font-size: 12px;
+      letter-spacing: 1.3px;
+      color: var(--accent-indigo);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .data-source-link {
+      color: var(--text-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--text-cyan);
+      font-weight: 900;
+    }
+
+    .data-source-link:hover {
+      color: #7dd3fc;
+      border-bottom-style: solid;
+    }
+
+    .event-main-title {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(23px, 2.8vw, 33px);
+      color: #a5b4fc;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin: 0;
+      cursor: pointer;
+      text-shadow: 0 2px 10px rgba(70, 82, 153, 0.35);
+    }
+
+    .event-campaign-sub {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-gold);
+      text-transform: uppercase;
+    }
+
+    .event-meta-box {
+      flex: 0 0 auto;
+      background: #080d11;
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--primary-color);
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 285px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.78);
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    /* ==================== 4 EQUAL 1:1 FRAMES ACROSS FULL WIDTH (SHADOW OPS ART + CHAPTERS 1–3) ==================== */
+    .chapters-showcase-band {
+      padding: 24px 30px;
+      background: linear-gradient(180deg, #0e1422 0%, #0a101b 100%);
+      border-bottom: 1px solid #1f2947;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .equal-quad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 330px));
+      justify-content: space-between;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .equal-box-frame {
+      width: 100%;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), inset 0 0 14px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Box 1 of 4: Full Uncropped 1:1 Shadow Ops Image (Frame Scales to Full Image View, Never Rescales Inside Frame) */
+    .equal-art-box {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      background: #080c14;
+      border: 2px solid rgba(129, 140, 248, 0.72);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .equal-art-box:hover {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.35), 0 8px 20px rgba(0, 0, 0, 0.82);
+    }
+
+    .equal-art-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Boxes 2–4 of 4: Chapters 1–3 Equal Frames Matching Box 1 (330×330 Live, Zero Bottom Text Clipping) */
+    .equal-chapter-box {
+      padding: 12px 15px;
+      gap: 7px;
+      background: #0b101d;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      overflow: visible;
+    }
+
+    .equal-chapter-box.ch-live {
+      background: #0a131a;
+      border: 2px solid rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.14), inset 0 0 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .equal-chapter-box.ch-three {
+      background: #100e1f;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+    }
+
+    .chapter-head-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+      flex-shrink: 0;
+    }
+
+    .chapter-title-lg {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.1;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .chapter-sub-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .phase-stack-tall {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .beam-row-tall {
+      flex: 1 1 0%;
+      border-radius: 5px;
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      transition: transform 0.12s ease;
+    }
+
+    .beam-phase-title {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 13px;
+      line-height: 1.15;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .beam-phase-dates {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .beam-p1 {
+      background: rgba(92, 107, 192, 0.24);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-left: 4px solid #6366f1;
+      color: #eef2ff;
+    }
+
+    .beam-p2 {
+      background: rgba(41, 182, 246, 0.19);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-left: 4px solid #29b6f6;
+      color: #e0f2fe;
+    }
+
+    .beam-p3 {
+      background: rgba(126, 87, 194, 0.24);
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      border-left: 4px solid #8b5cf6;
+      color: #f3e8ff;
+    }
+
+    .beam-row-tall.is-active-phase {
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.65);
+    }
+
+    .beam-row-tall.is-tbd {
+      opacity: 0.9;
+    }
+
+    .phase-live-pip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      color: #34d399;
+      letter-spacing: 0.4px;
+    }
+
+    .chapter-foot-line {
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ==================== MAIN TACTICAL BODY STACK (REWARDS + ONYX ROW → 100% WIDTH ARGUS TECH → RULES) ==================== */
+    .intel-body-stack {
+      padding: 22px 30px 26px 30px;
+      background: var(--bg-header);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .rewards-adversary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .section-panel {
+      background: #0f1624;
+      border: 1px solid #232f52;
+      border-radius: 6px;
+      padding: 14px 16px;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-panel.adversary-panel {
+      background: linear-gradient(180deg, #160e18 0%, #0f1320 100%);
+      border-color: rgba(244, 63, 94, 0.48);
+      box-shadow: inset 0 0 16px rgba(244, 63, 94, 0.08);
+    }
+
+    .section-panel.adversary-panel .section-title-bar {
+      border-bottom-color: rgba(244, 63, 94, 0.28);
+    }
+
+    .section-panel.adversary-panel .section-title-bar h2 {
+      color: #fecdd3;
+    }
+
+    .section-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .section-title-bar h2 {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #c7d2fe;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-marker-pip {
+      color: var(--accent-indigo);
+      font-size: 13px;
+    }
+
+    .kixeye-divider-img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.92;
+      display: block;
+    }
+
+    /* ==================== STRICT 4:5 SECTION-HEIGHT INTERACTIVE UNIT PORTRAITS ==================== */
+    .unit-portrait-trigger {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #172138 0%, #060910 100%);
+      border: 2px solid rgba(129, 140, 248, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: flex-start;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .unit-portrait-trigger:hover {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.4), 0 8px 20px rgba(0, 0, 0, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .unit-portrait-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .unit-portrait-trigger.contain-art img {
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    /* On-Image Tactical Hover Overlay */
+    .unit-card-hover-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 10, 16, 0.25) 0%, rgba(5, 12, 10, 0.94) 68%, rgba(4, 10, 8, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 9px;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .unit-portrait-trigger:hover .unit-card-hover-veil {
+      opacity: 1;
+    }
+
+    .veil-unit-name {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 12.5px;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .veil-unit-role {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-gold);
+      line-height: 1.2;
+    }
+
+    .veil-unit-cta {
+      margin-top: 3px;
+      background: rgba(0, 230, 118, 0.18);
+      border: 1px solid rgba(0, 230, 118, 0.65);
+      border-radius: 3px;
+      padding: 3px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--accent-green);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Subtle Persistent Corner Cue on 4:5 Portraits */
+    .unit-corner-cue {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(8, 12, 18, 0.86);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      color: #c7d2fe;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .unit-portrait-trigger:hover .unit-corner-cue {
+      opacity: 0;
+    }
+
+    /* Featured Rewards & Adversary Onyx Split Cards (Equal 4:5 Unit Portraits = Full Section Height) */
+    .rewards-cards-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+      flex: 1 1 auto;
+    }
+
+    .reward-split-card {
+      background: #0a101b;
+      border: 1px solid #28365e;
+      border-left: 3px solid var(--text-gold);
+      border-radius: 6px;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      flex: 1 1 auto;
+    }
+
+    .reward-split-card.kamodo-card .unit-portrait-trigger {
+      border-right-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .reward-split-card.logistic-card {
+      border-left-color: var(--text-cyan);
+    }
+
+    .reward-split-card.adversary-split-card {
+      background: #0e0a13;
+      border-color: rgba(244, 63, 94, 0.42);
+      border-left: 3px solid var(--text-red);
+    }
+
+    .reward-split-card.adversary-split-card .unit-portrait-trigger {
+      border-right-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .reward-split-card .unit-portrait-trigger {
+      width: 160px;
+      height: 200px;
+      border-radius: 0;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      border-right: 2px solid rgba(129, 140, 248, 0.45);
+      align-self: center;
+    }
+
+    .reward-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .reward-meta h3 {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--text-gold);
+      line-height: 1.2;
+    }
+
+    .reward-split-card.logistic-card .reward-meta h3 {
+      color: #7dd3fc;
+    }
+
+    .reward-split-card.adversary-split-card .reward-meta h3 {
+      color: #ffe4e6;
+    }
+
+    .reward-meta p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+
+    .reward-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .reward-tag-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(70, 82, 153, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #e0e7ff;
+    }
+
+    /* Argus Tech Split Body (4:5 Argus Portrait = Strictly 4:5 & At Least Full Section Height Beside Lv 1–5 Table) */
+    .argus-section-split {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .argus-section-split .unit-portrait-trigger {
+      width: 232px;
+    }
+
+    .argus-right-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .argus-unit-banner {
+      background: #0a101c;
+      border: 1px solid #243156;
+      border-radius: 5px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tech-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #263359;
+      border-radius: 5px;
+      flex: 1 1 auto;
+    }
+
+    .tech-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    .tech-table thead tr {
+      background: #1a2442;
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tech-table th,
+    .tech-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #1c2642;
+      vertical-align: top;
+    }
+
+    .tech-table tbody tr {
+      background: #090e18;
+    }
+
+    .tech-table tbody tr:nth-child(even) {
+      background: #0c1320;
+    }
+
+    .tech-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tech-name-def {
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .tech-name-off {
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .slot-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      color: #e0e7ff;
+      white-space: nowrap;
+    }
+
+    .fn-def {
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .fn-off {
+      color: #fb923c;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* Mission Rules */
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rule-box {
+      background: #09101b;
+      border: 1px solid #233055;
+      border-top: 2px solid #5c6bc0;
+      border-radius: 5px;
+      padding: 10px 12px;
+    }
+
+    .rule-box .rule-pts {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 14px;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .rule-box.repeat-box .rule-pts {
+      color: var(--text-cyan);
+    }
+
+    .rule-box.replay-box .rule-pts {
+      color: var(--text-gold);
+    }
+
+    .rule-box p {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    /* ==================== FLOATING HOVER QUICK-BRIEF OVERLAY ==================== */
+    .unit-floating-hover-card {
+      position: fixed;
+      z-index: 100005;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      pointer-events: none;
+      display: none;
+      background: rgba(8, 13, 20, 0.98);
+      border: 1.5px solid var(--accent-green);
+      border-top: 3px solid var(--accent-green);
+      border-radius: 6px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.94), 0 0 20px rgba(0, 230, 118, 0.25);
+    }
+
+    .unit-floating-hover-card.show {
+      display: block;
+    }
+
+    .ufhc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #1e2d45;
+    }
+
+    .ufhc-name {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 15px;
+      color: #ffffff;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .ufhc-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--accent-green);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .ufhc-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-gold);
+      background: rgba(255, 213, 79, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.48);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .ufhc-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 7px;
+      margin-bottom: 9px;
+    }
+
+    .ufhc-stat-box {
+      background: #0d1524;
+      border: 1px solid #1e2c4a;
+      border-radius: 3px;
+      padding: 4px 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .ufhc-stat-k {
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .ufhc-stat-v {
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ufhc-talent-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.38;
+      padding: 6px 8px;
+      background: rgba(70, 82, 153, 0.16);
+      border-left: 2px solid var(--accent-indigo);
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .ufhc-footer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent-green);
+      text-align: center;
+      background: rgba(0, 230, 118, 0.1);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      border-radius: 3px;
+      padding: 4px 6px;
+      text-transform: uppercase;
+    }
+
+    /* ==================== IN-PAGE FULL ASSET BRIEF MODAL ==================== */
+    .wtr-overlay-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 12, 0.9);
+      backdrop-filter: blur(4px);
+      z-index: 100010;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .wtr-overlay-modal.open {
+      display: flex;
+    }
+
+    .wtr-overlay-window {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: #0d131f;
+      border: 2px solid var(--accent-indigo);
+      border-radius: 7px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(70, 82, 153, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .wtr-overlay-topbar {
+      background: linear-gradient(90deg, #1b2444 0%, #0b101b 100%);
+      border-bottom: 2px solid #26335b;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wtr-overlay-title {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 15px;
+      color: #e0e7ff;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .wtr-overlay-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wtr-overlay-ext-btn {
+      background: #0f2027;
+      border: 1px solid var(--text-cyan);
+      color: var(--text-cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+
+    .wtr-overlay-ext-btn:hover {
+      background: var(--text-cyan);
+      color: #041016;
+    }
+
+    .wtr-overlay-close-btn {
+      background: #dc2626;
+      border: 1px solid #fca5a5;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .wtr-overlay-close-btn:hover {
+      background: #ef4444;
+    }
+
+    .wtr-overlay-content {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+
+    .overlay-unit-grid {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .overlay-poster-frame {
+      width: 100%;
+      max-width: 248px;
+      aspect-ratio: 4 / 5;
+      background: #060910;
+      border: 2px solid rgba(129, 140, 248, 0.6);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .overlay-poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay-poster-frame.contain-art img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .overlay-stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .overlay-stats-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #1d2846;
+    }
+
+    .overlay-stats-lbl {
+      color: var(--text-muted);
+      font-weight: 700;
+      width: 46%;
+    }
+
+    .overlay-stats-val {
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* ==================== ANIMATIONS & LIGHTBOX ==================== */
+    @keyframes radarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.88); }
+    }
+
+    @keyframes barScanSweep {
+      0% { left: -35%; }
+      100% { left: 115%; }
+    }
+
+    .live-beacon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      display: inline-block;
+      animation: beaconPulse 1.8s ease-in-out infinite;
+    }
+
+    .scanline-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+      transform: skewX(-25deg);
+      animation: barScanSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .img-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.9);
+      z-index: 100020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .img-lightbox-backdrop img {
+      max-width: min(92vw, 760px);
+      max-height: 88vh;
+      border-radius: 8px;
+      border: 2px solid #818cf8;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.92);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1320px) {
+      .equal-quad-grid {
+        grid-template-columns: repeat(2, minmax(0, 330px));
+        justify-content: space-evenly;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 1280px) {
+      .header-classified-watermark { display: none; }
+      .corner-block-4 {
+        min-width: 0;
+      }
+      .corner-top-left,
+      .corner-bottom-left {
+        padding: 6px 20px 6px 12px;
+      }
+      .corner-top-right,
+      .corner-bottom-right {
+        padding: 6px 12px 6px 20px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .rewards-adversary-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .event-meta-box {
+        width: 100%;
+        min-width: 0;
+      }
+      .overlay-unit-grid {
+        grid-template-columns: 1fr;
+      }
+      .overlay-poster-frame {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .rewards-cards-row {
+        grid-template-columns: 1fr;
+      }
+      .argus-section-split {
+        flex-direction: column;
+        align-items: center;
+      }
+      .argus-section-split .unit-portrait-trigger {
+        width: 220px;
+        height: 275px;
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .classification-bar,
+      .bottom-clock-bar-m1 {
+        flex-wrap: wrap;
+      }
+      .classification-bar .bar-solid-label {
+        order: -1;
+        flex: 0 0 100%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+        padding: 4px 8px;
+      }
+      .bottom-clock-bar-m1 .bar-solid-label {
+        order: 2;
+        flex: 0 0 100%;
+        border-top: 1px solid rgba(0, 0, 0, 0.45);
+        padding: 4px 8px;
+      }
+      .corner-block-4 {
+        min-width: 0;
+        flex: 1 1 auto;
+        clip-path: none;
+        padding: 5px 10px;
+      }
+      .event-header {
+        padding: 14px 18px;
+      }
+      .header-logo-link {
+        width: 84px;
+        height: 84px;
+      }
+      .chapters-showcase-band,
+      .intel-body-stack {
+        padding: 18px 16px;
+      }
+      .equal-quad-grid {
+        grid-template-columns: minmax(0, 340px);
+        justify-content: center;
+        gap: 18px;
+      }
+      .equal-chapter-box {
+        min-height: 330px;
+      }
+      .rules-list {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .reward-split-card {
+        flex-direction: column;
+        align-items: center;
+      }
+      .reward-split-card .unit-portrait-trigger {
+        width: 168px !important;
+        height: 210px !important;
+        border-right: none;
+        border-bottom: 2px solid rgba(129, 140, 248, 0.45);
+        margin-top: 10px;
+        border-radius: 6px;
+      }
+    }
+  </style>
+  <script src="./wtr-social-share.js?v=1.2" data-wtr-auto-share="true"></script>
+
+  <!-- WTR Unified Briefs Embed Slim Mode (?embed=1 hides duplicate top header in-page; full header kept in pop-out) -->
+  <style id="wtrBriefEmbedSlimCss">
+    html.wtr-brief-embed .classification-bar,
+    html.wtr-brief-embed header.event-header { display: none !important; }
+    html.wtr-brief-embed body { padding: 0 !important; }
+    html.wtr-brief-embed .report-card, html.wtr-brief-embed .brief-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; border-left: none !important; border-right: none !important; border-radius: 0 !important; overflow: visible !important; }
+    html.wtr-brief-embed .locked-top-hud, html.wtr-brief-embed .file-tabs-rail { position: sticky !important; top: 0 !important; z-index: 70 !important; }
+    html.wtr-brief-embed body.tabs-unlocked .locked-top-hud, html.wtr-brief-embed body.tabs-unlocked .file-tabs-rail, html.wtr-brief-embed .tabs-unlocked .locked-top-hud, html.wtr-brief-embed .tabs-unlocked .file-tabs-rail { position: static !important; }
+    html.wtr-brief-embed img { height: auto; }
+    html.wtr-brief-embed #displayCalcJumpLink, html.wtr-brief-embed .side-rail-btn.gold, html.wtr-brief-embed .calc-link-btn, html.wtr-brief-embed a[href*='event-calculator.html'] { display: none !important; }
+  </style>
+  <script>
+    if(/(?:[?&])embed=1(?:&|$)/.test(window.location.search)){
+      document.documentElement.classList.add('wtr-brief-embed');
+      window.addEventListener('DOMContentLoaded', function(){
+        function clampNative(img){
+          if(!img || !img.naturalWidth || img.naturalWidth < 80) return;
+          if(img.classList.contains('header-logo-img')) return;
+          img.style.maxWidth = 'min(100%, ' + img.naturalWidth + 'px)';
+          if(!img.style.marginLeft && !img.style.marginRight){ img.style.marginInline = 'auto'; }
+        }
+        document.querySelectorAll('img').forEach(function(img){
+          if(img.complete){ clampNative(img); } else { img.addEventListener('load', function(){ clampNative(img); }); }
+        });
+      });
+    }
+  
+    // Swap bottom Clock & Status corners into the top classification bar (and move top corners to bottom)
+    window.addEventListener('DOMContentLoaded', function(){
+      function swapNodes(a, b){
+        if(!a || !b || a === b || !a.parentNode || !b.parentNode) return;
+        var pA = a.parentNode, nA = a.nextSibling;
+        var pB = b.parentNode, nB = b.nextSibling;
+        pA.insertBefore(b, nA);
+        pB.insertBefore(a, nB);
+      }
+      var tl = document.querySelector('.classification-bar .corner-top-left');
+      var tr = document.querySelector('.classification-bar .corner-top-right');
+      var bl = document.querySelector('.corner-bottom-left');
+      var br = document.querySelector('.corner-bottom-right');
+      swapNodes(tl, bl);
+      swapNodes(tr, br);
+    });
+  </script>
+
+  <!-- WTR Standardized Angled File-Folder Tab Rail & Exact Top-to-Bottom Tab Order -->
+  <style id="wtrUniformFolderTabs">
+    .file-tabs-rail {
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding: 8px 14px 0 14px !important;
+      background: #070d15 !important;
+      border-bottom: 2px solid rgba(0, 230, 118, 0.55) !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      display: flex !important;
+      align-items: flex-end !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+    }
+    .file-tab-btn, .so-tab-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 6px 13px 6px 11px !important;
+      border: none !important;
+      border-radius: 0 !important;
+      clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%) !important;
+      background: #101b29 !important;
+      color: #cbd5e1 !important;
+      font-family: 'Courier New', Consolas, monospace !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      line-height: 1.15 !important;
+      cursor: pointer !important;
+      transition: background 0.15s, color 0.15s, filter 0.15s !important;
+      margin-bottom: 0 !important;
+    }
+    .file-tab-btn:hover, .so-tab-btn:hover {
+      background: #1a2d44 !important;
+      color: #ffffff !important;
+    }
+    .file-tab-btn.active, .so-tab-btn.active {
+      background: #00bf63 !important;
+      color: #03110a !important;
+    }
+    .file-tab-btn .tab-idx {
+      font-size: 10px !important;
+      font-weight: 900 !important;
+      opacity: 0.78 !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .file-tab-btn.calc-tab, .file-tab-btn[href='#sec-store'], .file-tab-btn[onclick*='sec-store'] {
+      background: linear-gradient(135deg, #2d2308 0%, #1d1706 100%) !important;
+      color: #facc15 !important;
+    }
+    .file-tab-btn.calc-tab:hover, .file-tab-btn[href='#sec-store']:hover, .file-tab-btn[onclick*='sec-store']:hover {
+      background: #42330c !important;
+      color: #fef08a !important;
+    }
+    #tabBtnVideo, .file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video'] {
+      background: linear-gradient(135deg, #ff0000 0%, #c40000 100%) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    #tabBtnVideo:hover, .file-tab-btn[onclick*='sec-video']:hover, .file-tab-btn[href='#sec-video']:hover {
+      filter: brightness(1.16) !important;
+    }
+    .file-tabs-rail .wtr-sbtn, .file-tabs-rail .sb-lock-btn {
+      margin-bottom: 5px !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var vidTab = document.getElementById('tabBtnVideo') || document.querySelector(".file-tab-btn[onclick*='sec-video'], .file-tab-btn[href='#sec-video']");
+      var storeTab = document.getElementById('tabBtnStore') || document.querySelector(".file-tab-btn[onclick*='sec-store'], .file-tab-btn[href='#sec-store']");
+      if (vidTab && storeTab && storeTab.parentNode === vidTab.parentNode) {
+        storeTab.insertAdjacentElement('afterend', vidTab);
+      }
+      var group = document.querySelector('.file-tabs-group');
+      if (group) {
+        var tabs = Array.from(group.querySelectorAll('.file-tab-btn')).filter(function(el){ return el.style.display !== 'none'; });
+        tabs.forEach(function(tab, i){
+          var idxEl = tab.querySelector('.tab-idx');
+          if (idxEl) idxEl.textContent = String(i + 1).padStart(2, '0');
+        });
+      }
+    });
+  </script>
+
+  <!-- WTR Compressed Archive Mode: Keep Event Title + Section Tabs visible above Bottom UNCLASSIFIED Bar; clicking any tab auto-expands! -->
+  <style id="wtrArchiveCompressedStyle">
+    .report-card.archive-collapsed {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .report-card.archive-collapsed .locked-top-hud {
+      order: 2 !important;
+      position: static !important;
+    }
+    .report-card.archive-collapsed .file-tabs-rail {
+      display: flex !important;
+      order: 2 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .report-card.archive-collapsed .brief-scroll-viewport {
+      order: 1 !important;
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .report-card.archive-collapsed .brief-scroll-viewport > :not(header.event-header) {
+      display: none !important;
+    }
+    html.wtr-brief-embed .report-card.archive-collapsed header.event-header,
+    .report-card.archive-collapsed header.event-header {
+      display: flex !important;
+      order: 1 !important;
+      padding: 14px 20px !important;
+    }
+    .bottom-clock-bar-m1 {
+      position: relative !important;
+      overflow: hidden !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      min-height: 34px !important;
+    }
+    .bottom-clock-bar-m1 .corner-block-4 {
+      position: relative !important;
+      top: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      height: auto !important;
+      padding: 6px 14px !important;
+    }
+    .report-card.archive-collapsed .bottom-clock-bar-m1 {
+      display: flex !important;
+      order: 3 !important;
+      position: relative !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      // Clicking any section tab while compressed in Archive Mode auto-expands the brief and jumps to that section!
+      document.querySelectorAll('.file-tab-btn, .so-tab-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var card = document.querySelector('.report-card.archive-collapsed, .report-card.brief-collapsed');
+          if (card && typeof toggleBriefArchiveMode === 'function') {
+            toggleBriefArchiveMode();
+          }
+        }, true);
+      });
+    });
+  </script>
+
+  <!-- WTR Polish: Centered Section Tabs, Matching Bottom Bar, Single Title Bar When Embedded+Compressed -->
+  <style id="wtrFinalTabAndBarPolish">
+    .file-tabs-rail {
+      justify-content: space-between !important;
+      gap: 8px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    .file-tabs-group, .so-tabs-rail > div:first-child {
+      justify-content: flex-start !important;
+      margin-right: auto !important;
+    }
+    .file-tabs-rail > :last-child {
+      justify-content: flex-end !important;
+      margin-left: auto !important;
+    }
+    html.wtr-brief-embed .report-card.archive-collapsed header.event-header {
+      display: none !important;
+    }
+    .bottom-clock-bar-m1 {
+      background: #05080d !important;
+      border-top: 1px solid rgba(0, 230, 118, 0.45) !important;
+      padding: 0 !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      position: relative !important;
+    }
+    .bottom-clock-bar-m1 > :first-child { justify-self: start !important; }
+    .bottom-clock-bar-m1 > :last-child  { justify-self: end !important; }
+    .bottom-clock-bar-m1 .bar-solid-label { justify-self: center !important; }
+    .bottom-clock-bar-m1 .bar-solid-label {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      padding: 7px 28px !important;
+      white-space: nowrap !important;
+      margin: 0 auto !important;
+      text-align: center !important;
+      font-size: 11.5px !important;
+      letter-spacing: 1px !important;
+    }
+    .bottom-clock-bar-m1 .corner-block-4 {
+      background: transparent !important;
+      clip-path: none !important;
+      padding: 6px 14px !important;
+      white-space: nowrap !important;
+    }
+  </style>
+
+  <!-- WTR Standardized Bottom Bar -->
+  <style id="wtrStdBottomBarCss">
+    .wtr-std-bottom-bar {
+      background: #05080d !important;
+      border-top: 1px solid #7e22ce !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      min-height: 36px !important;
+      padding: 0 !important;
+      font-family: "Courier New", Consolas, monospace !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+    }
+    .wtr-sb-home {
+      justify-self: start !important;
+      padding: 7px 14px !important;
+      color: #facc15 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      transition: color 0.15s !important;
+    }
+    .wtr-sb-home:hover { color: #ffffff !important; }
+    .wtr-sb-center {
+      justify-self: center !important;
+      background: #7e22ce !important;
+      color: #ffffff !important;
+      padding: 7px 28px !important;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+    }
+    .wtr-sb-date {
+      justify-self: end !important;
+      padding: 7px 14px !important;
+      color: #e2e8f0 !important;
+      white-space: nowrap !important;
+    }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      var bar = document.querySelector('.bottom-clock-bar-m1');
+      if (bar) {
+        var now = new Date();
+        var mNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var curMonthYear = mNames[now.getMonth()] + ' ' + now.getFullYear();
+        bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#7e22ce;">■</span> CREATED: DEC 10, 2026 • UPDATED: DEC 10, 2026</span>' + '<span class="wtr-sb-center">' + curMonthYear + ' EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+      }
+    });
+  </script>
+
+  <!-- WTR Parent Frame Height-Hugging & Remote Collapse Bridge -->
+  <script id="wtrHeightBridge">
+    (function(){
+      if (!/(?:[?&])embed=1(?:&|$)/.test(window.location.search)) return;
+      function getCard() {
+        return document.querySelector('.report-card, .brief-card, .terminal-frame');
+      }
+      function reportHeight() {
+        var card = getCard();
+        if (!card) return;
+        var collapsed = card.classList.contains('archive-collapsed') || card.classList.contains('brief-collapsed');
+        var h = collapsed ? Math.max(card.offsetHeight, card.scrollHeight) : 0;
+        try { window.parent.postMessage({ type: 'wtrBriefHeight', collapsed: collapsed, height: h }, '*'); } catch (e) {}
+      }
+      window.__wtrReportEmbedHeight = reportHeight;
+      window.addEventListener('message', function(evt){
+        if (!evt || !evt.data || evt.data.type !== 'wtrToggleCollapse') return;
+        if (typeof toggleBriefArchiveMode === 'function') {
+          toggleBriefArchiveMode();
+        } else if (typeof toggleCalendarArchiveCollapse === 'function') {
+          toggleCalendarArchiveCollapse();
+        } else {
+          var card = getCard();
+          if (card) card.classList.toggle('archive-collapsed');
+        }
+        setTimeout(reportHeight, 40);
+      });
+      window.addEventListener('DOMContentLoaded', function(){
+        setTimeout(reportHeight, 120);
+        setTimeout(reportHeight, 450);
+        var card = getCard();
+        if (card && window.MutationObserver) {
+          new MutationObserver(function(){ setTimeout(reportHeight, 30); }).observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+      });
+    })();
+  </script>
+  <style id="wtrDescBarTheme">
+    .section-title-bar {
+      background: #00e676 !important;
+      background-image: none !important;
+      color: #041109 !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.28) !important;
+      padding: 9px 14px !important; border-radius: 4px 4px 0 0 !important;
+    }
+    .section-title-bar h2,
+    .section-title-bar .sec-hdr-title,
+    .section-title-bar .section-header-title,
+    .section-title-bar strong {
+      color: #041109 !important;
+      text-shadow: none !important;
+    }
+    .section-title-bar span, .section-title-bar .subtext,
+    .section-title-bar .sec-hdr-sub,
+    .section-title-bar .sec-hdr-badge,
+    .section-title-bar .section-header-right span,
+    .section-title-bar .section-tag-pill {
+      color: #062b16 !important;
+      border-color: rgba(0, 0, 0, 0.28) !important;
+      background: rgba(0, 0, 0, 0.1) !important;
+      text-shadow: none !important;
+    }
+  </style>
+  <style id="wtrYtOutlineStyle">
+    #tabBtnVideo,
+    .file-tab-btn[onclick*='sec-video'],
+    .file-tab-btn[href='#sec-video'] {
+      background: #07090d !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border: 1.5px solid #ff1a1a !important;
+      border-top: 2px solid #ff1a1a !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 26, 26, 0.8), 0 0 8px rgba(255, 0, 0, 0.25) !important;
+      filter: drop-shadow(0 0 1px #ff1a1a);
+    }
+    #tabBtnVideo:hover,
+    .file-tab-btn[onclick*='sec-video']:hover,
+    .file-tab-btn[href='#sec-video']:hover {
+      background: #14080a !important;
+      border-color: #ff3b3b !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 0 0 1px #ff3b3b, 0 0 14px rgba(255, 0, 0, 0.45) !important;
+    }
+    #tabBtnVideo .tab-idx,
+    .file-tab-btn[onclick*='sec-video'] .tab-idx,
+    .file-tab-btn[href='#sec-video'] .tab-idx {
+      color: #ff4d4d !important;
+    }
+    .yt-watch-btn,
+    .yt-btn,
+    .video-card-btn,
+    .video-watch-btn,
+    a.btn-youtube,
+    a[href*="youtube.com"].btn-calc-action,
+    a[href*="youtu.be"].btn-calc-action {
+      background: #07090d !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border: 1.5px solid #ff1a1a !important;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.22) !important;
+    }
+    .yt-watch-btn:hover,
+    .yt-btn:hover,
+    .video-card-btn:hover,
+    .video-watch-btn:hover,
+    a.btn-youtube:hover {
+      background: #1a0709 !important;
+      border-color: #ff4d4d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(255, 0, 0, 0.45) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Quick-Intel Hover Card for 4:5 Unit Portraits -->
+  <div class="unit-floating-hover-card" id="wtrUnitHoverCard"></div>
+
+  <!-- In-Page Full Asset Brief Overlay Modal -->
+  <div class="wtr-overlay-modal" id="wtrUnitBriefModal" onclick="if(event.target===this) closeUnitBriefModal()">
+    <div class="wtr-overlay-window">
+      <div class="wtr-overlay-topbar">
+        <span class="wtr-overlay-title" id="unitModalTitle">🖥️ WATCHTOWER FULL ASSET BRIEF</span>
+        <div class="wtr-overlay-actions">
+          <a id="unitModalGalleryLink" href="./asset-briefs.html" target="_blank" rel="noopener noreferrer" class="wtr-overlay-ext-btn">↗ Open Asset Briefs Gallery</a>
+          <button type="button" class="wtr-overlay-close-btn" onclick="closeUnitBriefModal()">✕ Close Brief</button>
+        </div>
+      </div>
+      <div class="wtr-overlay-content" id="unitModalBody"></div>
+    </div>
+  </div>
+
+  <div class="report-card" id="mainShadowOpsReport">
+    <!-- ==================== TOP HUD BAR ==================== -->
+    <div class="locked-top-hud">
+      <div class="classification-bar scanline-shimmer">
+        <span class="corner-block-4 corner-top-left">CREATED: DEC 10, 2026 • UPDATED: DEC 10, 2026</span>
+        <span class="bar-solid-label">UNCLASSIFIED // SHADOW OPS — CH.2</span>
+        <button type="button" class="corner-block-4 corner-top-right" id="archiveToggleBtn" onclick="toggleBriefArchiveMode()">
+          <span id="archiveToggleIcon">▼</span>
+          <span id="archiveToggleText">COLLAPSE BRIEF</span>
+        </button>
+      </div>
+      <nav class="file-tabs-rail so-tabs-rail" aria-label="Shadow Ops Section Locators" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:7px 14px; background:#080c0a; border-bottom:1px solid rgba(56,189,248,0.28);">
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="so-tab-btn active" onclick="jumpShadowOpsSec('mainShadowOpsReport', this)">01 TOP</button>
+          <button type="button" class="so-tab-btn" onclick="jumpShadowOpsSec('secChapters', this)">02 CHAPTERS</button>
+          <button type="button" class="so-tab-btn" onclick="jumpShadowOpsSec('secFeaturedRewards', this)">03 REWARDS</button>
+          <button type="button" class="so-tab-btn" onclick="jumpShadowOpsSec('secEnemyOnyx', this)">04 ADVERSARY: ONYX</button>
+          <button type="button" class="so-tab-btn" onclick="jumpShadowOpsSec('secCoalheartTech', this)">05 COALHEART TECH</button>
+          <button type="button" class="so-tab-btn" onclick="jumpShadowOpsSec('secMissionRules', this)">06 SCORING &amp; RULES</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="wtr-sbtn wtr-sbtn-share" onclick="window.WTRSocialShare && window.WTRSocialShare.openPage('2026-dec-shadow-ops-brief.html')" title="Share this page (Discord, Facebook, Steam &amp; Direct Link)">🔗 SHARE THIS PAGE</button>
+          <button type="button" class="sb-lock-btn" id="btnToggleTabLock" onclick="toggleEventBriefTabLock('wtr_shadow_ops_tabs_unlocked')" title="Lock/Unlock the top HUD bar while scrolling">🔒 LOCKED</button>
+        </div>
+      </nav>
+      <style>
+        .so-tab-btn {
+          background: rgba(168, 85, 247, 0.08);
+          border: 1px solid rgba(168, 85, 247, 0.35);
+          color: #cbd5e1;
+          font-family: "Courier New", Consolas, monospace;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.6px;
+          padding: 4px 9px;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: all 0.15s ease;
+          white-space: nowrap;
+        }
+        .so-tab-btn:hover, .so-tab-btn.active {
+          background: rgba(168, 85, 247, 0.24);
+          border-color: #c084fc;
+          color: #ffffff;
+          box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+        }
+      </style>
+      <script>
+        function jumpShadowOpsSec(id, btn) {
+          document.querySelectorAll('.so-tab-btn').forEach(b => b.classList.remove('active'));
+          if (btn) btn.classList.add('active');
+          if (id === 'mainShadowOpsReport') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      </script>
+    </div>
+
+    <!-- ==================== HEADER (HIGH-RES MASTER WTR RADAR EMBLEM + TITLE + DATES) ==================== -->
+    <header class="event-header" id="secTopHeader">
+      <div class="header-classified-watermark">UNCLASSIFIED</div>
+      <div class="header-left-wrap">
+        <a class="header-logo-link logo-radar-ring"
+           href="https://highanxiety-labs.github.io/watchtower-data-hub/"
+           target="_top"
+           rel="noopener noreferrer"
+           onclick="if(location.protocol==='file:'){location.href='./index.html';return false;}"
+           title="Return to [-WTR-] Command Center">
+          <img class="header-logo-img"
+               src="./assets/images/wtr-logo.png"
+               alt="[-WTR-] WatchToweR Master Emblem">
+        </a>
+        <div class="event-header-text">
+          <div class="event-sub-tag">
+            <span>[-WTR-] DATA HUB</span>
+            <span style="opacity:0.45;">|</span>
+            <a class="data-source-link"
+               href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1090-shadow-ops-drifting-dragons---chapter-2/"
+               target="_blank"
+               rel="noopener noreferrer">Official Data Source (FAQ #1090) ↗</a>
+          </div>
+          <h1 class="event-main-title" onclick="toggleBriefArchiveMode()" title="Click to Collapse / Expand Brief">
+            SHADOW OPS: DRIFTING DRAGON
+          </h1>
+          <div class="event-campaign-sub" id="headerSubStatus">
+            CHAPTER 2 (PHASES 4–6) • FEATURED UNIT: THE KOMODO
+          </div>
+        </div>
+      </div>
+
+      <div class="event-meta-box">
+        <div class="meta-line"><strong style="color: var(--text-cyan);">Starts:</strong><span>FRI, DEC 11, 2026 @ 10:00 AM PST</span></div>
+        <div class="meta-line"><strong style="color: var(--text-gold);">Ends:</strong><span style="color: var(--accent-green); font-weight: 900;">WED, JAN 6, 2027 @ 11:59 PM PST</span></div>
+        <div class="meta-line"><strong style="color: var(--text-orange);">Store Closes:</strong><span>END OF CHAPTER 2 (JAN 6, 2027)</span></div>
+      </div>
+    </header>
+
+    <!-- ==================== 4 EQUAL 1:1 FRAMES ACROSS FULL WIDTH (SHADOW OPS ART + CHAPTERS 1–3) ==================== -->
+    <section class="chapters-showcase-band so-collapsible-section" id="secChapters">
+      <div class="equal-quad-grid">
+        <!-- BOX 1 OF 4: RESTORED FULL UNCROPPED 1:1 SHADOW OPS IMAGE -->
+        <div class="equal-box-frame equal-art-box"
+             onclick="openBriefLightbox('https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9f806215-9b5a-4a7d-8f6d-d8ab53f8da6c', 'Shadow Ops: Drifting Dragon — Chapter 2')"
+             title="Click to inspect full Shadow Ops: Drifting Dragon Chapter 2 artwork">
+          <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/9f806215-9b5a-4a7d-8f6d-d8ab53f8da6c"
+               alt="Shadow Ops: Drifting Dragon — Chapter 2">
+        </div>
+
+        <!-- BOX 2 OF 4: CHAPTER 1 (CONCLUDED) -->
+        <div class="equal-box-frame equal-chapter-box" id="ch1Box">
+          <div class="chapter-head-bar">
+            <span class="chapter-title-lg" style="color: #94a3b8;">CHAPTER 1</span>
+            <div class="chapter-sub-badge" style="color: #94a3b8;">
+              <span>NOVEMBER 2026</span>
+              <span id="ch1StatusBadge" style="color: #94a3b8;">✓ COMPLETE</span>
+            </div>
+          </div>
+
+          <div class="phase-stack-tall">
+            <div class="beam-row-tall beam-p1" id="beamRowP1">
+              <div class="beam-phase-title">
+                <span>PHASE 1</span>
+                <span class="phase-live-pip" id="pipP1" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #e0e7ff;">
+                <div>Fri, Nov 13 @ 10:00 AM PST →</div>
+                <div>Fri, Nov 20 @ 10:00 AM PST</div>
+              </div>
+            </div>
+
+            <div class="beam-row-tall beam-p2" id="beamRowP2">
+              <div class="beam-phase-title">
+                <span>PHASE 2</span>
+                <span class="phase-live-pip" id="pipP2" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #bae6fd;">
+                <div>Fri, Nov 20 @ 10:00 AM PST →</div>
+                <div>Fri, Nov 27 @ 10:00 AM PST</div>
+              </div>
+            </div>
+
+            <div class="beam-row-tall beam-p3" id="beamRowP3">
+              <div class="beam-phase-title">
+                <span>PHASE 3</span>
+                <span class="phase-live-pip" id="pipP3" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #6ee7b7;">
+                <div>Fri, Nov 27 @ 10:00 AM PST →</div>
+                <div>Wed, Dec 2 @ 11:59 PM PST</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-foot-line" style="color: #6ee7b7;">
+            Chapter Ends Dec 2 @ 11:59 PM PST
+          </div>
+        </div>
+
+        <!-- BOX 3 OF 4: CHAPTER 2 (PHASES 4–6 — ACTIVE CHAPTER) -->
+        <div class="equal-box-frame equal-chapter-box ch-live" id="ch2Box">
+          <div class="chapter-head-bar">
+            <span class="chapter-title-lg">CHAPTER 2</span>
+            <div class="chapter-sub-badge" style="color: #34d399;">
+              <span>DECEMBER 2026</span>
+              <span id="ch2StatusBadge" style="color: #34d399;">● ACTIVE CH.2</span>
+            </div>
+          </div>
+
+          <div class="phase-stack-tall">
+            <div class="beam-row-tall beam-p1" id="beamRowP4">
+              <div class="beam-phase-title">
+                <span>PHASE 4</span>
+                <span class="phase-live-pip" id="pipP4" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #e0e7ff;">
+                <div>Fri, Dec 11 @ 10:00 AM PST →</div>
+                <div>Fri, Dec 18 @ 10:00 AM PST</div>
+              </div>
+            </div>
+
+            <div class="beam-row-tall beam-p2" id="beamRowP5">
+              <div class="beam-phase-title">
+                <span>PHASE 5</span>
+                <span class="phase-live-pip" id="pipP5" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #bae6fd;">
+                <div>Fri, Dec 18 @ 10:00 AM PST →</div>
+                <div>Fri, Dec 25 @ 10:00 AM PST</div>
+              </div>
+            </div>
+
+            <div class="beam-row-tall beam-p3" id="beamRowP6">
+              <div class="beam-phase-title">
+                <span>PHASE 6</span>
+                <span class="phase-live-pip" id="pipP6" style="display:none;">ACTIVE</span>
+              </div>
+              <div class="beam-phase-dates" style="color: #6ee7b7;">
+                <div>Fri, Dec 25 @ 10:00 AM PST →</div>
+                <div>Wed, Jan 6, 2027 @ 11:59 PM PST</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-foot-line" style="color: #6ee7b7;">
+            Chapter 2 Ends Jan 6, 2027 @ 11:59 PM PST
+          </div>
+        </div>
+
+        <!-- BOX 4 OF 4: CHAPTER 3 -->
+        <div class="equal-box-frame equal-chapter-box ch-three">
+          <div class="chapter-head-bar">
+            <span class="chapter-title-lg" style="color: #f3e8ff;">CHAPTER 3</span>
+            <div class="chapter-sub-badge" style="color: #d8b4fe;">
+              <span>JANUARY 2027</span>
+            </div>
+          </div>
+
+          <div class="phase-stack-tall">
+            <div class="beam-row-tall beam-p1 is-tbd">
+              <div class="beam-phase-title"><span>PHASE 7</span></div>
+              <div class="beam-phase-dates" style="color: #c7d2fe;">January Dates Pending</div>
+            </div>
+
+            <div class="beam-row-tall beam-p2 is-tbd">
+              <div class="beam-phase-title"><span>PHASE 8</span></div>
+              <div class="beam-phase-dates" style="color: #bae6fd;">January Dates Pending</div>
+            </div>
+
+            <div class="beam-row-tall beam-p3 is-tbd">
+              <div class="beam-phase-title"><span>PHASE 9</span></div>
+              <div class="beam-phase-dates" style="color: #e9d5ff;">January Dates Pending</div>
+            </div>
+          </div>
+
+          <div class="chapter-foot-line" style="color: #e9d5ff;">
+            January 2027 Finale
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN INTEL BODY: REWARDS + ONYX SAME LEVEL (EQUAL 4:5 SIZE) & FULL-WIDTH ARGUS TECH ==================== -->
+    <div class="intel-body-stack so-collapsible-section">
+
+      <!-- ROW 1: FEATURED CAMPAIGN REWARDS (LEFT 2/3) + ADVERSARY: ONYX (RIGHT 1/3) ON EXACT SAME HORIZONTAL LEVEL -->
+      <div class="rewards-adversary-row">
+
+        <!-- FEATURED CAMPAIGN REWARDS (KAMODO CLASSIFIED 4:5 CARD + BARON ANANSI 4:5 CARD) -->
+        <section class="section-panel" id="secFeaturedRewards">
+          <div class="section-title-bar">
+            <h2><span class="sec-marker-pip">■</span> FEATURED CAMPAIGN REWARDS</h2>
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--text-gold); font-weight: 900;">HOVER UNIT FOR INTEL • CLICK FOR FULL BRIEF</span>
+          </div>
+
+          <div class="rewards-cards-row">
+            <!-- CARD 1: THE KOMODO (REVEALED IN CHAPTER 2 — CUSTOMIZABLE HOVER TANK) -->
+            <div class="reward-split-card kamodo-card">
+              <div class="unit-portrait-trigger"
+                   data-unit="THE KOMODO"
+                   onmouseenter="showUnitHoverOverlay(event, 'THE KOMODO')"
+                   onmousemove="moveUnitHoverOverlay(event)"
+                   onmouseleave="hideUnitHoverOverlay()"
+                   onclick="openFullUnitBrief('THE KOMODO')">
+                <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/c2105d49-52c4-435f-a580-c5d3d18124f2"
+                     alt="THE KOMODO — Unique Hover Tank">
+                <span class="unit-corner-cue" style="border-color: rgba(0,230,118,0.55); color: #6ee7b7;">4:5 BRIEF</span>
+                <div class="unit-card-hover-veil">
+                  <div class="veil-unit-name">THE KOMODO</div>
+                  <div class="veil-unit-role" style="color: #6ee7b7;">Unique Hover Tank • Ch.2</div>
+                  <div class="veil-unit-cta">🖱️ Click: Full Brief</div>
+                </div>
+              </div>
+              <div class="reward-meta">
+                <h3>★ Unique Unit: The Komodo (Up to x3 Parts)</h3>
+                <p>A fully customizable <strong>hover battle tank</strong> recovered by Kodiak &amp; Rosie from an old Survivors outpost — equipped with variable power flow technology and multiple turret options that <strong>doesn't trigger mines</strong>.</p>
+                <div class="reward-quick-tags">
+                  <span class="reward-tag-chip" style="background: rgba(0, 230, 118, 0.16); border-color: rgba(0, 230, 118, 0.5); color: #6ee7b7;">UP TO x3 PARTS (CH. 2)</span>
+                  <span class="reward-tag-chip">Hover Tank • No Mines</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2: COALHEART (CHAPTER 2 FEATURED TECH UNIT) -->
+            <div class="reward-split-card logistic-card">
+              <div class="unit-portrait-trigger"
+                   data-unit="COALHEART"
+                   onmouseenter="showUnitHoverOverlay(event, 'COALHEART')"
+                   onmousemove="moveUnitHoverOverlay(event)"
+                   onmouseleave="hideUnitHoverOverlay()"
+                   onclick="openFullUnitBrief('COALHEART')">
+                <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/b57ad331-6584-4a55-a23f-e2552fa729aa"
+                     alt="Coalheart — Rangers Heavy Infantry">
+                <span class="unit-corner-cue">4:5 BRIEF</span>
+                <div class="unit-card-hover-veil">
+                  <div class="veil-unit-name">COALHEART</div>
+                  <div class="veil-unit-role">Rangers • Infantry (Arc 3)</div>
+                  <div class="veil-unit-cta">🖱️ Click: Full Brief</div>
+                </div>
+              </div>
+              <div class="reward-meta">
+                <h3>🔥 Coalheart Tech Upgrades (4 Techs • Lv 1–5)</h3>
+                <p>Chapter 2 unlocks <strong>4 earnable Coalheart Techs</strong> across <strong>Hearth (Defense)</strong> &amp; <strong>Burn (Offense)</strong> slots — Flash Frozen Steel, Extra Padding, Prototype Thermate &amp; Napalm Nebulizers.</p>
+                <div class="reward-quick-tags">
+                  <span class="reward-tag-chip" style="border-color: rgba(56,189,248,0.45); color: #bae6fd;">Hearth &amp; Burn Slots</span>
+                  <span class="reward-tag-chip">Chapter 2 Rewards</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADVERSARY: ONYX — SAME LEVEL & CARD LAYOUT AS FEATURED REWARDS (IMAGE LEFT = EXACT BARON SIZE, TITLE & TEXT RIGHT) -->
+        <section class="section-panel adversary-panel" id="secEnemyOnyx">
+          <div class="section-title-bar">
+            <h2><span class="sec-marker-pip" style="color: #fb7185;">■</span> ADVERSARY: ONYX</h2>
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #fda4af; font-weight: 900;">COUNTERPART: RUBI</span>
+          </div>
+
+          <div class="reward-split-card adversary-split-card">
+            <div class="unit-portrait-trigger"
+                 data-unit="ONYX"
+                 onmouseenter="showUnitHoverOverlay(event, 'ONYX')"
+                 onmousemove="moveUnitHoverOverlay(event)"
+                 onmouseleave="hideUnitHoverOverlay()"
+                 onclick="openFullUnitBrief('ONYX')">
+              <img src="./assets/images/UNITS/ONYX.jpg"
+                   onerror="this.onerror=null;this.src='https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005';"
+                   alt="Adversary: ONYX">
+              <span class="unit-corner-cue" style="border-color: rgba(244,63,94,0.55); color: #fecdd3;">4:5 BRIEF</span>
+              <div class="unit-card-hover-veil">
+                <div class="veil-unit-name">ONYX</div>
+                <div class="veil-unit-role" style="color: #fda4af;">Rogue AI • Adversary</div>
+                <div class="veil-unit-cta">🖱️ Click: Full Brief</div>
+              </div>
+            </div>
+            <div class="reward-meta">
+              <h3>⚔️ Adversary: Onyx</h3>
+              <p style="font-style: italic;">“Once part of a larger AI designed to save the world from utter obliteration, Onyx is now hell bent on global domination—separated from her counterpart, Rubi.”</p>
+              <div class="reward-quick-tags">
+                <span class="reward-tag-chip" style="background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3;">Counterpart: Rubi</span>
+                <span class="reward-tag-chip" style="background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.35); color: #fda4af;">Rogue AI</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ROW 2 (100% FULL PAGE WIDTH): COALHEART TECH BREAKDOWN (LEVELS 1–5) -->
+      <section class="section-panel" id="secCoalheartTech">
+        <div class="section-title-bar">
+          <h2><span class="sec-marker-pip">■</span> COALHEART TECH BREAKDOWN (LEVELS 1–5)</h2>
+          <img class="kixeye-divider-img"
+               src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/47d6eacd-65d4-461e-8ffa-3e892aa49c26.png"
+               alt="Shadow Ops Coalheart Tech">
+        </div>
+
+        <div class="argus-section-split">
+          <!-- Full-Section-Height 4:5 Coalheart Unit Portrait (Hover Overlay + Click Full Brief) -->
+          <div class="unit-portrait-trigger"
+               data-unit="COALHEART"
+               onmouseenter="showUnitHoverOverlay(event, 'COALHEART')"
+               onmousemove="moveUnitHoverOverlay(event)"
+               onmouseleave="hideUnitHoverOverlay()"
+               onclick="openFullUnitBrief('COALHEART')">
+            <img src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/b57ad331-6584-4a55-a23f-e2552fa729aa"
+                 alt="Coalheart — Rangers Heavy Flamethrower Infantry">
+            <span class="unit-corner-cue">4:5 BRIEF</span>
+            <div class="unit-card-hover-veil">
+              <div class="veil-unit-name">COALHEART</div>
+              <div class="veil-unit-role">Rangers • Infantry (Arc 3)</div>
+              <div class="veil-unit-cta">🖱️ Click: Full Brief</div>
+            </div>
+          </div>
+
+          <div class="argus-right-col">
+            <div class="argus-unit-banner">
+              <div>
+                <div style="font-weight: 900; font-size: 13.5px; color: #f8fafc; text-transform: uppercase;">COALHEART — RANGERS HEAVY FLAMETHROWER INFANTRY</div>
+                <div style="font-size: 12px; color: #94a3b8;">4 earnable Chapter 2 tech upgrades (5 levels each) across Hearth (Defense) &amp; Burn (Offense) slots</div>
+              </div>
+              <span class="slot-pill" style="border-color: rgba(0,230,118,0.45); color: #6ee7b7;">HOVER / CLICK PORTRAIT FOR FULL BRIEF</span>
+            </div>
+
+            <div class="tech-table-wrap">
+              <table class="tech-table">
+                <thead>
+                  <tr>
+                    <th>Coalheart Tech Name</th>
+                    <th>Slot</th>
+                    <th>Role</th>
+                    <th>Level 1 → Level 5 Modifiers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tech-name-def">Flash Frozen Steel</td>
+                    <td><span class="slot-pill">Hearth</span></td>
+                    <td><span class="fn-def">Defense</span></td>
+                    <td>
+                      <div><strong>Decreased Damage From Vehicles:</strong> <span style="color:#6ee7b7;">-20% / -25% / -30% / -35% / -40%</span></div>
+                      <div style="color:#cbd5e1; margin-top:2px;"><strong>Flat Damage Reduction</strong> (30s @ 75% HP): <span style="color:#93c5fd;">+100 / +200 / +300 / +400 / +500</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tech-name-def">Extra Padding</td>
+                    <td><span class="slot-pill">Hearth</span></td>
+                    <td><span class="fn-def">Defense</span></td>
+                    <td>
+                      <div><strong>Decreased Damage From Infantry:</strong> <span style="color:#6ee7b7;">-20% / -25% / -30% / -35% / -40%</span></div>
+                      <div style="color:#cbd5e1; margin-top:2px;"><strong>Flat Damage Reduction</strong> (30s @ 75% HP): <span style="color:#93c5fd;">+100 / +200 / +300 / +400 / +500</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tech-name-off">Prototype Thermate</td>
+                    <td><span class="slot-pill">Burn</span></td>
+                    <td><span class="fn-off">Offense</span></td>
+                    <td>
+                      <div><strong>Increased Damage to Vehicles:</strong> <span style="color:#fde047; font-weight:800;">+30% / +40% / +50% / +60% / +70%</span></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tech-name-off">Napalm Nebulizers</td>
+                    <td><span class="slot-pill">Burn</span></td>
+                    <td><span class="fn-off">Offense</span></td>
+                    <td>
+                      <div><strong>Increased Damage to Infantry:</strong> <span style="color:#fde047; font-weight:800;">+30% / +40% / +50% / +60% / +70%</span></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 3 (100% FULL PAGE WIDTH): MISSION DESCRIPTION & SCORING RULES -->
+      <section class="section-panel" id="secMissionRules">
+        <div class="section-title-bar">
+          <h2><span class="sec-marker-pip">■</span> MISSION SCORING &amp; REPEAT PLAYTHROUGH RULES</h2>
+          <img class="kixeye-divider-img"
+               src="https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/d1a3a7bc-9592-4c88-8c55-cf77dfa38202.png"
+               alt="Shadow Ops Mission Rules">
+        </div>
+
+        <div class="rules-list">
+          <div class="rule-box">
+            <div class="rule-pts">8,000 POINTS</div>
+            <p>Attack Shadow Ops bases and earn <strong>8,000 Shadow Ops Points</strong> to complete your initial playthrough.</p>
+          </div>
+          <div class="rule-box repeat-box">
+            <div class="rule-pts">+4,000 REPEAT</div>
+            <p>Earn <strong>4,000 additional points</strong> per repeated playthrough for extra tech + a <strong>damage bonus in the next monthly event</strong>.</p>
+          </div>
+          <div class="rule-box replay-box">
+            <div class="rule-pts">PHASE REPLAY</div>
+            <p>Missed a part earlier in the campaign? <strong>Replay the current Phase</strong> to earn any missed unit parts!</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== LOCKED BOTTOM 4-CORNER CLOCK & STATUS BAR ==================== -->
+    <div class="bottom-clock-bar-m1 scanline-shimmer">
+      <span class="corner-block-4 corner-bottom-left">
+        <span class="clock-lbl" id="bottomClockLabel">PHASE 4 STARTS:</span>
+        <span class="dyn-clock-readout" id="liveEventCountdown">--d --h --m --s</span>
+      </span>
+      <span class="bar-solid-label" id="bottomCenterBanner">DEC 2026 • DRIFTING DRAGON CH.2</span>
+      <span class="corner-block-4 corner-bottom-right" id="bottomRightCorner">
+        <span class="live-beacon-dot" id="bottomBeaconDot"></span>
+        <span id="bottomStatusText">STATUS: CHAPTER 2 SCHEDULED</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Artwork Inspection -->
+  <div class="img-lightbox-backdrop" id="briefLightbox" onclick="closeBriefLightbox()">
+    <img id="briefLightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    /* ==================== BAKED MASTER_DB UNIT RECORDS + LIVE GOOGLE SHEET SYNC ==================== */
+    var UNIT_INTEL_DB = {
+      "THE KOMODO": {
+        UNIT_NAME: "THE KOMODO",
+        CLASSIFICATION: "UNIQUE UNIT",
+        RELEASE_DATE: "Nov 2026 – Jan 2027",
+        UNIT_SUBTITLE: "Shadow Ops: Drifting Dragon • Up to x3 Parts in Ch.2",
+        UNIT_IMAGE_URL: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/c2105d49-52c4-435f-a580-c5d3d18124f2",
+        CONTAIN_ART: false,
+        UNIT_QUOTE: "An accidental electrical shock triggered a memory to return to Mikey: an old pet project for a hover tank. Kodiak and Rosie were sent into an old Survivors outpost to recover the prototypes, and they discovered even more than Mikey remembered. Various turret options lay strewn across the floor, and the hover craft was equipped with variable power flow technology. An engineer's indecisiveness is a blessing in disguise: a fully customizable battle tank that doesn't trigger mines.",
+        STAT_GENERATION: "Arc 3",
+        STAT_FACTION: "Shadow Ops Unique",
+        STAT_TYPE: "Hover Battle Tank",
+        STAT_TARGETS: "Customizable Turret Options",
+        STAT_HP_RANGE_1: "Stats Releasing",
+        STAT_DPS_RANGE_1: "Stats Releasing",
+        STAT_SPEED: "Hover (No Mines)",
+        STAT_RANGE: "Variable Power Flow",
+        HOVER_NOTE: "Customizable hover battle tank that doesn't trigger mines! Earn up to x3 Komodo Parts in Chapter 2 (Phases 4–6). Replay the active Phase to recover missed parts.",
+        TALENT_LVL_1: "Initial Playthrough: Earn 8,000 Shadow Ops Points attacking Onyx bases to claim Phase progression rewards and Komodo unit parts (up to x3 in Ch.2).",
+        TALENT_LVL_5: "Repeat Playthroughs: Earn +4,000 additional Shadow Ops Points per repeat run for extra Coalheart tech and a next-monthly-event damage bonus.",
+        TALENT_LVL_10: "Phase Replay Catch-Up: Replay the currently active Phase at any time during the campaign to recover missed Komodo parts."
+      },
+      "COALHEART": {
+        UNIT_NAME: "COALHEART",
+        CLASSIFICATION: "SOLDIER",
+        RELEASE_DATE: "Dec 2026",
+        UNIT_SUBTITLE: "Rangers Heavy Infantry • 4 Chapter 2 Shadow Ops Techs",
+        UNIT_IMAGE_URL: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/b57ad331-6584-4a55-a23f-e2552fa729aa",
+        FALLBACK_IMAGE_URL: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/35764b77-d74e-4523-a3c1-082f65331324",
+        UNIT_QUOTE: "Frontline Rangers flamethrower infantry advancing under heavy armor to scorch light targets and deploy AD-3 Low Wire Entanglement grenades.",
+        STAT_GENERATION: "Arc 3",
+        STAT_FACTION: "Rangers",
+        STAT_TYPE: "Infantry",
+        STAT_ARMOR_TYPE: "Heavy",
+        STAT_WEAPON_TYPE: "Flamethrowers",
+        STAT_TARGETS: "Ground",
+        STAT_DAMAGE_TYPE: "Area",
+        STAT_SIZE: "350",
+        STAT_BUILDING: "Academy / 50",
+        STAT_HP_RANGE_1: "322,400",
+        STAT_HP_RANGE_MAX: "520,000",
+        STAT_DPS_RANGE_1: "6,713",
+        STAT_DPS_RANGE_MAX: "10,070",
+        STAT_SPEED: "3",
+        STAT_RANGE: "550 (600 @ Lvl 5)",
+        HOVER_NOTE: "Rangers Heavy Flamethrower Infantry. 4 earnable Chapter 2 Techs (Lv 1–5): Flash Frozen Steel, Extra Padding, Prototype Thermate & Napalm Nebulizers.",
+        TALENT_LVL_1: "Frontline Unit: Continues advancing toward target until 500 Range away; can shoot while advancing within firing range. +50% Damage vs Light armor.",
+        TALENT_LVL_5: "+50 Range.",
+        TALENT_LVL_10: "AD-3 Grenade: Throws a grenade that detonates into a small patch of temporary Low Wire Entanglement, slowing enemies.",
+        TALENT_LVL_15: "Shots ignore 25% of Flat Damage Reduction.",
+        TALENT_LVL_20: "Gains stacks of Blue Flame when firing; at threshold, gains Blue Flame projectiles dealing +25% Damage.",
+        WORKSHOPS: [
+          { title: "Flash Frozen Steel (Lv 1–5) [Hearth • Defense]", desc: "-20/25/30/35/40% Damage Taken from Vehicles • +100/200/300/400/500 Flat Damage Reduction (30s @ 75% HP)." },
+          { title: "Extra Padding (Lv 1–5) [Hearth • Defense]", desc: "-20/25/30/35/40% Damage Taken from Infantry • +100/200/300/400/500 Flat Damage Reduction (30s @ 75% HP)." },
+          { title: "Prototype Thermate (Lv 1–5) [Burn • Offense]", desc: "+30/40/50/60/70% Increased Damage to Vehicles." },
+          { title: "Napalm Nebulizers (Lv 1–5) [Burn • Offense]", desc: "+30/40/50/60/70% Increased Damage to Infantry." }
+        ]
+      },
+      "ONYX": {
+        UNIT_NAME: "ONYX",
+        CLASSIFICATION: "ADVERSARY AI",
+        RELEASE_DATE: "Shadow Ops: Drifting Dragon",
+        UNIT_SUBTITLE: "Rogue AI Adversary • Counterpart: Rubi",
+        UNIT_IMAGE_URL: "./assets/images/UNITS/ONYX.jpg",
+        FALLBACK_IMAGE_URL: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005",
+        UNIT_QUOTE: "“Centuries have passed since Onyx was involved in anything good. Once, she was part of a larger AI designed to save the world from utter obliteration, now she is hell bent on global domination. Separated from her counterpart, Rubi, they’ve had various forms of interactions, never quite amalgamating into the grand savior of humanity once promised.”",
+        STAT_GENERATION: "Arc 3",
+        STAT_FACTION: "Onyx Collective",
+        STAT_TYPE: "Rogue AI Commander",
+        STAT_TARGETS: "Global Domination",
+        STAT_HP_RANGE_1: "Shadow Ops Bases",
+        STAT_DPS_RANGE_1: "Hive & Drone Network",
+        STAT_SPEED: "Networked",
+        STAT_RANGE: "Sector-Wide",
+        HOVER_NOTE: "Counterpart: Rubi. Attack Onyx's Shadow Ops bases (8,000 pts initial / +4,000 pts repeat) across Chapters 1–3.",
+        TALENT_LVL_1: "Initial Campaign Target: Defeat Onyx Shadow Ops bases to earn 8,000 Shadow Ops Points and unlock Chapter 1 progression rewards.",
+        TALENT_LVL_5: "Repeat Assault Bonus: Every +4,000 additional points against Onyx bases awards extra tech plus a damage bonus in the next monthly event.",
+        WARPAINTS: [
+          { name: "Onyx", url: "./assets/images/UNITS/ONYX.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" },
+          { name: "Hive Command", url: "./assets/images/UNITS/ONYX HIVE COMMAND.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" },
+          { name: "Grand Citadel", url: "./assets/images/UNITS/ONYX GRAND CITADEL.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" },
+          { name: "Fortress Node", url: "./assets/images/UNITS/ONYX FORTRESS NODE.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" },
+          { name: "Vespid", url: "./assets/images/UNITS/ONYX VESPID.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" },
+          { name: "Forager", url: "./assets/images/UNITS/ONYX FORAGER.jpg", fallback: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/93923d83-fda8-41c1-b3f6-4f96ef11a005" }
+        ]
+      },
+      "BARON ANANSI": {
+        UNIT_NAME: "BARON ANANSI",
+        CLASSIFICATION: "UNIQUE",
+        RELEASE_DATE: "Oct / Nov 2026",
+        UNIT_SUBTITLE: "Operation Blue Baron • Chapter 1 Repair Logistic (Limit: 3)",
+        UNIT_IMAGE_URL: "./assets/images/UNITS/Baron Anansi.jpg",
+        FALLBACK_IMAGE_URL: "https://lh3.googleusercontent.com/d/1IeiWIeOPklUtnxQYOSO5cT7C5Cm5lbEr",
+        UNIT_QUOTE: "Once a child soldier freed by Mutoto, Baron Anansi left the Eastern Horde when things refused to change. An adept technologist, Baron Anansi now aims to free drones from the control of AIs like Onyx.",
+        STAT_GENERATION: "Arc 3",
+        STAT_FACTION: "Factionless",
+        STAT_TYPE: "Infantry",
+        STAT_ARMOR_TYPE: "Medium",
+        STAT_WEAPON_TYPE: "Quad-Arm Blasters",
+        STAT_TARGETS: "Ground / Air",
+        STAT_DAMAGE_TYPE: "Sustain",
+        STAT_SIZE: "500",
+        STAT_BUILDING: "Academy (Lvl 30)",
+        STAT_HP_RANGE: "Gatherer: 100,000 • Vespid: 80,000",
+        STAT_HP_RANGE_1: "437,500",
+        STAT_HP_RANGE_MAX: "550,000",
+        STAT_DPS_RANGE: "Gatherer: 5,769 • Vespid: 4,000",
+        STAT_DPS_RANGE_1: "6,000 (24,000 x4 Arms)",
+        STAT_DPS_RANGE_10: "6,584 (26,336 x4 Arms)",
+        STAT_SPEED: "3",
+        STAT_RANGE: "600",
+        HOVER_NOTE: "Tech Bubble halves Turret damage within 400 range. Deploys Gatherer & Vespid Drones. Chapter 1 awards Repair Logistic (Limit: 3).",
+        TALENT: "Drone Bay Specs — Gatherer Drone: 100,000 HP / 5,769 DPS • Vespid Drone: 80,000 HP / 4,000 DPS.",
+        TALENT_LVL_1: "Hot Swap Ports: Starts with 2 free drone tech slots; gains a new slot each Grade (Elite, Omega).\nDoc Arack: Fires 3 additional weapons with variance angles to strike multiple front-arc targets.\nTech Bubble: Turrets within 400 Range have their Damage halved.",
+        TALENT_LVL_10: "Unlocks an additional Drone Tech Slot.",
+        WARPAINTS: [
+          { name: "Base Unit", url: "./assets/images/UNITS/Baron Anansi.jpg", fallback: "https://lh3.googleusercontent.com/d/1IeiWIeOPklUtnxQYOSO5cT7C5Cm5lbEr" },
+          { name: "Onyx Hostile", url: "./assets/images/UNITS/Baron Anansi Onxy Hostile.jpg", fallback: "https://lh3.googleusercontent.com/d/1IeiWIeOPklUtnxQYOSO5cT7C5Cm5lbEr" }
+        ]
+      },
+      "ARGUS": {
+        UNIT_NAME: "ARGUS",
+        CLASSIFICATION: "SOLDIER",
+        RELEASE_DATE: "Nov 2026",
+        UNIT_SUBTITLE: "Equinox Reconnaissance Aircraft • 4 Techs in Chapter 1",
+        UNIT_IMAGE_URL: "./assets/images/UNITS/ARGUS.jpg",
+        FALLBACK_IMAGE_URL: "https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM",
+        UNIT_QUOTE: "The Argus is a lightly armored Equinox reconnaissance aircraft that exposes hidden mines and features an adaptable chassis, allowing for specialized offensive and defensive modifications.",
+        STAT_GENERATION: "Arc 3",
+        STAT_FACTION: "Equinox",
+        STAT_TYPE: "Air",
+        STAT_ARMOR_TYPE: "Light",
+        STAT_WEAPON_TYPE: "Dual Laser Blasters",
+        STAT_TARGETS: "Ground / Air",
+        STAT_DAMAGE_TYPE: "Sustain",
+        STAT_SIZE: "325",
+        STAT_BUILDING: "Aircraft Hangar (Lvl 50)",
+        STAT_HP_RANGE_1: "278,070",
+        STAT_HP_RANGE_MAX: "448,500",
+        STAT_DPS_RANGE_1: "3,474",
+        STAT_DPS_RANGE_MAX: "5,621",
+        STAT_SPEED: "4",
+        STAT_RANGE: "700",
+        HOVER_NOTE: "Detects Minefields (500→800 rng), applies Flux, gains Stealth @ Lv10 & 50% Turret Dodge @ Lv20. 4 Lv1–5 Techs earnable in Ch.1.",
+        TALENT_LVL_1: "Detects (but cannot fire at) Minefields within 500 range.",
+        TALENT_LVL_5: "Shots apply Flux.",
+        TALENT_LVL_10: "Unit gains Stealth. Recloaks after not firing for 5 seconds.",
+        TALENT_LVL_15: "Minefield detection range is increased to 800.",
+        TALENT_LVL_20: "Gains a 50% chance to dodge turret projectiles.",
+        WORKSHOPS: [
+          { title: "Vector Evasion Thrusters (Lv 1–5) [Ablative Matrix]", desc: "-20/25/30/35/40% Damage Taken from Air • +100/200/300/400/500 Flat Damage Reduction for 30s below 75% HP." },
+          { title: "Ballistic Underbelly (Lv 1–5) [Ablative Matrix]", desc: "-20/25/30/35/40% Damage Taken from Infantry • +100/200/300/400/500 Flat Damage Reduction for 30s below 75% HP." },
+          { title: "A2A Plasma Pods (Lv 1–5) [Particle Munitions]", desc: "+30/40/50/60/70% Damage Dealt to Air." },
+          { title: "Rotary Pulse Cannons (Lv 1–5) [Particle Munitions]", desc: "+30/40/50/60/70% Damage Dealt to Infantry." },
+          { title: "Resonance Charges (Lv 1–5) [Disruption Tech]", desc: "+30/40/50/60/70% Damage Dealt to Buildings (@MAX: Adds Busted Status)." },
+          { title: "Signal Scrambler (Lv 1–5) [Disruption Tech]", desc: "-20/25/30/35/40% Damage Taken from Turrets (@MAX: Immunity to Turbulence)." }
+        ],
+        WARPAINTS: [
+          { name: "Base Unit", url: "./assets/images/UNITS/ARGUS.jpg", fallback: "https://lh3.googleusercontent.com/d/1x_GwFy81wVDJVHB_1sHS2S5LW8jnM1IM" },
+          { name: "Black Biohazard", url: "./assets/images/UNITS/ARGUS BLACK BIOHAZARD.jpg", fallback: "https://lh3.googleusercontent.com/d/1_QpPeq-tdY-nqLSmAUoUvwrrPZT4vSAx" },
+          { name: "White Biohazard", url: "./assets/images/UNITS/ARGUS WHITE BIOHAZARD.jpg", fallback: "https://lh3.googleusercontent.com/d/1_PB4KwAO0LLir2IDVGUXMn2i8lW0pckw" },
+          { name: "Green Biohazard", url: "./assets/images/UNITS/ARGUS GREEN BIOHAZARD.jpg", fallback: "https://lh3.googleusercontent.com/d/1eE4EQ2BrexE735aFa-ZkUQs816fXycpO" },
+          { name: "Blue Biohazard", url: "./assets/images/UNITS/ARGUS BLUE BIOHAZARD.jpg", fallback: "https://lh3.googleusercontent.com/d/1d56Jod4o9L8Tjy1rJFXFi5tFfYpa3Mrf" }
+        ]
+      }
+    };
+
+    function escHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* Optional Background Sync from Live MASTER_DB Google Sheet (Auto-Enriches KOMODO When Published) */
+    (function syncLiveMasterDbCsv() {
+      var csvUrl = "https://docs.google.com/spreadsheets/d/1ail2vRREC7hxW_k8RwzJH0I60PLaZf0ddxjQkQkqAfc/export?format=csv&gid=444355456";
+      fetch(csvUrl).then(function(r) { return r.ok ? r.text() : ""; }).then(function(csv) {
+        if (!csv) return;
+        var rows = [];
+        var cur = [], field = "", inQ = false;
+        for (var i = 0; i < csv.length; i++) {
+          var ch = csv[i], nx = csv[i + 1];
+          if (inQ) {
+            if (ch === '"' && nx === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQ = false; }
+            else { field += ch; }
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ',') { cur.push(field); field = ""; }
+            else if (ch === '\n' || (ch === '\r' && nx === '\n')) {
+              if (ch === '\r') i++;
+              cur.push(field); rows.push(cur); cur = []; field = "";
+            } else { field += ch; }
+          }
+        }
+        if (field || cur.length) { cur.push(field); rows.push(cur); }
+        if (rows.length < 2) return;
+        var headers = rows[0].map(function(h) { return String(h || "").trim().toUpperCase(); });
+        for (var r = 1; r < rows.length; r++) {
+          var rec = {};
+          headers.forEach(function(k, idx) {
+            if (k && rows[r][idx]) rec[k] = String(rows[r][idx]).trim();
+          });
+          var uName = (rec.UNIT_NAME || "").toUpperCase();
+          if (uName === "KOMODO" || uName === "THE KOMODO" || uName === "KAMODO") {
+            var target = UNIT_INTEL_DB["THE KOMODO"];
+            Object.keys(rec).forEach(function(k) {
+              if (rec[k] && k !== "UNIT_IMAGE_URL" && k !== "UNIT_NAME") target[k] = rec[k];
+            });
+          }
+        }
+      }).catch(function() {});
+    })();
+
+    /* ==================== FLOATING HOVER OVERLAY LOGIC ==================== */
+    function showUnitHoverOverlay(e, unitKey) {
+      var card = document.getElementById("wtrUnitHoverCard");
+      var u = UNIT_INTEL_DB[unitKey];
+      if (!card || !u) return;
+
+      var hpDisp = u.STAT_HP_RANGE_MAX ? (u.STAT_HP_RANGE_1 + " → " + u.STAT_HP_RANGE_MAX) : (u.STAT_HP_RANGE_1 || "—");
+      var dpsDisp = (u.STAT_DPS_RANGE_MAX || u.STAT_DPS_RANGE_10)
+        ? ((u.STAT_DPS_RANGE_1 || "").split(" ")[0] + " → " + ((u.STAT_DPS_RANGE_MAX || u.STAT_DPS_RANGE_10) || "").split(" ")[0])
+        : (u.STAT_DPS_RANGE_1 || "—");
+
+      card.innerHTML =
+        '<div class="ufhc-top">' +
+          '<div>' +
+            '<div class="ufhc-name">' + escHtml(u.UNIT_NAME) + '</div>' +
+            '<div class="ufhc-sub">' + escHtml((u.STAT_FACTION || "Shadow Ops") + " • " + (u.STAT_TYPE || "Unit")) + '</div>' +
+          '</div>' +
+          '<span class="ufhc-badge">' + escHtml(u.CLASSIFICATION || "UNIT") + '</span>' +
+        '</div>' +
+        '<div class="ufhc-stats-grid">' +
+          '<div class="ufhc-stat-box"><span class="ufhc-stat-k">HP</span><span class="ufhc-stat-v">' + escHtml(hpDisp) + '</span></div>' +
+          '<div class="ufhc-stat-box"><span class="ufhc-stat-k">DPS</span><span class="ufhc-stat-v">' + escHtml(dpsDisp) + '</span></div>' +
+          '<div class="ufhc-stat-box"><span class="ufhc-stat-k">Range</span><span class="ufhc-stat-v">' + escHtml(u.STAT_RANGE || "—") + '</span></div>' +
+          '<div class="ufhc-stat-box"><span class="ufhc-stat-k">Speed</span><span class="ufhc-stat-v">' + escHtml(u.STAT_SPEED || "—") + '</span></div>' +
+        '</div>' +
+        '<div class="ufhc-talent-note">' + escHtml(u.HOVER_NOTE || u.UNIT_QUOTE || "") + '</div>' +
+        '<div class="ufhc-footer">🖱️ Click Portrait to Open Full Asset Brief</div>';
+
+      card.classList.add("show");
+      moveUnitHoverOverlay(e);
+    }
+
+    function moveUnitHoverOverlay(e) {
+      var card = document.getElementById("wtrUnitHoverCard");
+      if (!card || !card.classList.contains("show")) return;
+      var pad = 16;
+      var w = card.offsetWidth || 340;
+      var h = card.offsetHeight || 220;
+      var x = e.clientX + pad;
+      var y = e.clientY + pad;
+      if (x + w + 12 > window.innerWidth) x = Math.max(10, e.clientX - w - pad);
+      if (y + h + 12 > window.innerHeight) y = Math.max(10, window.innerHeight - h - 12);
+      card.style.left = x + "px";
+      card.style.top  = y + "px";
+    }
+
+    function hideUnitHoverOverlay() {
+      var card = document.getElementById("wtrUnitHoverCard");
+      if (card) card.classList.remove("show");
+    }
+
+    /* ==================== CLICK: IN-PAGE FULL ASSET BRIEF MODAL ==================== */
+    function switchModalWarpaint(imgSrc, fallbackSrc) {
+      var el = document.getElementById("modalMainUnitImg");
+      if (!el) return;
+      el.onerror = fallbackSrc ? function() { this.onerror = null; this.src = fallbackSrc; } : null;
+      el.src = imgSrc;
+    }
+
+    function openFullUnitBrief(unitKey) {
+      hideUnitHoverOverlay();
+      var modal   = document.getElementById("wtrUnitBriefModal");
+      var titleEl = document.getElementById("unitModalTitle");
+      var bodyEl  = document.getElementById("unitModalBody");
+      var galLink = document.getElementById("unitModalGalleryLink");
+      var u       = UNIT_INTEL_DB[unitKey];
+      if (!modal || !bodyEl || !u) return;
+
+      var handoffName = unitKey === "THE KOMODO" ? "KOMODO" : unitKey;
+      try { localStorage.setItem("wtr_target_unit_handoff", handoffName); } catch (err) {}
+      if (galLink) {
+        galLink.href = "./asset-briefs.html?unit=" + encodeURIComponent(handoffName) + "#unit=" + encodeURIComponent(handoffName);
+      }
+
+      titleEl.textContent = "🖥️ FULL ASSET BRIEF // " + u.UNIT_NAME;
+
+      var statPairs = [
+        ["Classification", u.CLASSIFICATION],
+        ["Generation", u.STAT_GENERATION],
+        ["Faction", u.STAT_FACTION],
+        ["Unit Type", u.STAT_TYPE],
+        ["Armor Type", u.STAT_ARMOR_TYPE],
+        ["Weapon Type", u.STAT_WEAPON_TYPE],
+        ["Targets", u.STAT_TARGETS],
+        ["Damage Type", u.STAT_DAMAGE_TYPE],
+        ["Unit Size", u.STAT_SIZE],
+        ["Building Req.", u.STAT_BUILDING],
+        ["HP (Level 1)", u.STAT_HP_RANGE_1],
+        ["HP (Max)", u.STAT_HP_RANGE_MAX],
+        ["Aux / Drone HP", u.STAT_HP_RANGE],
+        ["DPS (Level 1)", u.STAT_DPS_RANGE_1],
+        ["DPS (Max / Lv10)", u.STAT_DPS_RANGE_MAX || u.STAT_DPS_RANGE_10],
+        ["Aux / Drone DPS", u.STAT_DPS_RANGE],
+        ["Max Speed", u.STAT_SPEED],
+        ["Attack Range", u.STAT_RANGE]
+      ];
+
+      var statsRows = "";
+      statPairs.forEach(function(pair) {
+        if (pair[1]) {
+          statsRows += '<tr><td class="overlay-stats-lbl">' + escHtml(pair[0]) + '</td><td class="overlay-stats-val">' + escHtml(pair[1]) + '</td></tr>';
+        }
+      });
+
+      var talentsHtml = "";
+      if (u.TALENT) {
+        talentsHtml += '<div style="margin-bottom:10px; padding:8px 10px; background:rgba(56,189,248,0.1); border-left:3px solid var(--text-cyan); font-size:12.5px; color:#e0f2fe;">' + escHtml(u.TALENT) + '</div>';
+      }
+      [1, 5, 10, 15, 20, 25, 30, 35, 40].forEach(function(lvl) {
+        var t = u["TALENT_LVL_" + lvl];
+        if (t) {
+          var lines = escHtml(t).replace(/\n/g, "<br>");
+          talentsHtml +=
+            '<div style="margin-bottom:11px;">' +
+              '<div style="color:var(--accent-green); font-weight:900; font-size:12.5px; font-family:monospace;">LEVEL ' + lvl + '</div>' +
+              '<div style="padding-left:10px; border-left:2px solid #293866; font-size:12.5px; color:#e2e8f0; line-height:1.45;">' + lines + '</div>' +
+            '</div>';
+        }
+      });
+
+      var workshopHtml = "";
+      if (u.WORKSHOPS && u.WORKSHOPS.length) {
+        workshopHtml = '<div style="margin-top:14px; font-family:\'Arial Black\',sans-serif; color:var(--text-gold); border-bottom:1px solid #26335b; padding-bottom:5px; margin-bottom:8px; font-size:12.5px;">WORKSHOP &amp; CAMPAIGN TECHS</div>';
+        u.WORKSHOPS.forEach(function(ws) {
+          workshopHtml +=
+            '<div style="margin-bottom:8px; padding-left:9px; border-left:2px solid rgba(255,213,79,0.5); font-size:12.5px; color:#dbe2ea;">' +
+              '<strong style="color:#fde047;">' + escHtml(ws.title) + ':</strong> ' + escHtml(ws.desc) +
+            '</div>';
+        });
+      }
+
+      var warpaintHtml = "";
+      if (u.WARPAINTS && u.WARPAINTS.length > 1) {
+        warpaintHtml = '<div style="margin-top:12px; width:100%;"><div style="font-size:10.5px; font-family:monospace; color:var(--accent-green); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px; text-align:center;">WARPAINTS (CLICK TO PREVIEW)</div><div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">';
+        u.WARPAINTS.forEach(function(wp) {
+          warpaintHtml +=
+            '<button type="button" onclick="switchModalWarpaint(\'' + escHtml(wp.url) + '\',\'' + escHtml(wp.fallback || '') + '\')" ' +
+            'style="background:#090f1c; border:1px solid #2a3968; color:#e2e8f0; border-radius:4px; padding:4px 8px; font-size:11px; font-family:monospace; font-weight:800; cursor:pointer;">' +
+              escHtml(wp.name) +
+            '</button>';
+        });
+        warpaintHtml += '</div></div>';
+      }
+
+      var fallbackAttr = u.FALLBACK_IMAGE_URL ? ' onerror="this.onerror=null;this.src=\'' + escHtml(u.FALLBACK_IMAGE_URL) + '\';"' : '';
+
+      bodyEl.innerHTML =
+        '<div class="overlay-unit-grid">' +
+          '<div style="display:flex; flex-direction:column; align-items:center;">' +
+            '<div class="overlay-poster-frame' + (u.CONTAIN_ART ? ' contain-art' : '') + '">' +
+              '<img id="modalMainUnitImg" src="' + escHtml(u.UNIT_IMAGE_URL) + '"' + fallbackAttr + ' alt="' + escHtml(u.UNIT_NAME) + '">' +
+            '</div>' +
+            '<div style="margin-top:8px; font-family:monospace; color:var(--text-gold); font-weight:900; font-size:12px; text-align:center;">' + escHtml(u.RELEASE_DATE || "ACTIVE") + '</div>' +
+            (u.UNIT_SUBTITLE ? '<div style="margin-top:3px; font-size:12px; color:#94a3b8; text-align:center;">' + escHtml(u.UNIT_SUBTITLE) + '</div>' : '') +
+            warpaintHtml +
+          '</div>' +
+          '<div>' +
+            '<div style="font-family:\'Arial Black\',sans-serif; color:#a5b4fc; border-bottom:1px solid #26335b; padding-bottom:6px; margin-bottom:10px; font-size:13px;">SPECIFICATIONS</div>' +
+            (u.UNIT_QUOTE ? '<div style="margin-bottom:11px; padding:9px 11px; background:rgba(70,82,153,0.16); border-left:3px solid var(--accent-indigo); font-style:italic; color:#e2e8f0; font-size:12.5px; line-height:1.45;">' + escHtml(u.UNIT_QUOTE) + '</div>' : '') +
+            '<table class="overlay-stats-table"><tbody>' + statsRows + '</tbody></table>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-family:\'Arial Black\',sans-serif; color:#a5b4fc; border-bottom:1px solid #26335b; padding-bottom:6px; margin-bottom:10px; font-size:13px;">TALENTS &amp; CAPABILITIES</div>' +
+            talentsHtml +
+            workshopHtml +
+          '</div>' +
+        '</div>';
+
+      modal.classList.add("open");
+    }
+
+    function closeUnitBriefModal() {
+      var modal = document.getElementById("wtrUnitBriefModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    /* ==================== LIVE CHAPTER 2 PHASE COUNTDOWN & HIGHLIGHTING (PHASES 4–6) ==================== */
+    (function() {
+      var P4_START = new Date("2026-12-11T10:00:00-08:00").getTime();
+      var P4_END   = new Date("2026-12-18T10:00:00-08:00").getTime();
+      var P5_END   = new Date("2026-12-25T10:00:00-08:00").getTime();
+      var P6_END   = new Date("2027-01-06T23:59:59-08:00").getTime();
+
+      var clockLblEl = document.getElementById("bottomClockLabel");
+      var clockValEl = document.getElementById("liveEventCountdown");
+      var centerEl   = document.getElementById("bottomCenterBanner");
+      var statusEl   = document.getElementById("bottomStatusText");
+      var beaconEl   = document.getElementById("bottomBeaconDot");
+      var ch2BadgeEl = document.getElementById("ch2StatusBadge");
+      var hdrSubEl   = document.getElementById("headerSubStatus");
+
+      var rowP4 = document.getElementById("beamRowP4");
+      var rowP5 = document.getElementById("beamRowP5");
+      var rowP6 = document.getElementById("beamRowP6");
+      var pipP4 = document.getElementById("pipP4");
+      var pipP5 = document.getElementById("pipP5");
+      var pipP6 = document.getElementById("pipP6");
+
+      function formatRemain(ms) {
+        var diff = Math.max(0, ms);
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        var mPad = m < 10 ? "0" + m : "" + m;
+        var sPad = s < 10 ? "0" + s : "" + s;
+        return d + "d " + h + "h " + mPad + "m " + sPad + "s";
+      }
+
+      function setPhaseHighlight(activeIdx) {
+        [rowP4, rowP5, rowP6].forEach(function(r, idx) {
+          if (!r) return;
+          if (idx + 1 === activeIdx) r.classList.add("is-active-phase");
+          else r.classList.remove("is-active-phase");
+        });
+        [pipP4, pipP5, pipP6].forEach(function(p, idx) {
+          if (!p) return;
+          p.style.display = (idx + 1 === activeIdx) ? "inline-block" : "none";
+        });
+      }
+
+      function tick() {
+        var now = Date.now();
+        var nowDate = new Date(now);
+        var mNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var liveMonthBanner = mNames[nowDate.getMonth()] + ' ' + nowDate.getFullYear() + ' EVENT BRIEF';
+        if (now < P4_START) {
+          if (clockLblEl) clockLblEl.textContent = "PHASE 4 STARTS:";
+          if (clockValEl) clockValEl.textContent = formatRemain(P4_START - now);
+          if (centerEl) centerEl.textContent = liveMonthBanner;
+          if (statusEl) statusEl.textContent = "STATUS: CH.2 UPCOMING";
+          if (ch2BadgeEl) { ch2BadgeEl.textContent = "● UPCOMING"; ch2BadgeEl.style.color = "#fbbf24"; }
+          setPhaseHighlight(0);
+        } else if (now < P4_END) {
+          if (clockLblEl) clockLblEl.textContent = "PHASE 4 ENDS:";
+          if (clockValEl) clockValEl.textContent = formatRemain(P4_END - now);
+          if (centerEl) centerEl.textContent = liveMonthBanner;
+          if (statusEl) statusEl.textContent = "STATUS: CHAPTER 2 LIVE";
+          if (ch2BadgeEl) { ch2BadgeEl.textContent = "● LIVE"; ch2BadgeEl.style.color = "#34d399"; }
+          if (hdrSubEl) hdrSubEl.textContent = "CHAPTER 2 ACTIVE (PHASE 4 LIVE) • FEATURED UNIT: THE KOMODO";
+          setPhaseHighlight(1);
+        } else if (now < P5_END) {
+          if (clockLblEl) clockLblEl.textContent = "PHASE 5 ENDS:";
+          if (clockValEl) clockValEl.textContent = formatRemain(P5_END - now);
+          if (centerEl) centerEl.textContent = liveMonthBanner;
+          if (statusEl) statusEl.textContent = "STATUS: CHAPTER 2 LIVE";
+          if (ch2BadgeEl) { ch2BadgeEl.textContent = "● LIVE"; ch2BadgeEl.style.color = "#34d399"; }
+          if (hdrSubEl) hdrSubEl.textContent = "CHAPTER 2 ACTIVE (PHASE 5 LIVE) • FEATURED UNIT: THE KOMODO";
+          setPhaseHighlight(2);
+        } else if (now <= P6_END) {
+          if (clockLblEl) clockLblEl.textContent = "CHAPTER 2 ENDS:";
+          if (clockValEl) clockValEl.textContent = formatRemain(P6_END - now);
+          if (centerEl) centerEl.textContent = liveMonthBanner;
+          if (statusEl) statusEl.textContent = "STATUS: CHAPTER 2 LIVE";
+          if (ch2BadgeEl) { ch2BadgeEl.textContent = "● LIVE"; ch2BadgeEl.style.color = "#34d399"; }
+          if (hdrSubEl) hdrSubEl.textContent = "CHAPTER 2 ACTIVE (PHASE 6 LIVE) • ENDS JANUARY 6, 2027";
+          setPhaseHighlight(3);
+        } else {
+          if (clockLblEl) clockLblEl.textContent = "CHAPTER 2:";
+          if (clockValEl) { clockValEl.textContent = "CONCLUDED"; clockValEl.style.color = "#94a3b8"; }
+          if (centerEl) centerEl.textContent = liveMonthBanner;
+          if (statusEl) statusEl.textContent = "CHAPTER 2 COMPLETE";
+          if (beaconEl) {
+            beaconEl.style.background = "#94a3b8";
+            beaconEl.style.boxShadow = "none";
+          }
+          if (ch2BadgeEl) {
+            ch2BadgeEl.textContent = "✓ COMPLETE";
+            ch2BadgeEl.style.color = "#a5b4fc";
+          }
+          setPhaseHighlight(0);
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    function toggleBriefArchiveMode() {
+      var card = document.getElementById("mainShadowOpsReport");
+      var icon = document.getElementById("archiveToggleIcon");
+      var txt  = document.getElementById("archiveToggleText");
+      if (!card) return;
+      var collapsed = card.classList.toggle("brief-collapsed");
+      if (icon) icon.textContent = collapsed ? "▲" : "▼";
+      if (txt)  txt.textContent  = collapsed ? "EXPAND BRIEF" : "COLLAPSE BRIEF";
+      if (!collapsed) setTimeout(syncUnitPortraitFrames, 30);
+    }
+
+    /* Ensures KAMODO, BARON ANANSI & ONYX share the EXACT same 4:5 portrait size (>= full card height), and ARGUS stays strict 4:5 */
+    function syncUnitPortraitFrames() {
+      var rewardCards = document.querySelectorAll(".reward-split-card");
+      if (rewardCards.length) {
+        if (window.innerWidth <= 480) {
+          for (var m = 0; m < rewardCards.length; m++) {
+            var mTrig = rewardCards[m].querySelector(".unit-portrait-trigger");
+            if (mTrig) { mTrig.style.width = ""; mTrig.style.height = ""; }
+            rewardCards[m].style.minHeight = "";
+          }
+        } else {
+          for (var r = 0; r < rewardCards.length; r++) {
+            var rTrig = rewardCards[r].querySelector(".unit-portrait-trigger");
+            if (rTrig) {
+              rTrig.style.width = "156px";
+              rTrig.style.height = "195px";
+            }
+            rewardCards[r].style.minHeight = "";
+          }
+          var sharedH = 195;
+          for (var pass = 0; pass < 2; pass++) {
+            var maxMetaH = 195;
+            for (var i = 0; i < rewardCards.length; i++) {
+              var meta = rewardCards[i].querySelector(".reward-meta");
+              if (meta && meta.scrollHeight > maxMetaH) {
+                maxMetaH = meta.scrollHeight;
+              }
+            }
+            sharedH = Math.ceil(maxMetaH / 5) * 5;
+            var sharedW = (sharedH * 4) / 5;
+            for (var j = 0; j < rewardCards.length; j++) {
+              var trig = rewardCards[j].querySelector(".unit-portrait-trigger");
+              if (trig) {
+                trig.style.width = sharedW + "px";
+                trig.style.height = sharedH + "px";
+              }
+              rewardCards[j].style.minHeight = sharedH + "px";
+            }
+          }
+        }
+      }
+
+      var argusSplit = document.querySelector(".argus-section-split");
+      if (argusSplit) {
+        var aTrig = argusSplit.querySelector(".unit-portrait-trigger");
+        var aCol  = argusSplit.querySelector(".argus-right-col");
+        if (aTrig && aCol) {
+          if (window.innerWidth <= 820) {
+            aTrig.style.width = "";
+            aTrig.style.height = "";
+            aCol.style.minHeight = "";
+          } else {
+            aCol.style.minHeight = "";
+            aTrig.style.width = "212px";
+            aTrig.style.height = "265px";
+            for (var ap = 0; ap < 2; ap++) {
+              var colH = Math.max(260, aCol.offsetHeight);
+              var argusH = Math.ceil(colH / 5) * 5;
+              var argusW = (argusH * 4) / 5;
+              aTrig.style.width = argusW + "px";
+              aTrig.style.height = argusH + "px";
+              aCol.style.minHeight = argusH + "px";
+            }
+          }
+        }
+      }
+    }
+
+    window.addEventListener("load", syncUnitPortraitFrames);
+    window.addEventListener("resize", syncUnitPortraitFrames);
+    syncUnitPortraitFrames();
+
+    function openBriefLightbox(src, altText) {
+      var box = document.getElementById("briefLightbox");
+      var img = document.getElementById("briefLightboxImg");
+      if (!box || !img) return;
+      img.src = src;
+      img.alt = altText || "";
+      box.classList.add("open");
+    }
+
+    function closeBriefLightbox() {
+      var box = document.getElementById("briefLightbox");
+      if (box) box.classList.remove("open");
+    }
+
+    window.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeBriefLightbox();
+        closeUnitBriefModal();
+      }
+    });
+  </script>
+<script type="application/json" id="wtrShadowOpsScheduleJson">
+{
+  "event": "Drifting Dragon",
+  "briefUrl": "https://highanxiety-labs.github.io/watchtower-data-hub/event-briefs.html?event=shadowops",
+  "phases": [
+    { "chapter": 1, "phase": 1, "key": "phase1", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P1", "startDate": "NOV 13, 2026", "endDate": "NOV 20, 2026" },
+    { "chapter": 1, "phase": 2, "key": "phase2", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P2", "startDate": "NOV 20, 2026", "endDate": "NOV 27, 2026" },
+    { "chapter": 1, "phase": 3, "key": "phase3", "month": 11, "year": 2026, "label": "Drifting Dragon: Ch.1 / P3", "startDate": "NOV 27, 2026", "endDate": "DEC 2, 2026" },
+    { "chapter": 2, "phase": 4, "key": "phase1", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P4", "startDate": "DEC 11, 2026", "endDate": "DEC 18, 2026" },
+    { "chapter": 2, "phase": 5, "key": "phase2", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P5", "startDate": "DEC 18, 2026", "endDate": "DEC 25, 2026" },
+    { "chapter": 2, "phase": 6, "key": "phase3", "month": 12, "year": 2026, "label": "Drifting Dragon: Ch.2 / P6", "startDate": "DEC 25, 2026", "endDate": "JAN 6, 2027" }
+  ]
+}
+</script>
+<style id="wtrMatchFrameTabsCss">
+  .bar-center-label,
+  .wtr-sb-center,
+  .classification-bar .bar-solid-label,
+  .bottom-clock-bar-m1 .bar-solid-label {
+    font-family: "Arial Black", Impact, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0px 2px 5px rgba(0, 0, 0, 0.85) !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+    white-space: nowrap !important;
+  }
+</style>
+<script id="wtrMatchFrameTabsJs">
+(function(){
+  function getTopTab() {
+    return document.querySelector('#topClassCenter, .classification-bar .bar-center-label, .classification-bar .bar-solid-label');
+  }
+  function getBotTab() {
+    return document.querySelector('.wtr-sb-center, .bottom-clock-bar-m1 .bar-solid-label, #bottomClassificationBar .bar-solid-label, #wtrCalBottomBar > span:nth-child(2)');
+  }
+  function measureNaturalWidth(el) {
+    if (!el || el.offsetParent === null) return 0;
+    var prevMin = el.style.minWidth;
+    el.style.setProperty('min-width', '0px', 'important');
+    var w = Math.ceil(el.getBoundingClientRect().width);
+    if (prevMin) el.style.setProperty('min-width', prevMin, 'important');
+    else el.style.removeProperty('min-width');
+    return w;
+  }
+  function syncSelfTabs(parentTopW) {
+    var topEl = getTopTab();
+    var botEl = getBotTab();
+    var tw = topEl ? measureNaturalWidth(topEl) : 0;
+    var bw = botEl ? measureNaturalWidth(botEl) : 0;
+    var maxW = Math.max(tw, bw, Number(parentTopW) || 0);
+    if (maxW > 0) {
+      if (topEl) topEl.style.setProperty('min-width', maxW + 'px', 'important');
+      if (botEl) botEl.style.setProperty('min-width', maxW + 'px', 'important');
+    }
+    if (bw > 0 && window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'wtrChildBotTabWidth', width: bw }, '*'); } catch(e) {}
+    }
+  }
+  window.addEventListener('message', function(ev) {
+    var d = ev && ev.data;
+    if (!d) return;
+    if (d.type === 'wtrParentTopTabWidth' && d.width > 0) {
+      syncSelfTabs(d.width);
+    }
+    if (d.type === 'wtrChildBotTabWidth' && d.width > 0) {
+      var topEl = getTopTab();
+      if (!topEl) return;
+      var tw = measureNaturalWidth(topEl);
+      var maxW = Math.max(tw, Math.ceil(d.width));
+      topEl.style.setProperty('min-width', maxW + 'px', 'important');
+      var fr = document.getElementById('briefFrame');
+      if (fr && fr.contentWindow) {
+        try { fr.contentWindow.postMessage({ type: 'wtrParentTopTabWidth', width: maxW }, '*'); } catch(e) {}
+      }
+    }
+  });
+  window.wtrSyncFrameTabWidths = function() { syncSelfTabs(0); };
+  window.addEventListener('DOMContentLoaded', function(){ setTimeout(window.wtrSyncFrameTabWidths, 120); });
+  window.addEventListener('load', function(){ setTimeout(window.wtrSyncFrameTabWidths, 250); });
+  window.addEventListener('resize', function(){ window.wtrSyncFrameTabWidths(); });
+})();
+</script>
+</body>
+</html>
