@@ -3001,6 +3001,34 @@
 }
 </script>
 <style id="wtrMatchFrameTabsCss">
+  .classification-bar {
+    background: #05080d !important;
+    border-bottom: 1px solid #7e22ce !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: stretch !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+  }
+  .classification-bar .corner-block-4 {
+    background: transparent !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+    padding: 6px 14px !important;
+  }
+  .classification-bar .corner-top-left {
+    justify-self: start !important;
+  }
+  .classification-bar .corner-top-right {
+    justify-self: end !important;
+  }
+  .classification-bar .bar-solid-label {
+    justify-self: center !important;
+    flex: 0 0 auto !important;
+    background: linear-gradient(180deg, #5563b0 0%, var(--primary-bar-bg) 52%, #37417d 100%) !important;
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%) !important;
+  }
   .bar-center-label,
   .wtr-sb-center,
   .classification-bar .bar-solid-label,
@@ -3015,8 +3043,8 @@
     box-sizing: border-box !important;
     min-width: 0 !important;
     width: auto !important;
-    padding-left: 34px !important;
-    padding-right: 34px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
     white-space: nowrap !important;
   }
 </style>
