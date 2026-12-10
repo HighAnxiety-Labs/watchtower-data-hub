@@ -540,6 +540,13 @@
         { icon: "🛡️", label: "ESCORT Asset Brief", url: HUB_BASE + "asset-briefs.html?unit=ESCORT" }
       ]
     },
+    "2026-dec-holdout-brief.html": {
+      icon: "🛡️", title: "DEC 2026 HOLDOUT BRIEF",
+      detail: "**Schedule:** Fri Dec 11 → Tue Dec 15 | **Store Closes:** Wed Dec 16 @ 10 AM PST",
+      extraLinks: [
+        { icon: "🧮", label: "Event Calculator", url: HUB_BASE + "event-calculator.html?mode=holdout" }
+      ]
+    },
     "2026-nov-holdout-brief.html": {
       icon: "🛡️", title: "NOV 2026 HOLDOUT BRIEF",
       detail: "**Schedule:** Fri Nov 13 → Tue Nov 17 | **Store Closes:** Wed Nov 18 @ 10 AM PST"

@@ -1904,7 +1904,7 @@
         <div class="header-top-bar">
           <div class="title-group">
             <div class="sub-tag" id="headerSubTag">Strategic Deployment Grid // WatchTower Feed</div>
-            <h1 id="headerTitle"><div class="title-row-main">War Commander November 2026</div><span class="title-row-sub">TIME LINES • CALENDAR •</span></h1>
+            <h1 id="headerTitle"><div class="title-row-main">War Commander December 2026</div><span class="title-row-sub">TIME LINES • CALENDAR •</span></h1>
           </div>
           <!-- Global Display Size & Text Scaling Gear Popover (Applies Across All Pages) -->
           <div class="wtr-view-size-pod" id="wtrMainViewSizePod" data-html2canvas-ignore="true">
@@ -2239,7 +2239,7 @@
               </div>
             </div>
             <div class="timer-card holdout card-inherited" id="carouselCardHoldout" style="display: flex; --dir-target-key: var(--dir-btn1); order: 0; opacity: 1;">
-              <button type="button" class="timer-art-square" id="clockBtnHoldout" data-url="./2026-nov-holdout-brief.html" data-clock-title="Holdout" onclick="openPopout(this.dataset.url, this.dataset.clockTitle)" title="Click artwork to open Holdout Brief" style="background: radial-gradient(circle at 50% 42%, #2d090c 0%, #070406 100%); --glow-color: var(--c-holdout);">
+              <button type="button" class="timer-art-square" id="clockBtnHoldout" data-url="./2026-dec-holdout-brief.html" data-clock-title="Holdout" onclick="openPopout(this.dataset.url, this.dataset.clockTitle)" title="Click artwork to open Holdout Brief" style="background: radial-gradient(circle at 50% 42%, #2d090c 0%, #070406 100%); --glow-color: var(--c-holdout);">
                 <img src="./assets/images/clock-holdout-nov-2026.jpg" alt="Holdout" class="fit-contain" onerror="this.onerror=null;this.src='https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png';this.className='fit-logo';">
                 <span class="timer-art-corner-cue">↗</span>
                 <span class="timer-art-hover-pill">OPEN HOLDOUT BRIEF ↗</span>
@@ -2804,7 +2804,7 @@
         { enabled: true, isSubPage: false, order: 2.5, symbol: "LIVE", title: "UNIFIED EVENT BRIEFS & ARCHIVES", url: "./event-briefs.html", embedCode: "", openInIframe: true, isPinnedUnifiedBriefs: true },
         { enabled: true, isSubPage: false, order: 3, symbol: "LIVE", title: "DEC 2026 • OPERATION: COLD FRONT", url: "./2026-dec-operation-brief.html", embedCode: "", openInIframe: true, eventCategory: "OPERATIONS" },
         { enabled: true, isSubPage: false, order: 4, symbol: "LIVE", title: "NOV–DEC 2026 • PVP SEASON 60 BRIEF", url: "./2026-pvp-season-60-brief.html", embedCode: "", openInIframe: true, eventCategory: "PVP_SEASON" },
-        { enabled: true, isSubPage: false, order: 5, symbol: "LIVE", title: "NOV 2026 • HOLDOUT BRIEF", url: "./2026-nov-holdout-brief.html", embedCode: "", openInIframe: true, eventCategory: "HOLDOUT" },
+        { enabled: true, isSubPage: false, order: 5, symbol: "LIVE", title: "DEC 2026 • HOLDOUT BRIEF", url: "./2026-dec-holdout-brief.html", embedCode: "", openInIframe: true, eventCategory: "HOLDOUT" },
         { enabled: true, isSubPage: false, order: 6, symbol: "LIVE", title: "NOV 2026 • SHADOW OPS: DRIFTING DRAGON", url: "./2026-nov-shadow-ops-brief.html", embedCode: "", openInIframe: true, eventCategory: "SHADOW_OPS" },
         { enabled: true, isSubPage: false, order: 7, symbol: "LIVE", title: "NOV 2026 • SECTOR BREACH BRIEF", url: "./2026-nov-sector-breach-brief.html", embedCode: "", openInIframe: true, eventCategory: "SECTOR_BREACH" },
         { enabled: true, isSubPage: false, order: 8, symbol: "LIVE", title: "NOV 2026 • SKIRMISH BRIEF", url: "./2026-nov-skirmish-brief.html", embedCode: "", openInIframe: true, eventCategory: "SKIRMISH" }
@@ -3968,9 +3968,18 @@
     renderAdminCategoryManager();
   }
 
+  function getCurrentCalendarMonthLabel() {
+    const now = new Date();
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    return `${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
+
   function updateHeaderTitleDisplay() {
     const selEl = document.getElementById("cfgMonthSelect");
-    const monthStr = selEl ? selEl.value : "November 2026";
+    const monthStr = (selEl && selEl.value) ? selEl.value : getCurrentCalendarMonthLabel();
     const titleEl = document.getElementById("headerTitle");
     if (!titleEl) return;
 
@@ -7922,7 +7931,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
 
   function syncClockEditsBackToVault() {
     if (!syncedCalendarVault || !syncedCalendarVault.monthsVault) return;
-    const selMonthStr = document.getElementById("cfgMonthSelect")?.value || "November 2026";
+    const selMonthStr = document.getElementById("cfgMonthSelect")?.value || getCurrentCalendarMonthLabel();
     const mParts = selMonthStr.trim().split(/\s+/);
     const parsedMonthIdx = HOME_MONTH_NAMES.findIndex(m => m.toLowerCase() === (mParts[0] || "").toLowerCase());
     const mNum = parsedMonthIdx > 0 ? parsedMonthIdx : (syncedCalendarVault.calMonth || 11);
@@ -8540,7 +8549,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
     const menuCaptionEl = doc.querySelector("#displayMenuCaption");
     const footerSourceEl = doc.querySelector("#footerIntelSourceLink");
     const headerMainRow = doc.querySelector("#headerTitle .title-row-main");
-    const monthMatch = headerMainRow ? headerMainRow.textContent.replace(/War Commander/i, "").trim() : "November 2026";
+    const monthMatch = headerMainRow ? headerMainRow.textContent.replace(/War Commander/i, "").trim() : getCurrentCalendarMonthLabel();
 
     return {
       savedAt: Date.now() + 5000,
@@ -8550,7 +8559,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       calImportUrl: footerSourceEl ? (footerSourceEl.getAttribute("data-url") || "") : "",
       menuCaption: menuCaptionEl ? menuCaptionEl.textContent.trim() : "",
       liveIntelText: liveIntelEl ? liveIntelEl.innerHTML.trim() : "",
-      monthSelect: monthMatch || "November 2026",
+      monthSelect: monthMatch || getCurrentCalendarMonthLabel(),
       eventSchedules: recoveredSchedules || eventSchedules,
       clocks: recoveredClocks,
       buttons: recoveredButtons,
@@ -8871,7 +8880,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
 
   function updateMonthConfig() {
     updateHeaderTitleDisplay();
-    const selMonthStr = document.getElementById("cfgMonthSelect")?.value || "November 2026";
+    const selMonthStr = document.getElementById("cfgMonthSelect")?.value || getCurrentCalendarMonthLabel();
     const mParts = selMonthStr.trim().split(/\s+/);
     const parsedMonthIdx = HOME_MONTH_NAMES.findIndex(m => m.toLowerCase() === (mParts[0] || "").toLowerCase());
     const yr = parseInt(mParts[1], 10) || 2026;
@@ -8910,7 +8919,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       autoEnter: document.getElementById("cfgAutoEnterToggle")?.checked ?? true,
       autoEnterDelay: document.getElementById("cfgAutoEnterDelay")?.value ?? "1.2",
       glowDelay: document.getElementById("cfgGlowDelay")?.value ?? "0.4",
-      monthSelect: document.getElementById("cfgMonthSelect")?.value ?? "November 2026",
+      monthSelect: document.getElementById("cfgMonthSelect")?.value ?? getCurrentCalendarMonthLabel(),
       eventSchedules: eventSchedules,
       clocks: [],
       buttons: [],
@@ -10191,6 +10200,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
     activeFiles: [
       "event-calendar.html",
       "2026-dec-operation-brief.html",
+      "2026-dec-holdout-brief.html",
       "2026-nov-holdout-brief.html",
       "2026-nov-shadow-ops-brief.html",
       "2026-nov-sector-breach-brief.html",
@@ -11245,7 +11255,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
     function buildLiveEventItems(now) {
       const clockSpecs = [
         { key: "nightmare", cardId: "carouselCardNightmare", titleId: "clockTitleNightmare", btnId: "clockBtnNightmare", fallback: "MAIN EVENT", brief: "2026-dec-operation-brief.html" },
-        { key: "holdout",   cardId: "carouselCardHoldout",   titleId: "clockTitleHoldout",   btnId: "clockBtnHoldout",   fallback: "HOLDOUT",    brief: "2026-nov-holdout-brief.html" },
+        { key: "holdout",   cardId: "carouselCardHoldout",   titleId: "clockTitleHoldout",   btnId: "clockBtnHoldout",   fallback: "HOLDOUT",    brief: "2026-dec-holdout-brief.html" },
         { key: "shadowops", cardId: "carouselCardShadowOps", titleId: "clockTitleShadowOps", btnId: "clockBtnShadowOps", fallback: "SHADOW OPS", brief: "2026-nov-shadow-ops-brief.html" },
         { key: "breach",    cardId: "carouselCardBreach",    titleId: "clockTitleBreach",    btnId: "clockBtnBreach",    fallback: "SECTOR BREACH", brief: "2026-nov-sector-breach-brief.html" },
         { key: "skirmish",  cardId: "carouselCardSkirmish",  titleId: "clockTitleSkirmish",  btnId: "clockBtnSkirmish",  fallback: "SKIRMISH",   brief: "2026-nov-skirmish-brief.html" },
@@ -12425,7 +12435,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
 
       if (storeCard && typeof eventSchedules === "object" && eventSchedules) {
         const evMeta = [
-          { key: "holdout",   name: "Holdout",               calcMode: "holdout",    briefUrl: "./2026-nov-holdout-brief.html" },
+          { key: "holdout",   name: "Holdout",               calcMode: "holdout",    briefUrl: "./2026-dec-holdout-brief.html" },
           { key: "breach",    name: "Sector Breach",         calcMode: "breach",     briefUrl: "./2026-nov-sector-breach-brief.html" },
           { key: "skirmish",  name: "Skirmish",              calcMode: "skirmish",   briefUrl: "./2026-nov-skirmish-brief.html" },
           { key: "nightmare", name: "Operation: Cold Front", calcMode: "operations", briefUrl: "./2026-dec-operation-brief.html" },

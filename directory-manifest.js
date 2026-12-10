@@ -5,6 +5,7 @@ window.WTR_DIRECTORY_MANIFEST = {
     "generatedMs":  1796194073051,
     "activeFiles":  [
                         "event-calendar.html",
+                        "2026-dec-holdout-brief.html",
                         "2026-dec-operation-brief.html",
                         "2026-nov-holdout-brief.html",
                         "2026-nov-sector-breach-brief.html",
@@ -65,6 +66,13 @@ window.WTR_DIRECTORY_MANIFEST = {
                               "title":  "War Commander 2026 Calendar Command Deck",
                               "modifiedAt":  "2026-12-02T16:36:34Z",
                               "modifiedMs":  1796229394716
+                          },
+                          {
+                              "file":  "2026-dec-holdout-brief.html",
+                              "path":  "./2026-dec-holdout-brief.html",
+                              "title":  "DEC 2026 HOLDOUT",
+                              "modifiedAt":  "2026-12-10T19:36:00Z",
+                              "modifiedMs":  1796931360000
                           },
                           {
                               "file":  "2026-dec-operation-brief.html",
