@@ -12,10 +12,13 @@
   var STORAGE_KEY = "wtr_global_view_mode";
   var FONT_STORAGE_KEY = "wtr_global_font_scale";
   var IMG_STORAGE_KEY = "wtr_global_img_scale";
+  var LOGO_STORAGE_KEY = "wtr_global_brand_logo";
+  var DEFAULT_BRAND_LOGO = "wtr"; // Change to "ha" to make HighAnxiety Lab permanent
 
   var VALID_MODES = ["auto", "wide", "standard", "mobile"];
   var VALID_FONTS = ["std", "lg", "xl"];
   var VALID_IMGS = ["std", "lg", "xl"];
+  var VALID_LOGOS = ["wtr", "ha"];
 
   var MODE_META = [
     { id: "auto",     short: "Auto",     full: "Auto-Detect",    icon: "⚡", tip: "Auto-fits your screen (expands on QHD/Ultrawide, standard on laptop, mobile on phone)" },
@@ -35,6 +38,43 @@
     { id: "lg",  label: "IMG+",  pct: "125%", tip: "Larger Images (+25% Vision Boost across Building & Unit Galleries)" },
     { id: "xl",  label: "IMG++", pct: "150%", tip: "Extra-Large Images (+50% Maximum Vision Accessibility Boost)" }
   ];
+
+  var LOGO_META = [
+    { id: "wtr", label: "🛡️ WTR", sub: "WatchToweR", tip: "WatchToweR Emblem (auto-flips with HA every 60s)" },
+    { id: "ha",  label: "⚡ HA",  sub: "HighAnxiety", tip: "HighAnxiety Computer Gaming Lab Emblem (auto-flips with WTR every 60s)" }
+  ];
+
+  var LOGO_FLIP_STYLES = [
+    "flip-y-right",
+    "flip-y-left",
+    "flip-x-up",
+    "flip-x-down",
+    "flip-diag",
+    "flip-spin"
+  ];
+  var lastLogoFlipStyle = "";
+  var LOGO_AUTO_FLIP_MS = 60000;
+
+  function sanitizeLogo(val) {
+    var v = String(val || "").toLowerCase().trim();
+    return VALID_LOGOS.indexOf(v) !== -1 ? v : "";
+  }
+
+  function readInitialLogo() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var qLogo = sanitizeLogo(params.get("wtrLogo"));
+      if (qLogo) {
+        try { localStorage.setItem(LOGO_STORAGE_KEY, qLogo); } catch (e) {}
+        return qLogo;
+      }
+    } catch (e) {}
+    try {
+      var saved = sanitizeLogo(localStorage.getItem(LOGO_STORAGE_KEY));
+      if (saved) return saved;
+    } catch (e) {}
+    return DEFAULT_BRAND_LOGO;
+  }
 
   function sanitizeMode(val) {
     var v = String(val || "").toLowerCase().trim();
@@ -139,10 +179,12 @@
       "  --wtr-shell-wide-raw: min(97vw, 2320px);",
       "  --wtr-shell-auto-xl-raw: min(94vw, 1840px);",
       "  --wtr-shell-std-raw: 1360px;",
+      "  --wtr-event-std-raw: 1448px;",
       "  --wtr-shell-mobile-raw: 480px;",
       "  --wtr-shell-wide: calc(var(--wtr-shell-wide-raw) / var(--wtr-font-zoom, 1));",
       "  --wtr-shell-auto-xl: calc(var(--wtr-shell-auto-xl-raw) / var(--wtr-font-zoom, 1));",
       "  --wtr-shell-std: calc(var(--wtr-shell-std-raw) / var(--wtr-font-zoom, 1));",
+      "  --wtr-event-std: calc(var(--wtr-event-std-raw) / var(--wtr-font-zoom, 1));",
       "  --wtr-shell-mobile: calc(var(--wtr-shell-mobile-raw) / var(--wtr-font-zoom, 1));",
       "}",
       "html[data-wtr-font='lg'] { --wtr-font-zoom: 1.12; }",
@@ -420,6 +462,8 @@
       "}",
       "html[data-wtr-view='wide'] .report-card,",
       "html[data-wtr-view='wide'] .brief-card,",
+      "html[data-wtr-view='wide'] .hub-shell,",
+      "html[data-wtr-view='wide'] .mode-selector-strip,",
       "html[data-wtr-view='wide'] .board-shell,",
       "html[data-wtr-view='wide'] .master-shell,",
       "html[data-wtr-view='wide'] .record-card,",
@@ -571,6 +615,251 @@
       "html[data-wtr-view='mobile'] .event-tag.beam-connect-left, html[data-wtr-view='mobile'] .event-tag.beam-connect-right { margin-left: 0 !important; margin-right: 0 !important; border-radius: 3px !important; border-left: 3px solid var(--beam-hex) !important; }",
       "html[data-wtr-view='mobile'] .beam-span-text { width: 100% !important; left: 0 !important; }",
 
+      /* Unified Brand Logo Mode (WTR & HA): Full-Size Clean Emblem, Zero Green Radar Ring/Border + 3D Random Flip Keyframes */
+      ".wtr-std-radar-logo,",
+      ".header-logo-frame,",
+      ".splash-logo-frame,",
+      ".logo-radar-wrap,",
+      ".radar-logo-wrap,",
+      ".radar-emblem-wrap,",
+      ".header-logo-link,",
+      ".logo-radar-ring,",
+      ".wtr-logo-ring {",
+      "  padding: 0 !important;",
+      "  background: transparent !important;",
+      "  border: none !important;",
+      "  box-shadow: none !important;",
+      "  animation: none !important;",
+      "  overflow: visible !important;",
+      "  perspective: 720px !important;",
+      "}",
+      ".wtr-std-radar-logo:hover,",
+      ".header-logo-frame:hover,",
+      ".logo-radar-wrap:hover,",
+      ".radar-logo-wrap:hover,",
+      ".radar-emblem-wrap:hover,",
+      ".header-logo-link:hover,",
+      ".wtr-logo-ring:hover {",
+      "  box-shadow: none !important;",
+      "}",
+      ".wtr-std-radar-logo::before,",
+      ".wtr-std-radar-logo::after,",
+      ".header-logo-frame::before,",
+      ".header-logo-frame::after,",
+      ".splash-logo-frame::before,",
+      ".splash-logo-frame::after,",
+      ".logo-radar-wrap::before,",
+      ".logo-radar-wrap::after,",
+      ".radar-logo-wrap::before,",
+      ".radar-logo-wrap::after,",
+      ".radar-emblem-wrap::before,",
+      ".radar-emblem-wrap::after,",
+      ".header-logo-link::before,",
+      ".header-logo-link::after,",
+      ".logo-radar-ring::before,",
+      ".logo-radar-ring::after,",
+      ".wtr-logo-ring::before,",
+      ".wtr-logo-ring::after {",
+      "  display: none !important;",
+      "  content: none !important;",
+      "  animation: none !important;",
+      "}",
+      "img[data-wtr-brand-logo='1'] {",
+      "  width: 100% !important;",
+      "  height: 100% !important;",
+      "  max-width: none !important;",
+      "  max-height: none !important;",
+      "  padding: 0 !important;",
+      "  margin: 0 !important;",
+      "  border: none !important;",
+      "  background: transparent !important;",
+      "  box-shadow: none !important;",
+      "  object-fit: contain !important;",
+      "  border-radius: 50% !important;",
+      "  transform: scale(1.05);",
+      "  transform-style: preserve-3d;",
+      "  will-change: transform, opacity;",
+      "}",
+      "@keyframes wtrLogoFlipYRight {",
+      "  0%     { transform: scale(1.05) rotateY(0deg); }",
+      "  49.9%  { transform: scale(0.95) rotateY(90deg); }",
+      "  50%    { transform: scale(0.95) rotateY(-90deg); }",
+      "  100%   { transform: scale(1.05) rotateY(0deg); }",
+      "}",
+      "@keyframes wtrLogoFlipYLeft {",
+      "  0%     { transform: scale(1.05) rotateY(0deg); }",
+      "  49.9%  { transform: scale(0.95) rotateY(-90deg); }",
+      "  50%    { transform: scale(0.95) rotateY(90deg); }",
+      "  100%   { transform: scale(1.05) rotateY(0deg); }",
+      "}",
+      "@keyframes wtrLogoFlipXUp {",
+      "  0%     { transform: scale(1.05) rotateX(0deg); }",
+      "  49.9%  { transform: scale(0.95) rotateX(90deg); }",
+      "  50%    { transform: scale(0.95) rotateX(-90deg); }",
+      "  100%   { transform: scale(1.05) rotateX(0deg); }",
+      "}",
+      "@keyframes wtrLogoFlipXDown {",
+      "  0%     { transform: scale(1.05) rotateX(0deg); }",
+      "  49.9%  { transform: scale(0.95) rotateX(-90deg); }",
+      "  50%    { transform: scale(0.95) rotateX(90deg); }",
+      "  100%   { transform: scale(1.05) rotateX(0deg); }",
+      "}",
+      "@keyframes wtrLogoFlipDiag {",
+      "  0%     { transform: scale(1.05) rotate3d(1, 1, 0, 0deg); }",
+      "  49.9%  { transform: scale(0.93) rotate3d(1, 1, 0, 90deg); }",
+      "  50%    { transform: scale(0.93) rotate3d(1, 1, 0, -90deg); }",
+      "  100%   { transform: scale(1.05) rotate3d(1, 1, 0, 0deg); }",
+      "}",
+      "@keyframes wtrLogoFlipSpin {",
+      "  0%     { transform: scale(1.05) rotate(0deg); opacity: 1; }",
+      "  50%    { transform: scale(0.14) rotate(180deg); opacity: 0.15; }",
+      "  100%   { transform: scale(1.05) rotate(360deg); opacity: 1; }",
+      "}",
+      "img.wtr-logo-anim-flip-y-right { animation: wtrLogoFlipYRight 860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+      "img.wtr-logo-anim-flip-y-left  { animation: wtrLogoFlipYLeft  860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+      "img.wtr-logo-anim-flip-x-up    { animation: wtrLogoFlipXUp    860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+      "img.wtr-logo-anim-flip-x-down  { animation: wtrLogoFlipXDown  860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+      "img.wtr-logo-anim-flip-diag    { animation: wtrLogoFlipDiag   860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+      "img.wtr-logo-anim-flip-spin    { animation: wtrLogoFlipSpin   860ms cubic-bezier(0.42, 0, 0.2, 1) both !important; }",
+
+      /* Unified Event Page Width Standard (1448px — matches widest Event Brief across all standalone Event pages) */
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .report-card,",
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .brief-card,",
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .calc-report-card,",
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .hub-shell,",
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .mode-selector-strip,",
+      "html:not([data-wtr-view='wide']):not([data-wtr-view='mobile']):not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) #calendarTerminalFrame {",
+      "  max-width: var(--wtr-event-std) !important;",
+      "  width: 100% !important;",
+      "}",
+      "@media (max-width: 768px) {",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .report-card,",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .brief-card,",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .calc-report-card,",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .hub-shell,",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) .mode-selector-strip,",
+      "  html:not(.wtr-brief-embed):not(.wtr-hub-embed):not(.wtr-cal-embed) #calendarTerminalFrame {",
+      "    max-width: 100% !important;",
+      "  }",
+      "}",
+
+      /* Unified Event Brief Main Title Scale & Subtitle-Below-Title Order across all Event Briefs */
+      "header.event-header .event-main-title,",
+      ".event-header .event-main-title {",
+      "  font-size: clamp(28px, 3.6vw, 44px) !important;",
+      "  line-height: 1.08 !important;",
+      "}",
+      "header.event-header .event-header-text,",
+      ".event-header .event-header-text,",
+      "header.event-header div:has(> .event-sub-tag):has(> .event-main-title),",
+      ".event-header div:has(> .event-sub-tag):has(> .event-main-title),",
+      ".hub-header .header-title-col {",
+      "  display: flex !important;",
+      "  flex-direction: column !important;",
+      "  gap: 4px;",
+      "}",
+      ".event-header .event-title-row,",
+      ".event-header .event-main-title,",
+      ".hub-header .header-main-title {",
+      "  order: 1 !important;",
+      "}",
+      ".event-header .event-campaign-sub,",
+      ".event-header .event-sub-hero {",
+      "  order: 2 !important;",
+      "}",
+      ".event-header .event-sub-tag,",
+      ".hub-header .header-kicker {",
+      "  order: 3 !important;",
+      "  margin-top: 2px !important;",
+      "  margin-bottom: 0 !important;",
+      "}",
+
+      /* Embedded Brief Full-Width & Full-Height Flush Fit (matches Shadow Ops across Holdout, Sector Breach, Main Event, Skirmish, Warpath) */
+      "html.wtr-brief-embed,",
+      "html.wtr-brief-embed body {",
+      "  padding: 0 !important;",
+      "  margin: 0 !important;",
+      "  width: 100% !important;",
+      "  max-width: 100% !important;",
+      "  overflow-x: hidden !important;",
+      "}",
+      "html.wtr-brief-embed #report-view,",
+      "html.wtr-brief-embed .report-card,",
+      "html.wtr-brief-embed .brief-card {",
+      "  width: 100% !important;",
+      "  max-width: 100% !important;",
+      "  margin: 0 !important;",
+      "  border-left: none !important;",
+      "  border-right: none !important;",
+      "  border-top: none !important;",
+      "  border-bottom: none !important;",
+      "  border-radius: 0 !important;",
+      "  max-height: none !important;",
+      "  display: flex !important;",
+      "  flex-direction: column !important;",
+      "}",
+      "html.wtr-brief-embed .report-card:not(.archive-collapsed):not(.brief-collapsed),",
+      "html.wtr-brief-embed .brief-card:not(.archive-collapsed):not(.is-collapsed) {",
+      "  min-height: 100vh !important;",
+      "}",
+      "html.wtr-brief-embed .report-card:not(.archive-collapsed):not(.brief-collapsed) .brief-scroll-viewport,",
+      "html.wtr-brief-embed .brief-card:not(.archive-collapsed):not(.is-collapsed) .brief-body {",
+      "  flex: 1 1 auto !important;",
+      "  max-height: none !important;",
+      "}",
+      "html.wtr-brief-embed .locked-top-hud,",
+      "html.wtr-brief-embed .file-tabs-rail,",
+      "html.wtr-brief-embed .so-tabs-rail,",
+      "html.wtr-brief-embed .classification-bar,",
+      "html.wtr-brief-embed .bottom-clock-bar-m1,",
+      "html.wtr-brief-embed .wtr-std-bottom-bar,",
+      "html.wtr-brief-embed .wtr-warpath-bottom-bar {",
+      "  width: 100% !important;",
+      "  max-width: 100% !important;",
+      "}",
+
+      /* Top & Bottom Center Tabs Flush-Stretch (touching top & bottom edges of frame cleanly across all briefs + Warpath) */
+      ".classification-bar,",
+      ".wtr-std-bottom-bar,",
+      ".bottom-clock-bar-m1,",
+      ".wtr-warpath-bottom-bar {",
+      "  align-items: stretch !important;",
+      "  margin: 0 !important;",
+      "  padding: 0 !important;",
+      "}",
+      ".wtr-std-bottom-bar > .wtr-sb-date,",
+      ".wtr-std-bottom-bar > .wtr-sb-home,",
+      ".bottom-clock-bar-m1 > :first-child,",
+      ".bottom-clock-bar-m1 > :last-child,",
+      ".wtr-warpath-bottom-bar > .wtr-wp-left,",
+      ".wtr-warpath-bottom-bar > .wtr-wp-right {",
+      "  display: inline-flex !important;",
+      "  align-items: center !important;",
+      "}",
+      ".classification-bar > .bar-center-label,",
+      ".classification-bar > .bar-solid-label,",
+      ".wtr-std-bottom-bar > .wtr-sb-center,",
+      ".bottom-clock-bar-m1 .bar-solid-label,",
+      ".wtr-warpath-bottom-bar > .wtr-wp-center {",
+      "  display: inline-flex !important;",
+      "  align-items: center !important;",
+      "  justify-content: center !important;",
+      "  align-self: stretch !important;",
+      "  height: 100% !important;",
+      "  margin: 0 !important;",
+      "}",
+      ".wtr-warpath-bottom-bar {",
+      "  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;",
+      "}",
+      ".wtr-warpath-bottom-bar > .wtr-wp-center {",
+      "  padding: 7px 24px !important;",
+      "  font-family: 'Arial Black', Impact, sans-serif !important;",
+      "  font-size: 12.5px !important;",
+      "  font-weight: 900 !important;",
+      "  letter-spacing: 1.2px !important;",
+      "  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0px 2px 5px rgba(0, 0, 0, 0.85) !important;",
+      "}",
+
       /* Never keep A-Size Print Sheet wider than 860px */
       "html .a-size-sheet { max-width: 860px !important; zoom: 1 !important; }",
 
@@ -589,9 +878,11 @@
   var activeMode = readInitialMode();
   var activeFont = readInitialFont();
   var activeImg = readInitialImg();
+  var activeLogo = readInitialLogo();
   document.documentElement.setAttribute("data-wtr-view", activeMode);
   document.documentElement.setAttribute("data-wtr-font", activeFont);
   document.documentElement.setAttribute("data-wtr-img", activeImg);
+  document.documentElement.setAttribute("data-wtr-logo", activeLogo);
   injectGlobalStyles();
 
   var bc = null;
@@ -604,6 +895,13 @@
           if (ev.data.mode) applyMode(ev.data.mode, { skipBroadcast: true });
           if (ev.data.font) applyFont(ev.data.font, { skipBroadcast: true });
           if (ev.data.img) applyImg(ev.data.img, { skipBroadcast: true });
+          if (ev.data.logo) {
+            if (ev.data.flipStyle) {
+              animateBrandLogoFlip(ev.data.logo, ev.data.flipStyle, { skipBroadcast: true, skipStorage: true });
+            } else {
+              applyLogo(ev.data.logo, { skipBroadcast: true });
+            }
+          }
         }
       };
     }
@@ -652,6 +950,17 @@
       iBtn.setAttribute("aria-pressed", isImgActive ? "true" : "false");
     }
 
+    var logoBtns = document.querySelectorAll("button[data-wtr-logo-btn]");
+    for (var lgIdx = 0; lgIdx < logoBtns.length; lgIdx++) {
+      var lBtn = logoBtns[lgIdx];
+      var lVal = lBtn.getAttribute("data-wtr-logo-btn");
+      var isLogoActive = (lVal === activeLogo);
+      if (lBtn.classList) {
+        lBtn.classList.toggle("active", isLogoActive);
+      }
+      lBtn.setAttribute("aria-pressed", isLogoActive ? "true" : "false");
+    }
+
     var statusBadges = document.querySelectorAll("[data-wtr-gear-status]");
     var summary = buildActiveSummaryText();
     for (var k = 0; k < statusBadges.length; k++) {
@@ -659,7 +968,7 @@
     }
   }
 
-  function pushStateToEmbeddedIframes() {
+  function pushStateToEmbeddedIframes(extraFlipStyle) {
     var iframes = document.querySelectorAll("iframe");
     for (var i = 0; i < iframes.length; i++) {
       try {
@@ -668,7 +977,9 @@
             type: "WTR_SET_VIEW_MODE",
             mode: activeMode,
             font: activeFont,
-            img: activeImg
+            img: activeImg,
+            logo: activeLogo,
+            flipStyle: extraFlipStyle || ""
           }, "*");
         }
       } catch (e) {}
@@ -806,6 +1117,18 @@
     }).join("");
   }
 
+  function buildLogoButtonsHtml() {
+    return LOGO_META.map(function (lg) {
+      var activeCls = (lg.id === activeLogo) ? "active" : "";
+      var pressed = (lg.id === activeLogo) ? "true" : "false";
+      return (
+        '<button type="button" class="wtr-font-btn ' + activeCls + '" data-wtr-logo-btn="' + lg.id + '" aria-pressed="' + pressed + '" title="' + lg.tip.replace(/"/g, "&quot;") + '" onclick="window.WTRViewMode.setLogo(\'' + lg.id + '\')">' +
+          '<span>' + lg.label + '</span><span class="pct">(' + lg.sub + ')</span>' +
+        '</button>'
+      );
+    }).join("");
+  }
+
   function buildCollapsibleGearWidgetHtml() {
     return (
       '<div class="wtr-gear-wrap" data-wtr-gear-wrap="true">' +
@@ -837,6 +1160,13 @@
                 '<span class="sub">3-STEP VISION BOOST</span>' +
               '</div>' +
               '<div class="wtr-font-scale-row">' + buildImgButtonsHtml() + '</div>' +
+            '</div>' +
+            '<div class="wtr-settings-sec">' +
+              '<div class="wtr-settings-sec-hdr">' +
+                '<span>🛡️ BRAND LOGO</span>' +
+                '<span class="sub">OR DOUBLE-CLICK LOGO 2×</span>' +
+              '</div>' +
+              '<div class="wtr-font-scale-row">' + buildLogoButtonsHtml() + '</div>' +
             '</div>' +
             '<div class="wtr-settings-foot">✓ Saves automatically • Move mouse out when done</div>' +
           '</div>' +
@@ -963,6 +1293,13 @@
       if (ev.data.mode) applyMode(ev.data.mode, { skipBroadcast: true });
       if (ev.data.font) applyFont(ev.data.font, { skipBroadcast: true });
       if (ev.data.img) applyImg(ev.data.img, { skipBroadcast: true });
+      if (ev.data.logo) {
+        if (ev.data.flipStyle) {
+          animateBrandLogoFlip(ev.data.logo, ev.data.flipStyle, { skipBroadcast: true, skipStorage: true });
+        } else {
+          applyLogo(ev.data.logo, { skipBroadcast: true });
+        }
+      }
     } else if (ev.data.type === "WTR_REQUEST_VIEW_MODE") {
       pushStateToEmbeddedIframes();
     } else if (ev.data.type === "WTR_CLOSE_VIEWPORT_RETURN_LIST") {
@@ -1143,44 +1480,303 @@
     } catch (err) {}
   }
 
-  function standardizeWtrHeaderLogos() {
+  function showBrandLogoToast(logoMode) {
     try {
-      var p = String(window.location.pathname || "").replace(/\\/g, "/").toLowerCase();
-      var inVault = p.indexOf("/vault/") !== -1;
-      var inMasters = p.indexOf("/masters/") !== -1;
-      var localSrc = inMasters
-        ? "../published/watchtower-data-hub/assets/images/wtr-logo.png"
-        : (inVault ? "../assets/images/wtr-logo.png" : "./assets/images/wtr-logo.png");
-      var cloudFallback = "https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png";
-      var sel = ".wtr-std-radar-logo > img, .header-logo-frame > img, .logo-radar-wrap > img, .radar-logo-wrap > img, .radar-emblem-wrap > img, .header-logo-link > img, .wtr-logo-ring > img";
-      var imgs = document.querySelectorAll(sel);
-      for (var i = 0; i < imgs.length; i++) {
-        var img = imgs[i];
-        var cur = img.getAttribute("src") || "";
-        if (!cur || cur.indexOf("68d9b0761a1ffb") !== -1 || cur.indexOf("wtr-logo.png") !== -1) {
-          img.onerror = function () {
-            this.onerror = null;
-            this.src = cloudFallback;
-          };
-          if (cur !== localSrc) {
-            img.src = localSrc;
+      var id = "wtrBrandLogoToast";
+      var toast = document.getElementById(id);
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = id;
+        toast.style.cssText = [
+          "position:fixed", "bottom:18px", "left:50%", "transform:translateX(-50%)",
+          "z-index:2147483647", "padding:7px 14px", "border-radius:999px",
+          "font-family:monospace", "font-size:12px", "font-weight:900",
+          "letter-spacing:0.8px", "text-transform:uppercase", "pointer-events:none",
+          "box-shadow:0 8px 24px rgba(0,0,0,0.85)", "transition:opacity 0.25s ease",
+          "white-space:nowrap"
+        ].join(";");
+        document.body.appendChild(toast);
+      }
+      if (logoMode === "ha") {
+        toast.style.background = "linear-gradient(135deg, #0c1f16 0%, #07120d 100%)";
+        toast.style.border = "1.5px solid #00e676";
+        toast.style.color = "#69f0ae";
+        toast.textContent = "⚡ BRAND LOGO: HA (HIGHANXIETY LAB)";
+      } else {
+        toast.style.background = "linear-gradient(135deg, #0d1824 0%, #070d14 100%)";
+        toast.style.border = "1.5px solid #38bdf8";
+        toast.style.color = "#7dd3fc";
+        toast.textContent = "🛡️ BRAND LOGO: WTR (WATCHTOWER)";
+      }
+      toast.style.opacity = "1";
+      clearTimeout(window._wtrLogoToastTimer);
+      window._wtrLogoToastTimer = setTimeout(function () {
+        toast.style.opacity = "0";
+      }, 1700);
+    } catch (e) {}
+  }
+
+  function resolveBrandLogoSrcs() {
+    var p = String(window.location.pathname || "").replace(/\\/g, "/").toLowerCase();
+    var inVault = p.indexOf("/vault/") !== -1;
+    var inMasters = p.indexOf("/masters/") !== -1;
+    var imgDir = inMasters
+      ? "../published/watchtower-data-hub/assets/images/"
+      : (inVault ? "../assets/images/" : "./assets/images/");
+    return {
+      wtr: imgDir + "wtr-logo.png",
+      ha: imgDir + "ha-logo.webp",
+      wtrFallback: "https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png",
+      haFallback: "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-logo.webp"
+    };
+  }
+
+  function pickRandomLogoFlipStyle() {
+    var pool = [];
+    for (var i = 0; i < LOGO_FLIP_STYLES.length; i++) {
+      if (LOGO_FLIP_STYLES[i] !== lastLogoFlipStyle) pool.push(LOGO_FLIP_STYLES[i]);
+    }
+    var chosen = pool[Math.floor(Math.random() * pool.length)] || LOGO_FLIP_STYLES[0];
+    lastLogoFlipStyle = chosen;
+    return chosen;
+  }
+
+  function clearLogoFlipAnimClasses(img) {
+    if (!img || !img.classList) return;
+    for (var i = 0; i < LOGO_FLIP_STYLES.length; i++) {
+      img.classList.remove("wtr-logo-anim-" + LOGO_FLIP_STYLES[i]);
+    }
+  }
+
+  function preloadBothBrandLogos() {
+    try {
+      var srcs = resolveBrandLogoSrcs();
+      var imgA = new Image();
+      imgA.src = srcs.wtr;
+      var imgB = new Image();
+      imgB.src = srcs.ha;
+    } catch (e) {}
+  }
+
+  function animateBrandLogoFlip(nextLogo, forcedStyle, opts) {
+    opts = opts || {};
+    var clean = sanitizeLogo(nextLogo) || (activeLogo === "ha" ? "wtr" : "ha");
+    var styleName = (forcedStyle && LOGO_FLIP_STYLES.indexOf(forcedStyle) !== -1)
+      ? forcedStyle
+      : pickRandomLogoFlipStyle();
+
+    // Broadcast immediately so embedded iframes & tabs flip in sync with the exact same animation
+    if (!opts.skipBroadcast) {
+      if (bc) {
+        try { bc.postMessage({ type: "WTR_SET_VIEW_MODE", mode: activeMode, font: activeFont, img: activeImg, logo: clean, flipStyle: styleName }); } catch (e) {}
+      }
+      var iframes = document.querySelectorAll("iframe");
+      for (var fi = 0; fi < iframes.length; fi++) {
+        try {
+          if (iframes[fi].contentWindow) {
+            iframes[fi].contentWindow.postMessage({
+              type: "WTR_SET_VIEW_MODE",
+              mode: activeMode,
+              font: activeFont,
+              img: activeImg,
+              logo: clean,
+              flipStyle: styleName
+            }, "*");
+          }
+        } catch (e) {}
+      }
+    }
+
+    var imgs = document.querySelectorAll("img[data-wtr-brand-logo='1']");
+    if (!imgs.length) {
+      applyLogo(clean, { skipBroadcast: true, skipStorage: opts.skipStorage, showToast: opts.showToast });
+      return;
+    }
+
+    for (var i = 0; i < imgs.length; i++) {
+      clearLogoFlipAnimClasses(imgs[i]);
+      void imgs[i].offsetWidth; // force reflow so animation restarts cleanly
+      imgs[i].classList.add("wtr-logo-anim-" + styleName);
+    }
+
+    clearTimeout(window._wtrLogoMidSwapTimer);
+    clearTimeout(window._wtrLogoEndSwapTimer);
+
+    window._wtrLogoMidSwapTimer = setTimeout(function () {
+      applyLogo(clean, { skipBroadcast: true, skipStorage: opts.skipStorage, showToast: opts.showToast });
+    }, 430);
+
+    window._wtrLogoEndSwapTimer = setTimeout(function () {
+      var curImgs = document.querySelectorAll("img[data-wtr-brand-logo='1']");
+      for (var j = 0; j < curImgs.length; j++) {
+        clearLogoFlipAnimClasses(curImgs[j]);
+      }
+    }, 880);
+  }
+
+  function startBrandLogoAutoFlipTimer() {
+    if (IS_EMBEDDED_FRAME) return; // Top-level window drives the 60s clock and syncs iframes
+    if (window._wtrLogoAutoFlipInterval) return;
+    window._wtrLogoAutoFlipInterval = setInterval(function () {
+      if (document.hidden) return;
+      var next = activeLogo === "ha" ? "wtr" : "ha";
+      animateBrandLogoFlip(next, null, { showToast: false });
+    }, LOGO_AUTO_FLIP_MS);
+  }
+
+  function applyLogo(nextLogo, opts) {
+    opts = opts || {};
+    var clean = sanitizeLogo(nextLogo) || DEFAULT_BRAND_LOGO;
+    activeLogo = clean;
+    document.documentElement.setAttribute("data-wtr-logo", clean);
+
+    if (!opts.skipStorage) {
+      try { localStorage.setItem(LOGO_STORAGE_KEY, clean); } catch (e) {}
+    }
+
+    standardizeWtrHeaderLogos();
+    syncControlsInDom();
+    if (!opts.skipBroadcast) {
+      pushStateToEmbeddedIframes();
+    }
+
+    if (!opts.skipBroadcast) {
+      if (bc) {
+        try { bc.postMessage({ type: "WTR_SET_VIEW_MODE", mode: activeMode, font: activeFont, img: activeImg, logo: clean }); } catch (e) {}
+      }
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "WTR_SET_VIEW_MODE", logo: clean }, "*");
+        }
+      } catch (e) {}
+    }
+
+    if (opts.showToast) {
+      showBrandLogoToast(clean);
+    }
+  }
+
+  function toggleBrandLogo(showToast) {
+    animateBrandLogoFlip(activeLogo === "ha" ? "wtr" : "ha", null, { showToast: showToast !== false });
+  }
+
+  function syncBrandLogoHeightToHeader() {
+    try {
+      var hosts = document.querySelectorAll("[data-wtr-logo-host='1']");
+      for (var i = 0; i < hosts.length; i++) {
+        var host = hosts[i];
+        if (host.classList && host.classList.contains("splash-logo-frame")) continue;
+        if (host.getAttribute && host.getAttribute("data-wtr-logo-fixed") === "1") continue;
+        var refEl = null;
+        var eventHdr = host.closest ? host.closest("header.event-header, .event-header, header.hub-header, .hub-header") : null;
+        if (eventHdr) {
+          var metaBox = eventHdr.querySelector(".event-meta-box, .header-schedule-box, .header-actions-box");
+          if (metaBox && metaBox.getBoundingClientRect().height >= 48) {
+            refEl = metaBox;
           }
         }
+        if (!refEl) refEl = host.nextElementSibling;
+        if (!refEl) continue;
+        var hRect = host.getBoundingClientRect();
+        var sRect = refEl.getBoundingClientRect();
+        if (sRect.height < 48) continue;
+        // Only match height when logo and reference block sit side-by-side (not stacked vertically)
+        if (sRect.top >= hRect.bottom - 8 || hRect.top >= sRect.bottom - 8) {
+          host.style.removeProperty("width");
+          host.style.removeProperty("height");
+          host.style.removeProperty("min-width");
+          host.style.removeProperty("min-height");
+          continue;
+        }
+        var targetPx = Math.round(Math.max(64, Math.min(220, sRect.height)));
+        host.style.setProperty("width", targetPx + "px", "important");
+        host.style.setProperty("height", targetPx + "px", "important");
+        host.style.setProperty("min-width", targetPx + "px", "important");
+        host.style.setProperty("min-height", targetPx + "px", "important");
       }
     } catch (e) {}
   }
 
+  function standardizeWtrHeaderLogos() {
+    try {
+      var srcs = resolveBrandLogoSrcs();
+      var targetSrc = (activeLogo === "ha") ? srcs.ha : srcs.wtr;
+      var targetFallback = (activeLogo === "ha") ? srcs.haFallback : srcs.wtrFallback;
+      var targetAlt = (activeLogo === "ha") ? "HighAnxiety Computer Gaming Lab Emblem" : "WatchToweR Emblem";
+      var sel = [
+        ".wtr-std-radar-logo > img",
+        ".header-logo-frame > img",
+        ".splash-logo-frame > img",
+        ".logo-radar-wrap > img",
+        ".radar-logo-wrap > img",
+        ".radar-emblem-wrap > img",
+        ".header-logo-link > img",
+        ".wtr-logo-ring > img",
+        "#displayWtrLogoImg",
+        "#splashLogoImg",
+        "img.header-logo-img"
+      ].join(", ");
+      var imgs = document.querySelectorAll(sel);
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var cur = img.getAttribute("src") || "";
+        var isBrandImg = (
+          !cur ||
+          cur.indexOf("68d9b0761a1ffb") !== -1 ||
+          cur.indexOf("wtr-logo.png") !== -1 ||
+          cur.indexOf("wtr-logo-badge.png") !== -1 ||
+          cur.indexOf("ha-logo.webp") !== -1 ||
+          img.getAttribute("data-wtr-brand-logo") === "1"
+        );
+        if (isBrandImg) {
+          img.setAttribute("data-wtr-brand-logo", "1");
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = targetFallback;
+          };
+          if (cur !== targetSrc) {
+            img.src = targetSrc;
+          }
+          img.alt = targetAlt;
+          var clickHost = img.closest ? (img.closest("a, button, .header-logo-frame, .splash-logo-frame, .wtr-std-radar-logo, .header-logo-link, .logo-radar-wrap, .radar-logo-wrap, .radar-emblem-wrap, .wtr-logo-ring") || img) : img;
+          if (clickHost && clickHost.setAttribute) {
+            clickHost.setAttribute("data-wtr-logo-host", "1");
+          }
+        }
+      }
+      syncBrandLogoHeightToHeader();
+    } catch (e) {}
+  }
+
+  window.addEventListener("storage", function (ev) {
+    if (!ev) return;
+    if (ev.key === LOGO_STORAGE_KEY && ev.newValue) {
+      applyLogo(ev.newValue, { skipStorage: true, skipBroadcast: true });
+    }
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
+      preloadBothBrandLogos();
       standardizeWtrHeaderLogos();
       mountSelectorsOnDomReady();
+      startBrandLogoAutoFlipTimer();
+      setTimeout(standardizeWtrHeaderLogos, 450);
       setTimeout(function () { recordWtrPageVisit(false); }, 350);
     });
   } else {
+    preloadBothBrandLogos();
     standardizeWtrHeaderLogos();
     mountSelectorsOnDomReady();
+    startBrandLogoAutoFlipTimer();
+    setTimeout(standardizeWtrHeaderLogos, 450);
     setTimeout(function () { recordWtrPageVisit(false); }, 350);
   }
+  window.addEventListener("load", function () {
+    standardizeWtrHeaderLogos();
+    setTimeout(syncBrandLogoHeightToHeader, 120);
+  });
+  window.addEventListener("resize", syncBrandLogoHeightToHeader);
 
   window.WTRViewMode = {
     get: function () { return activeMode; },
@@ -1189,6 +1785,10 @@
     setFont: function (font) { applyFont(font); },
     getImg: function () { return activeImg; },
     setImg: function (img) { applyImg(img); },
+    getLogo: function () { return activeLogo; },
+    setLogo: function (logo) { animateBrandLogoFlip(logo, null, { showToast: true }); },
+    toggleLogo: function () { toggleBrandLogo(true); },
+    flipLogoNow: function () { toggleBrandLogo(false); },
     syncControls: syncControlsInDom,
     toggle: function (mode, isChecked) {
       if (!isChecked && activeMode === mode) {

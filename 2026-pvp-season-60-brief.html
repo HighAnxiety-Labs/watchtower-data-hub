@@ -1065,7 +1065,7 @@
       padding: 6px 14px !important;
     }
     .report-card.archive-collapsed .bottom-clock-bar-m1 {
-      display: flex !important;
+      display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
       order: 3 !important;
       position: relative !important;
     }
@@ -1137,9 +1137,9 @@
   <style id="wtrStdBottomBarCss">
     .wtr-std-bottom-bar {
       background: #05080d !important;
-      border-top: 1px solid #be185d !important;
+      border-top: 1px solid var(--pvp-bar-color, #059669) !important;
       display: grid !important;
-      grid-template-columns: 1fr auto 1fr !important;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
       align-items: center !important;
       min-height: 36px !important;
       padding: 0 !important;
@@ -1150,7 +1150,7 @@
       text-transform: uppercase !important;
     }
     .wtr-sb-home {
-      justify-self: start !important;
+      justify-self: end !important;
       padding: 7px 14px !important;
       color: #facc15 !important;
       text-decoration: none !important;
@@ -1160,15 +1160,15 @@
     .wtr-sb-home:hover { color: #ffffff !important; }
     .wtr-sb-center {
       justify-self: center !important;
-      background: #be185d !important;
+      background: var(--pvp-bar-color, #059669) !important;
       color: #ffffff !important;
-      padding: 7px 28px !important;
+      padding: 7px 24px !important;
       clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%) !important;
       white-space: nowrap !important;
       text-align: center !important;
     }
     .wtr-sb-date {
-      justify-self: end !important;
+      justify-self: start !important;
       padding: 7px 14px !important;
       color: #e2e8f0 !important;
       white-space: nowrap !important;
@@ -1178,8 +1178,16 @@
     window.addEventListener('DOMContentLoaded', function(){
       var bar = document.querySelector('.bottom-clock-bar-m1');
       if (bar) {
+        var now = new Date();
+        var sStart = new Date('2026-11-12T10:00:00-08:00').getTime();
+        var sEnd = new Date('2026-12-31T23:59:59-08:00').getTime();
+        var isLive = now.getTime() >= sStart && now.getTime() <= sEnd;
+        var barColor = isLive ? '#059669' : '#be185d';
+        document.documentElement.style.setProperty('--pvp-bar-color', barColor);
+        var mNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var curMonthYear = mNames[now.getMonth()] + ' ' + now.getFullYear();
         bar.className = 'bottom-clock-bar-m1 wtr-std-bottom-bar';
-        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:#be185d;">■</span> CREATED: NOV 9, 2026 • UPDATED: NOV 30, 2026</span>' + '<span class="wtr-sb-center">NOV 2026 EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
+        bar.innerHTML = '<span class="wtr-sb-date"><span style="color:' + barColor + ';">■</span> CREATED: NOV 9, 2026 • UPDATED: NOV 30, 2026</span>' + '<span class="wtr-sb-center">' + curMonthYear + ' EVENT BRIEF</span>' + '<a class="wtr-sb-home" href="./index.html" target="_top">🏠 MAIN PAGE ↗</a>';
       }
     });
   </script>
@@ -1352,8 +1360,7 @@
             <img id="displayWtrLogoImg" src="./assets/images/wtr-logo.png" alt="[-WTR-] Emblem" class="header-logo-img">
           </a>
           <div class="event-header-text">
-            <div class="event-sub-tag"><span>[-WTR-] DATA HUB</span> | 
-              <a href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/" target="_blank" rel="noopener noreferrer" style="color: var(--text-cyan); text-decoration: none;">Data Source ↗</a> | 
+            <div class="event-sub-tag">              <a href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1062-pvp-season-60/" target="_blank" rel="noopener noreferrer" style="color: var(--text-cyan); text-decoration: none;">KIXEYE DATA SOURCE LINK ↗</a> | 
               <a href="javascript:void(0)" onclick="jumpToReportSection('secPlayerPayouts')" style="color: var(--text-gold); text-decoration: none;">Medals &amp; Blood Thorium Payouts ↓</a>
             </div>
             <div class="event-title-row">
@@ -1772,6 +1779,54 @@
   setInterval(updatePvp60Countdown, 1000);
 </script>
 <style id="wtrMatchFrameTabsCss">
+  .classification-bar {
+    background: #05080d !important;
+    border-bottom: 1px solid var(--primary-bar-bg, #1e7a46) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+  }
+  .classification-bar .corner-block-4 {
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    padding: 6px 14px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .classification-bar .corner-top-left {
+    justify-self: start !important;
+  }
+  .classification-bar .corner-top-right {
+    justify-self: end !important;
+  }
+  .classification-bar .bar-solid-label {
+    justify-self: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--primary-bar-bg, #1e7a46) !important;
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%) !important;
+  }
+  .wtr-std-bottom-bar,
+  .bottom-clock-bar-m1 {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  .wtr-std-bottom-bar > :first-child {
+    justify-self: start !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .wtr-std-bottom-bar > :last-child {
+    justify-self: end !important;
+    min-width: 0 !important;
+  }
   .bar-center-label,
   .wtr-sb-center,
   .classification-bar .bar-solid-label,
@@ -1786,8 +1841,8 @@
     box-sizing: border-box !important;
     min-width: 0 !important;
     width: auto !important;
-    padding-left: 34px !important;
-    padding-right: 34px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
     white-space: nowrap !important;
   }
 </style>

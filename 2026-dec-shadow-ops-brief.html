@@ -1646,7 +1646,7 @@
       padding: 6px 14px !important;
     }
     .report-card.archive-collapsed .bottom-clock-bar-m1 {
-      display: flex !important;
+      display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
       order: 3 !important;
       position: relative !important;
     }
@@ -1977,12 +1977,10 @@
         </a>
         <div class="event-header-text">
           <div class="event-sub-tag">
-            <span>[-WTR-] DATA HUB</span>
-            <span style="opacity:0.45;">|</span>
             <a class="data-source-link"
                href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1090-shadow-ops-drifting-dragons---chapter-2/"
                target="_blank"
-               rel="noopener noreferrer">Official Data Source (FAQ #1090) ↗</a>
+               rel="noopener noreferrer">KIXEYE DATA SOURCE LINK ↗</a>
           </div>
           <h1 class="event-main-title" onclick="toggleBriefArchiveMode()" title="Click to Collapse / Expand Brief">
             SHADOW OPS: DRIFTING DRAGON
@@ -3005,7 +3003,7 @@
     background: #05080d !important;
     border-bottom: 1px solid #7e22ce !important;
     display: grid !important;
-    grid-template-columns: 1fr auto 1fr !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
     align-items: stretch !important;
     min-height: 36px !important;
     padding: 0 !important;
@@ -3016,6 +3014,8 @@
     box-shadow: none !important;
     min-width: 0 !important;
     padding: 6px 14px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   .classification-bar .corner-top-left {
     justify-self: start !important;
@@ -3028,6 +3028,20 @@
     flex: 0 0 auto !important;
     background: linear-gradient(180deg, #5563b0 0%, var(--primary-bar-bg) 52%, #37417d 100%) !important;
     clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%) !important;
+  }
+  .wtr-std-bottom-bar,
+  .bottom-clock-bar-m1 {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  .wtr-std-bottom-bar > :first-child {
+    justify-self: start !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .wtr-std-bottom-bar > :last-child {
+    justify-self: end !important;
+    min-width: 0 !important;
   }
   .bar-center-label,
   .wtr-sb-center,

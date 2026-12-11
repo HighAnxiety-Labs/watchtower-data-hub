@@ -5836,12 +5836,12 @@ function formatOpBriefStackedTitleHtml(rawName) {
     if (activeCommandKey === "opBriefs") {
       gridEl.classList.add("opbriefs-lineup-grid");
       gridEl.innerHTML = `
-        <div id="wtrEmbeddedEventBriefsWrap" style="width:100%; margin-top:10px; border-radius:6px; overflow:hidden; background:#05080d;">
+        <div id="wtrEmbeddedEventBriefsWrap" style="width:100%; margin-top:10px; border-radius:6px; overflow:visible; background:transparent;">
           <iframe
             id="wtrEmbeddedEventBriefsFrame"
             src="./event-briefs.html?event=calendar&embed=1"
             title="WatchToweR Unified Event Briefs & 2026 Calendar"
-            style="width:100%; height:1180px; border:none; display:block; background:#05080d; transition:height 0.18s ease;"
+            style="width:100%; height:1180px; border:none; display:block; background:transparent; transition:height 0.18s ease;" allowtransparency="true"
             loading="eager"
             allowfullscreen
           ></iframe>

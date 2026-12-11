@@ -662,6 +662,7 @@
     color: #ffffff;
     text-shadow: 0 0 16px rgba(0, 188, 212, 0.35);
     text-align: center;
+    white-space: pre-line;
   }
   .calendar-right-month-title {
     color: var(--accent-green);
@@ -669,6 +670,7 @@
     text-align: right;
     width: 100%;
     margin-bottom: 2px;
+    white-space: pre-line;
   }
   @media (max-width: 1180px) {
     .calendar-right-month-title {
@@ -694,6 +696,20 @@
   .wtr-logo-ring:hover {
     transform: scale(1.05);
     box-shadow: 0 0 26px rgba(0, 230, 118, 0.75);
+  }
+  #calendarTerminalFrame .header-left-brand .wtr-logo-ring {
+    width: 145px !important;
+    height: 145px !important;
+    min-width: 145px !important;
+    min-height: 145px !important;
+  }
+  @media (max-width: 600px) {
+    #calendarTerminalFrame .header-left-brand .wtr-logo-ring {
+      width: 116px !important;
+      height: 116px !important;
+      min-width: 116px !important;
+      min-height: 116px !important;
+    }
   }
   .wtr-logo-img {
     width: 100%;
@@ -2441,14 +2457,12 @@
 
     <!-- Zone 1: Left Stack ("2026 CALENDAR" Above Larger 96px WTR Emblem) -->
     <div class="header-left-brand">
-      <div class="calendar-left-year-title" id="displayAnnualTopTitle" onclick="toggleCalendarArchiveCollapse()" title="Click to Collapse / Expand Calendar">EVENT CALENDAR</div>
-      <a class="wtr-logo-ring" id="wtrHomeLogoLink" href="https://highanxiety-labs.github.io/watchtower-data-hub/" target="_blank" rel="noopener noreferrer" title="Return to [-WTR-] Data Hub Home">
+      <a class="wtr-logo-ring" id="wtrHomeLogoLink" data-wtr-logo-fixed="1" href="https://highanxiety-labs.github.io/watchtower-data-hub/" target="_blank" rel="noopener noreferrer" title="Return to [-WTR-] Data Hub Home">
         <img id="displayWtrLogoImg" src="./assets/images/wtr-logo.png" alt="[-WTR-] Emblem" class="wtr-logo-img">
       </a>
+      <div class="calendar-left-year-title" id="displayAnnualTopTitle" onclick="toggleCalendarArchiveCollapse()" title="Click to Collapse / Expand Calendar">2026<br>CALENDAR</div>
       <div class="sub-tag">
-        <span id="displayHeaderPrefix" style="color:var(--accent-green);">[-WTR-] DATA HUB</span><br>
-        <span id="displaySubTag">Strategic Deployment Grid</span><br>
-        <a id="displayTopSourceLink" href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1053-november-2026-events-calendar/" target="_blank" rel="noopener noreferrer">Data Source ↗</a>
+        <a id="displayTopSourceLink" href="https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1053-november-2026-events-calendar/" target="_blank" rel="noopener noreferrer">KIXEYE DATA SOURCE LINK ↗</a>
       </div>
     </div>
 
@@ -2484,7 +2498,7 @@
 
     <!-- Zone 3: Right Edge Active Month Title ("NOVEMBER" — Same Font & Size as "2026 CALENDAR") + Stacked Controls -->
     <div class="header-right-stacked">
-      <div class="calendar-right-month-title" id="displayActiveMonthTag" onclick="toggleCalendarArchiveCollapse()" title="Active Month (Click to Collapse / Expand)">DECEMBER</div>
+      <div class="calendar-right-month-title" id="displayActiveMonthTag" onclick="toggleCalendarArchiveCollapse()" title="Active Month (Click to Collapse / Expand)">DECEMBER<br>EVENTS</div>
       <div id="displayRightStamp" class="status-stamp-box">TACTICAL OPS ACTIVE</div>
       <button type="button" class="archive-collapse-btn" id="calArchiveToggleBtn" onclick="toggleCalendarArchiveCollapse()">
         <span id="calArchiveToggleIcon">▼</span>
@@ -3217,14 +3231,14 @@
     "archiveCutoff":  "2027-01-01",
     "calYear":  2026,
     "calMonth":  12,
-    "annualTopTitle":  "EVENT CALENDAR",
+    "annualTopTitle":  "2026 CALENDAR",
     "headerPrefix":  "[-WTR-] DATA HUB",
     "subTag":  "Strategic Deployment Grid",
     "mainTitle":  "DECEMBER 2026",
     "rightStamp":  "TACTICAL OPS ACTIVE",
     "wtrLogoImg":  "./assets/images/wtr-logo.png",
     "wtrLogoHref":  "https://highanxiety-labs.github.io/watchtower-data-hub/",
-    "sourceLabel":  "Data Source ↗",
+    "sourceLabel":  "KIXEYE DATA SOURCE LINK ↗",
     "sourceUrl":  "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1053-november-2026-events-calendar/",
     "activeMonthImgUrl":  "./assets/images/calendar-dec-2026.jpg",
     "disclaimer":  "DISCLAIMER: DATES \u0026 EVENTS SUBJECT TO OPERATIONAL REVISION",
@@ -9742,7 +9756,7 @@
           linksRowHtml += `<a href="${escapeHtml(item.briefUrl)}" target="_blank" rel="noopener noreferrer" class="leg-drop-link-btn wtr-brief">🛡️ WTR Brief ↗</a>`;
         }
         if (hasSourceLink) {
-          linksRowHtml += `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="leg-drop-link-btn orig-notes">📄 Release Notes ↗</a>`;
+          linksRowHtml += `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="leg-drop-link-btn orig-notes">📄 KIXEYE DATA SOURCE LINK ↗</a>`;
         }
         linksRowHtml += `</div>`;
       }
@@ -10691,7 +10705,7 @@
   function handleMonthYearChange() {
     const y = parseInt(document.getElementById("cfgCalYear")?.value, 10) || 2026;
     calState.calYear = y;
-    calState.annualTopTitle = "EVENT CALENDAR";
+    calState.annualTopTitle = `${y} CALENDAR`;
     const topInp = document.getElementById("cfgAnnualTopTitle");
     if (topInp) topInp.value = calState.annualTopTitle;
     switchActiveCalendarMonth(calState.calMonth || 11, false);
@@ -11045,8 +11059,8 @@
     if (frame && calState.archiveCutoff) frame.setAttribute("data-archive-cutoff", calState.archiveCutoff);
 
     const mIdx = Math.min(12, Math.max(1, parseInt(calState.calMonth, 10) || 11));
-    setTxt("displayAnnualTopTitle", (calState.annualTopTitle || `${calState.calYear || 2026} CALENDAR`).trim());
-    setTxt("displayActiveMonthTag", `${MONTH_NAMES[mIdx].toUpperCase()} ${calState.calYear || 2026}`);
+    setTxt("displayAnnualTopTitle", `${calState.calYear || 2026}\nCALENDAR`);
+    setTxt("displayActiveMonthTag", `${MONTH_NAMES[mIdx].toUpperCase()}\nEVENTS`);
     setTxt("displayHeaderPrefix", calState.headerPrefix);
     setTxt("displaySubTag", calState.subTag);
     setTxt("displayRightStamp", calState.rightStamp);
@@ -11092,7 +11106,7 @@
 
     const topSrc = document.getElementById("displayTopSourceLink");
     if (topSrc) {
-      topSrc.textContent = calState.sourceLabel || "Data Source ↗";
+      topSrc.textContent = "KIXEYE DATA SOURCE LINK ↗";
       topSrc.href = calState.sourceUrl || "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/section/46-events/";
     }
 
