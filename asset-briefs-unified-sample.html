@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[-WTR-] Unified Asset &amp; Building Intel Deck — Interactive Prototype</title>
+  <link rel="icon" type="image/png" href="./assets/images/wtr-logo.png">
+  <script src="./wtr-view-mode.js?v=2.5"></script>
+  <style>
+    :root {
+      --bg-dark: #070b10;
+      --panel-bg: #0c131d;
+      --card-bg: #101926;
+      --card-border: #1e2f46;
+      --accent-green: #00e676;
+      --accent-cyan: #22d3ee;
+      --accent-gold: #facc15;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --accent-orange: #fb923c;
+      --text-main: #e6eef8;
+      --text-muted: #8ea4be;
+      --bar-color: #0369a1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(34, 211, 238, 0.10), transparent 70%),
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      font-family: "Segoe UI", Inter, -apple-system, Roboto, sans-serif;
+      padding: 14px 16px 28px;
+      min-height: 100vh;
+    }
+
+    .report-card {
+      max-width: 1448px;
+      width: 100%;
+      margin: 0 auto;
+      background: #090f18;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP & BOTTOM CLASSIFICATION BARS */
+    .classification-bar,
+    .wtr-std-bottom-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      background: #05080d;
+      min-height: 36px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+    .classification-bar { border-bottom: 1px solid var(--bar-color); }
+    .wtr-std-bottom-bar { border-top: 1px solid var(--bar-color); }
+    .bar-left { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; color: #cbd5e1; white-space: nowrap; }
+    .bar-right { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; color: var(--accent-gold); white-space: nowrap; text-decoration: none; }
+    .bar-right:hover { color: #fff; }
+    .bar-center-top,
+    .wtr-sb-center {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bar-color);
+      color: #ffffff;
+      padding: 7px 26px;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 1.2px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      white-space: nowrap;
+    }
+    .bar-center-top { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
+    .wtr-sb-center  { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
+
+    /* HEADER */
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 20px;
+      background: linear-gradient(180deg, rgba(34,211,238,0.06), rgba(0,0,0,0.25));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .deck-header-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .header-logo-link { width: 92px; height: 92px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-logo-link img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .deck-title {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(24px, 2.8vw, 36px);
+      letter-spacing: 1px;
+      color: #ffffff;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+    .deck-title .accent { color: var(--accent-cyan); }
+    .deck-subtitle {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 4px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .pill-live { background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.55); color: #4ade80; }
+    .pill-wtr  { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.55); color: #fde047; }
+    .pill-cyan { background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.50); color: #67e8f9; }
+
+    /* ARCH SUMMARY BANNER */
+    .arch-banner {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, rgba(0, 230, 118, 0.08), rgba(34, 211, 238, 0.06));
+      border-bottom: 1px solid rgba(0, 230, 118, 0.25);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .arch-banner strong { color: #ffffff; }
+
+    /* MODE TABS + MY BASE BAR */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 20px;
+      background: #070d16;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-tab {
+      background: #0e1726;
+      border: 1px solid #243750;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .mode-tab:hover { border-color: var(--accent-cyan); color: #fff; }
+    .mode-tab.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
+    }
+    .mode-tab.compare-ready { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+    .my-base-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: #0b1420;
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11.5px;
+    }
+    .my-base-bar label { color: #94a3b8; display: inline-flex; align-items: center; gap: 6px; }
+    .my-base-bar input[type="range"] { width: 92px; accent-color: var(--accent-green); cursor: pointer; }
+    .my-base-val { color: var(--accent-green); font-weight: 900; min-width: 34px; }
+
+    /* FILTER STRIP (Exact Asset Briefs Multi-Filter & Group UX) */
+    .filter-strip {
+      padding: 12px 20px;
+      background: #080e17;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-lbl {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px; font-weight: 800; color: #7e9bb5; text-transform: uppercase; margin-right: 2px;
+    }
+    .gal-pill {
+      background: #0e1724;
+      border: 1px solid #243750;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .gal-pill:hover { border-color: var(--accent-cyan); color: #fff; }
+    .gal-pill.active {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .search-input {
+      background: #0b121c;
+      border: 1px solid #2a3f5c;
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent-cyan); }
+    .group-select {
+      background: #0b121c; border: 1px solid #2a3f5c; color: #e2e8f0;
+      padding: 4px 8px; border-radius: 5px; font-family: "Courier New", monospace; font-size: 11.5px; font-weight: 700;
+    }
+
+    /* MAIN SPLIT WORKSPACE (Gallery Grid + Live Inspector Drawer) */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 460px;
+      gap: 0;
+      min-height: 640px;
+    }
+    @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+
+    .gallery-pane { padding: 16px 20px 24px; border-right: 1px solid rgba(255,255,255,0.08); }
+    .group-heading {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--accent-cyan);
+      padding: 6px 10px;
+      margin: 12px 0 10px;
+      background: rgba(34, 211, 238, 0.08);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 4px 4px 0;
+    }
+    .group-heading:first-child { margin-top: 0; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .asset-card {
+      background: linear-gradient(180deg, #121d2d 0%, #0b121c 100%);
+      border: 1px solid #1f3149;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .asset-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .asset-card.selected {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 1px var(--accent-green), 0 0 22px rgba(0, 230, 118, 0.22);
+    }
+    .card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .card-title-row { display: flex; align-items: center; gap: 10px; }
+    .card-thumb {
+      width: 54px; height: 54px; border-radius: 6px;
+      background: #060b12; border: 1px solid #243750;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; font-size: 22px;
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-name {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 15px; color: #ffffff; letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .card-meta { font-family: "Courier New", monospace; font-size: 11px; color: #94a3b8; }
+    .card-stat-mini {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+      padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06);
+      font-family: "Courier New", monospace; font-size: 11px;
+    }
+    .mini-kv { background: rgba(0,0,0,0.28); padding: 4px 6px; border-radius: 4px; display: flex; justify-content: space-between; }
+    .mini-kv span:first-child { color: #7e9bb5; }
+    .mini-kv span:last-child { color: #f1f5f9; font-weight: 800; }
+
+    .cmp-btn {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      font-family: "Courier New", monospace;
+      font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 4px; cursor: pointer;
+    }
+    .cmp-btn.picked { background: var(--accent-gold); color: #05080d; border-color: var(--accent-gold); }
+
+    /* INSPECTOR DRAWER (Right Side Live Brief) */
+    .inspector-pane { background: #0a111b; padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .insp-hero { display: flex; gap: 14px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .insp-portrait {
+      width: 92px; height: 112px; border-radius: 8px;
+      background: #050910; border: 1px solid var(--accent-cyan);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+    }
+    .insp-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .insp-name { font-family: "Arial Black", Impact, sans-serif; font-size: 22px; color: #fff; text-transform: uppercase; line-height: 1.1; }
+    .insp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .insp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-family: "Courier New", monospace; font-size: 11px; font-weight: 800; }
+    .insp-link-a { color: var(--accent-cyan); text-decoration: none; }
+    .insp-link-a:hover { text-decoration: underline; }
+    .insp-link-btn {
+      background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fde047; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 10.5px; font-weight: 800;
+    }
+
+    .insp-quote {
+      background: rgba(34, 211, 238, 0.06);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 8px 11px; border-radius: 0 6px 6px 0;
+      font-size: 12.5px; color: #cbd5e1; line-height: 1.45; font-style: italic;
+    }
+
+    /* LIVE LEVEL SLIDER BOX */
+    .level-box {
+      background: #0d1624;
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .level-box-top { display: flex; justify-content: space-between; align-items: center; font-family: "Courier New", monospace; font-size: 12px; font-weight: 900; }
+    .level-slider { width: 100%; accent-color: var(--accent-green); cursor: pointer; }
+    .level-quick-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .lv-qbtn {
+      background: #08101a; border: 1px solid #243750; color: #94a3b8;
+      padding: 2px 8px; border-radius: 4px; font-family: "Courier New", monospace; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .lv-qbtn.active, .lv-qbtn:hover { border-color: var(--accent-green); color: #fff; background: rgba(0,230,118,0.16); }
+
+    /* INSPECTOR TABS */
+    .insp-tabs { display: flex; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; }
+    .insp-tab {
+      flex: 1; background: #0d1624; border: 1px solid #22344d; color: #94a3b8;
+      padding: 6px 8px; border-radius: 5px; font-family: "Courier New", monospace; font-size: 11px; font-weight: 800;
+      cursor: pointer; text-transform: uppercase;
+    }
+    .insp-tab.active { background: rgba(0,230,118,0.16); border-color: var(--accent-green); color: #fff; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .stat-tile { background: #0c1420; border: 1px solid #1d2d44; border-radius: 6px; padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; }
+    .stat-tile .k { font-family: "Courier New", monospace; font-size: 10px; color: #7e9bb5; text-transform: uppercase; font-weight: 800; }
+    .stat-tile .v { font-family: "Courier New", monospace; font-size: 14px; color: #ffffff; font-weight: 900; }
+    .stat-tile .v .old { text-decoration: line-through; color: #64748b; font-size: 11px; margin-right: 5px; }
+    .stat-tile .v .disc { color: var(--accent-green); }
+
+    .prog-table-wrap { max-height: 220px; overflow-y: auto; border: 1px solid #1d2d44; border-radius: 6px; }
+    .prog-table { width: 100%; border-collapse: collapse; font-family: "Courier New", monospace; font-size: 11px; }
+    .prog-table th { position: sticky; top: 0; background: #070d16; color: var(--accent-cyan); padding: 6px; text-align: right; border-bottom: 1px solid #22344d; }
+    .prog-table th:first-child, .prog-table td:first-child { text-align: center; }
+    .prog-table td { padding: 5px 6px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.04); color: #cbd5e1; cursor: pointer; }
+    .prog-table tr.active-lv { background: rgba(0, 230, 118, 0.16); color: #fff; font-weight: 900; }
+
+    .talent-card, .ws-card {
+      background: #0c1420; border: 1px solid #1e2f46; border-radius: 6px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.45; color: #dbe7f4;
+    }
+    .ws-card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ws-name { font-weight: 800; color: var(--accent-gold); font-size: 12.5px; }
+    .ws-slot { font-family: "Courier New", monospace; font-size: 10px; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 1px 6px; border-radius: 3px; }
+
+    /* COMPARE MODAL */
+    .compare-panel { padding: 18px 20px 24px; display: none; flex-direction: column; gap: 14px; }
+    .compare-panel.visible { display: flex; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-col { background: #0c1420; border: 1px solid #243750; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .delta-pos { color: #4ade80; font-weight: 900; }
+    .delta-neg { color: #fb7185; font-weight: 900; }
+  </style>
+</head>
+<body>
+
+<div class="report-card">
+  <!-- TOP BAR -->
+  <div class="classification-bar">
+    <span class="bar-left"><span style="color:#00e676;">●</span> HYBRID ENGINE PROTOTYPE (LIVE GAME JSON + WTR CURATED)</span>
+    <span class="bar-center-top">UNCLASSIFIED // UNIFIED ASSET &amp; BUILDING INTEL</span>
+    <a class="bar-right" href="./asset-briefs.html">← BACK TO CURRENT ASSET BRIEFS</a>
+  </div>
+
+  <!-- HEADER -->
+  <header class="deck-header">
+    <div class="deck-header-left">
+      <a class="header-logo-link" href="./index.html" title="Return to WatchToweR Data Hub">
+        <img src="./assets/images/wtr-logo.png" alt="WatchToweR Emblem">
+      </a>
+      <div>
+        <h1 class="deck-title">UNIFIED <span class="accent">ASSET &amp; BUILDING</span> INTEL</h1>
+        <div class="deck-subtitle">
+          <span class="pill-badge pill-live">📡 LIVE GAME JSON: 524 ASSETS (704 KB GZ)</span>
+          <span class="pill-badge pill-wtr">★ WTR EDITORIAL OVERLAY MERGED</span>
+          <span class="pill-badge pill-cyan">⚡ DROP-IN PATCH UPDATES</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARCHITECTURE EXPLAINER STRIP -->
+  <div class="arch-banner">
+    <div>
+      <strong>How This Hybrid Form Works:</strong> Live stats, 20-level progression, talents, workshops &amp; costs stream from your captured game JSON (<code>assets/data/wc-master-db.json.gz</code>), while curated WTR portraits, quotes, event links &amp; Hero/Soldier pairs layer seamlessly on top.
+    </div>
+    <span class="pill-badge pill-live">REAL LIVE DATA LOADED BELOW</span>
+  </div>
+
+  <!-- MODE BAR + MY BASE DISCOUNTS -->
+  <div class="mode-bar">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabModeUnits" onclick="setDeckMode('units')">⚔️ UNITS (6 REAL SAMPLES / 505 FULL)</button>
+      <button type="button" class="mode-tab" id="tabModeBuildings" onclick="setDeckMode('buildings')">🏗️ BUILDINGS (3 SAMPLES)</button>
+      <button type="button" class="mode-tab" id="tabModeCompare" onclick="setDeckMode('compare')">⚖️ COMPARE (<span id="cmpCount">0</span>/2)</button>
+    </div>
+
+    <div class="my-base-bar" title="Simulates My Base building-level repair & production discounts from public_hub.html">
+      <strong style="color:#4ade80;">⚙️ MY BASE REDUCTION:</strong>
+      <label>
+        Repair/Prod Discount:
+        <input type="range" id="baseDiscSlider" min="0" max="50" step="5" value="25" oninput="onBaseDiscountChange(this.value)">
+        <span class="my-base-val" id="baseDiscVal">-25%</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- FILTER STRIP -->
+  <div class="filter-strip" id="filterStrip">
+    <div class="filter-row">
+      <div class="filter-group">
+        <span class="filter-lbl">Source:</span>
+        <button type="button" class="gal-pill active" data-src="ALL" onclick="setSourceFilter('ALL', this)">ALL INTEL</button>
+        <button type="button" class="gal-pill" data-src="CURATED" onclick="setSourceFilter('CURATED', this)">★ WTR BRIEF + LIVE JSON</button>
+        <button type="button" class="gal-pill" data-src="GAME_ONLY" onclick="setSourceFilter('GAME_ONLY', this)">📡 LIVE GAME DB ONLY</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-lbl">Faction:</span>
+        <button type="button" class="gal-pill active" data-fac="ALL" onclick="setFactionFilter('ALL', this)">ALL</button>
+        <button type="button" class="gal-pill" data-fac="RANGERS" onclick="setFactionFilter('RANGERS', this)">RANGERS</button>
+        <button type="button" class="gal-pill" data-fac="EQUINOX" onclick="setFactionFilter('EQUINOX', this)">EQUINOX</button>
+        <button type="button" class="gal-pill" data-fac="UNIQUE" onclick="setFactionFilter('UNIQUE', this)">UNIQUE</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-lbl">🗂️ Group:</span>
+        <select class="group-select" id="groupSelect" onchange="renderGallery()">
+          <option value="GEN">GEN ▸ BRANCH</option>
+          <option value="FACTION">FACTION ▸ GEN</option>
+          <option value="NONE">NO GROUPING</option>
+        </select>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search unit, talent, workshop..." oninput="renderGallery()">
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace" id="mainWorkspace">
+    <div class="gallery-pane" id="galleryPane"></div>
+    <aside class="inspector-pane" id="inspectorPane"></aside>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARE PANEL -->
+  <div class="compare-panel" id="comparePanel"></div>
+
+  <!-- BOTTOM BAR -->
+  <div class="wtr-std-bottom-bar">
+    <span class="bar-left"><span style="color:#0369a1;">■</span> PROTOTYPE SAMPLE • REAL LIVE GAME JSON DATA</span>
+    <span class="wtr-sb-center">UNIFIED INTEL DECK SAMPLE</span>
+    <a class="bar-right" href="./index.html">🏠 MAIN PAGE ↗</a>
+  </div>
+</div>
+
+<script>
+  // LAYER 1: Real Live Captured Game JSON (Extracted directly from public_hub.html's wc-embedded-db-gz)
+  const LIVE_GAME_UNITS = [{"slug":"coalheart-1223","name":"Coalheart","faction":"Survivors","gen":11,"cat":"Units","cls":"Units • Survivors • Gen 11 • Class 0","unitClass":0,"armor":3,"air":false,"atkAir":false,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":322400,"dmg":800,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":0,"prodT":619412},{"lvl":2,"hp":332800,"dmg":821,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":3,"hp":343200,"dmg":842,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":4,"hp":353600,"dmg":863,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":5,"hp":364000,"dmg":884,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":6,"hp":374400,"dmg":905,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":7,"hp":384800,"dmg":926,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":8,"hp":395200,"dmg":947,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":9,"hp":405600,"dmg":968,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":10,"hp":416000,"dmg":989,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":11,"hp":426400,"dmg":1011,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":12,"hp":436800,"dmg":1032,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":13,"hp":447200,"dmg":1053,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":14,"hp":457600,"dmg":1074,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":15,"hp":468000,"dmg":1095,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":16,"hp":478400,"dmg":1116,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":17,"hp":488800,"dmg":1137,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":18,"hp":499200,"dmg":1158,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":19,"hp":509600,"dmg":1179,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412},{"lvl":20,"hp":520000,"dmg":1200,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":619412}],"talents":[{"lvl":"","name":"","desc":"- Level 1 • Frontline Unit: This unit will continue to advance towards their target until they are 500 Range away. Can shoot while advancing while within firing range. • • +50% Damage while targeting unit with Light armor. • • Talent - Level 5 • +50 Range."},{"lvl":"","name":"","desc":"- Level 10 • AD-3 Grenade: Throws a grenade that detonates into a small patch of temporary Low Wire Entanglement, slowing enemies with the same slow effect as if they were walking through Low Wire Entanglement. • • Talent - Level 15 • Shots ignore 25% of Flat Damage Reduction."},{"lvl":"","name":"","desc":"- Level 20 • Gains stacks of Blue Flame when firing. After a certain amount of stacks have been reached, the unit gains Blue Flame projectiles that do +25% Damage."}],"workshops":[{"name":"Black Pharaoh","slot":"Coalheart Warpaint","desc":"Grants the Black Pharaoh Coalheart Warpaint"},{"name":"Blue Pharaoh","slot":"Coalheart Warpaint","desc":"Grants the Blue Pharaoh Coalheart Warpaint"},{"name":"Extra Padding","slot":"Coalheart Tech","desc":"-20/25/30/35/40% Damage Taken from Infantry. +100/200/300/400/500 Flat Damage Reduction for 30 seconds after dropping below 75% HP remaining."},{"name":"Flash Frozen Steel","slot":"Coalheart Tech","desc":"-20/25/30/35/40% Damage Taken from Vehicles. +100/200/300/400/500 Flat Damage Reduction for 30 seconds after dropping below 75% HP remaining."},{"name":"High Pressure Tubing","slot":"Coalheart Tech","desc":"+30/40/50/60/70 Range."},{"name":"Napalm Nebulizers","slot":"Coalheart Tech","desc":"+30/40/50/60/70% Damage Dealt to Infantry."},{"name":"Prototype Thermate","slot":"Coalheart Tech","desc":"+30/40/50/60/70% Damage Dealt to Vehicles."},{"name":"Red Pharaoh","slot":"Coalheart Warpaint","desc":"Grants the Red Pharaoh Coalheart Warpaint"},{"name":"Thermal Resonance","slot":"Coalheart Tech","desc":"-1/2/3/4/5% Damage Taken per Coalheart with this tech equipped. Also applies to Mama Burnes\u0027 \"Pyresong Harmonics\" tech."},{"name":"White Pharaoh","slot":"Coalheart Warpaint","desc":"Grants the White Pharaoh Coalheart Warpaint"}]},{"slug":"mama-burnes-1221","name":"Mama Burnes","faction":"Survivors","gen":11,"cat":"Units","cls":"Units • Survivors • Gen 11 • Class 0","unitClass":0,"armor":3,"air":false,"atkAir":true,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":483600,"dmg":1200,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":2,"hp":499200,"dmg":1232,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":3,"hp":514800,"dmg":1263,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":4,"hp":530400,"dmg":1295,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":5,"hp":546000,"dmg":1326,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":6,"hp":561600,"dmg":1358,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":7,"hp":577200,"dmg":1389,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":8,"hp":592800,"dmg":1421,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":9,"hp":608400,"dmg":1452,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":10,"hp":624000,"dmg":1484,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":11,"hp":639600,"dmg":1517,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":12,"hp":655200,"dmg":1548,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":13,"hp":670800,"dmg":1580,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":14,"hp":686400,"dmg":1611,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":15,"hp":702000,"dmg":1643,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":16,"hp":717600,"dmg":1674,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":17,"hp":733200,"dmg":1706,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":18,"hp":748800,"dmg":1737,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":19,"hp":764400,"dmg":1769,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":20,"hp":780000,"dmg":1800,"fr":4,"rng":550,"spl":40,"spd":3,"sto":350,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600}],"talents":[{"lvl":"","name":"","desc":"- Level 1 - Basic Heroic • +10% Damage Dealt and -10% Damage Taken aura to all friendly Coalhearts. • • Frontline Unit: This unit will continue to advance towards their target until they are 500 Range away. Can shoot while advancing while within firing range. • • +50% Damage while targeting unit with Light armor. • Heart\u0027s Accelerant:Mama Burnes and all Coalhearts spawn fire AoEs underneath them. • • Talent - Level 5 - Rising Heroic • • +15% Damage Dealt and -15% Damage Taken aura to all friendly Coalhearts. • +50 Range."},{"lvl":"","name":"","desc":"- Level 10 - Heroic • +20% Damage Dealt and -20% Damage Taken aura to all friendly Coalhearts. • • AD-3 Grenade: Throws a grenade that detonates into a small patch of temporary Low Wire Entanglement, slowing enemies with the same slow effect as if they were walking through Low Wire Entanglement. • Secret Ingredient:Mama Burnes also fires a second stream of volatile particulate while targeting enemies that are on fire. Causing explosions around them randomly. • • Talent - Level 15 - Super Heroic • +25% Damage Dealt and -25% Damage Taken aura to all friendly Coalhearts. • • Mama Burnes\u0027 attacks now pierce all Flat Damage Reduction. • • Hero becomes Renowned."},{"lvl":"","name":"","desc":"- Level 20 - Supreme Heroic • • +30% Damage Dealt and -30% Damage Taken aura to all friendly Coalhearts. • Gains stacks of Blue Flame when firing. After a certain amount of stacks have been reached, the unit gains Blue Flame projectiles that do +25% Damage."}],"workshops":[{"name":"Blacked Out","slot":"Mama Burnes Warpaint","desc":"Grants the Blacked Out Mama Burnes Warpaint"},{"name":"Embershield Protocol","slot":"Mama Burnes Tech","desc":"-20/25/30/35/40% Damage Taken from Vehicles. -20/25/30/35/40% Damage Taken from Infantry.+100/200/300/400/500 Flat Damage Reduction for 30 seconds after dropping below 75% HP remaining."},{"name":"Pyresong Harmonics","slot":"Mama Burnes Tech","desc":"+15/30/45/60/75 Range. -1/2/3/4/5% Damage Taken per Coalheart with the \"Thermal Resonance\" tech equipped. Includes Mama Burnes."},{"name":"Wildfire Sweep","slot":"Mama Burnes Tech","desc":"+30/40/50/60/70% Damage Dealt to Vehicles. +30/40/50/60/70% Damage Dealt to Infantry."}]},{"slug":"argus-1207","name":"Argus","faction":"Equinox","gen":11,"cat":"Units","cls":"Units • Equinox • Gen 11 • Class 22","unitClass":22,"armor":1,"air":true,"atkAir":true,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":278070,"dmg":660,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":0,"prodT":462494},{"lvl":2,"hp":287040,"dmg":682,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":3,"hp":296010,"dmg":703,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":4,"hp":304980,"dmg":725,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":5,"hp":313950,"dmg":746,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":6,"hp":322920,"dmg":768,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":7,"hp":331890,"dmg":789,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":8,"hp":340860,"dmg":811,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":9,"hp":349830,"dmg":832,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":10,"hp":358800,"dmg":854,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":11,"hp":367770,"dmg":875,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":12,"hp":376740,"dmg":897,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":13,"hp":385710,"dmg":917,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":14,"hp":394680,"dmg":939,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":15,"hp":403650,"dmg":960,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":16,"hp":412620,"dmg":982,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":17,"hp":421590,"dmg":1003,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":18,"hp":430560,"dmg":1025,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":19,"hp":439530,"dmg":1046,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494},{"lvl":20,"hp":448500,"dmg":1068,"fr":8,"rng":700,"spl":10,"spd":4,"sto":325,"repT":5929,"repM":7411765,"repO":7411765,"upgT":5,"prodT":462494}],"talents":[{"lvl":"","name":"","desc":"- Level 1 • Detects but cannot fire at Minefields within 500 range. • • Talent - Level 5 • Shots apply Flux."},{"lvl":"","name":"","desc":"- Level 10 • Unit gains Stealth. Recloaks after not firing for 5 seconds. • • Talent - Level 15 • Minefield detection range is increased to 800."},{"lvl":"","name":"","desc":"- Level 20 • Gains a 50% chance to dodge turret projectiles."}],"workshops":[{"name":"A2A Plasma Pods","slot":"Argus Tech","desc":"+30/40/50/60/70% Damage Dealt to Air."},{"name":"Ballistic Underbelly","slot":"Argus Tech","desc":"-20/25/30/35/40% Damage Taken from Infantry. +100/200/300/400/500 Flat Damage Reduction for 30 seconds after dropping below 75% HP remaining."},{"name":"Black Biohazard","slot":"Argus Warpaint","desc":"Grants the Black Biohazard Argus Warpaint"},{"name":"Blue Biohazard","slot":"Argus Warpaint","desc":"Grants the Blue Biohazard Argus Warpaint"},{"name":"Green Biohazard","slot":"Argus Warpaint","desc":"Grants the Green Biohazard Argus Warpaint"},{"name":"Resonance Charges","slot":"Argus Tech","desc":"+30/40/50/60/70% Damage Dealt to Buildings. Gains Busted status at Tech Level 5."},{"name":"Rotary Pulse Cannon","slot":"Argus Tech","desc":"+30/40/50/60/70% Damage Dealt to Infantry."},{"name":"Signal Scrambler","slot":"Argus Tech","desc":"-20/25/30/35/40% Damage Taken from Turrets. Gains immunity to Turbulence at Tech Level 5."},{"name":"Vector Evasion Thrusters","slot":"Argus Tech","desc":"-20/25/30/35/40% Damage Taken from Air. +100/200/300/400/500 Flat Damage Reduction for 30 seconds after dropping below 75% HP remaining."},{"name":"White Biohazard","slot":"Argus Warpaint","desc":"Grants the White Biohazard Argus Warpaint"}]},{"slug":"broadside-1172","name":"Broadside","faction":"Survivors","gen":10,"cat":"Units","cls":"Units • Survivors • Gen 10 • Class 0","unitClass":0,"armor":2,"air":false,"atkAir":false,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":231725,"dmg":1256,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":0,"prodT":702000},{"lvl":2,"hp":239200,"dmg":1474,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":3,"hp":246675,"dmg":1692,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":4,"hp":254150,"dmg":1910,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":5,"hp":261625,"dmg":2128,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":6,"hp":269100,"dmg":2347,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":7,"hp":276575,"dmg":2565,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":8,"hp":284050,"dmg":2783,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":9,"hp":291525,"dmg":3001,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":10,"hp":299000,"dmg":3219,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":11,"hp":306475,"dmg":3437,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":12,"hp":313950,"dmg":3655,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":13,"hp":321425,"dmg":3873,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":14,"hp":328900,"dmg":4091,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":15,"hp":336375,"dmg":4309,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":16,"hp":343850,"dmg":4528,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":17,"hp":351325,"dmg":4746,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":18,"hp":358800,"dmg":4964,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":19,"hp":366275,"dmg":5182,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000},{"lvl":20,"hp":373750,"dmg":5400,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":9000,"repM":11250000,"repO":11250000,"upgT":5,"prodT":702000}],"talents":[{"lvl":"","name":"","desc":"- Level 1 • Main Cannon does +100% Damage to Buildings and Turrets. • Main Cannon projectiles cause Turrets to fire and reload 30% slower for 3 seconds. • Gains a Viral ballistic missile system that does Area Damage and has Splash radius of 100. While targetting ground, these missiles ignore walls."},{"lvl":"","name":"","desc":"- Level 10 • Main Cannon projectiles cause Turrets to fire and reload 40% slower for 4 seconds. • • Talent - Level 15 • Broadside\u0027s ballistic missile system can now target air units. Missiles targetting air units have target tracking."},{"lvl":"","name":"","desc":"- Level 20 • Main Cannon projectiles cause Turrets to fire and reload 50% slower for 5 seconds."}],"workshops":[{"name":"75mm Armor Piercing","slot":"Broadside Tech","desc":"+20% Damage Dealt to Vehicles. Ignores 10% of Flat Damage Reduction."},{"name":"90mm Flechette","slot":"Broadside Tech","desc":"+30% Damage Dealt to Infantry."},{"name":"Altairian","slot":"Broadside Warpaint","desc":"Grants the Altairian Broadside Warpaint"},{"name":"Barony","slot":"Broadside Warpaint","desc":"Grants the Barony Broadside Warpaint"},{"name":"Double Rivets","slot":"Broadside Tech","desc":"-30% Damage Taken from Vehicles."},{"name":"Overlapped Plates","slot":"Broadside Tech","desc":"-30% Damage Taken from Infantry."},{"name":"Saprophyte","slot":"Broadside Warpaint","desc":"Grants the Saprophyte Broadside Warpaint"},{"name":"Spectre","slot":"Broadside Warpaint","desc":"Grants the Spectre Broadside Warpaint"},{"name":"Steady Hands","slot":"Broadside Tech","desc":"+15 Range."},{"name":"Steel Nerves","slot":"Broadside Tech","desc":"Removes Charge Time."}]},{"slug":"midway-1173","name":"Midway","faction":"Survivors","gen":10,"cat":"Units","cls":"Units • Survivors • Gen 10 • Class 0","unitClass":0,"armor":2,"air":false,"atkAir":false,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":347588,"dmg":1884,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":2,"hp":358800,"dmg":2211,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":3,"hp":370013,"dmg":2538,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":4,"hp":381225,"dmg":2865,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":5,"hp":392438,"dmg":3192,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":6,"hp":403650,"dmg":3521,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":7,"hp":414863,"dmg":3848,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":8,"hp":426075,"dmg":4175,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":9,"hp":437288,"dmg":4502,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":10,"hp":448500,"dmg":4829,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":11,"hp":459713,"dmg":5156,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":12,"hp":470925,"dmg":5483,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":13,"hp":482138,"dmg":5810,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":14,"hp":493350,"dmg":6137,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":15,"hp":504563,"dmg":6464,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":16,"hp":515775,"dmg":6792,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":17,"hp":526988,"dmg":7119,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":18,"hp":538200,"dmg":7446,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":19,"hp":549413,"dmg":7773,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600},{"lvl":20,"hp":560625,"dmg":8100,"fr":40,"rng":550,"spl":100,"spd":5,"sto":425,"repT":7941,"repM":9926471,"repO":9926471,"upgT":5,"prodT":1209600}],"talents":[{"lvl":"","name":"","desc":"- Level 1 • Main Cannon does +100% Damage to Buildings and Turrets. • Main Cannon projectiles cause Turrets to fire and reload 30% slower for 3 seconds. • Gains a Viral ballistic missile system that does Area Damage and has Splash radius of 100. While targetting ground, these missiles ignore walls. • All Broadsides and Midway gain +10 Range and -10% Damage from Turrets. • Talent - Basic Heroic • +10% Damage Dealt and Damage Reduction aura to all Broadsides."},{"lvl":"","name":"","desc":"- Level 10 • Main Cannon projectiles cause Turrets to fire and reload 40% slower for 4 seconds. • All Broadsides and Midway gain +20 Range and -20% Damage from Turrets. • • Talent - Level 10 - Heroic • +20% Damage Dealt and Damage Reduction aura to all Broadsides."},{"lvl":"","name":"","desc":"- Level 15 • Midway\u0027s ballistic missile system can now target air units. Missiles targetting air units have target tracking. • All Broadsides and Midway gain +30 Range and -30% Damage from Turrets. • Hero becomes Renowned. • • Talent - Level 15 - Super Heroic • +30% Damage Dealt and Damage Reduction aura to all Broadsides. • • Talent - Level 20 • Main Cannon projectiles cause Turrets to fire and reload 50% slower for 5 seconds. • All Broadsides and Midway gain +40 Range and -40% Damage from Turrets."}],"workshops":[{"name":"Blacked Out","slot":"Midway Warpaint","desc":"Grants the Blacked Out Midway Warpaint"},{"name":"Ironclad Shell","slot":"Midway Tech","desc":"-30% Damage Taken from Vehicles. -30% Damage Taken from Infantry."},{"name":"Man of War","slot":"Midway Tech","desc":"Removes Charge Time. +15 Range."},{"name":"Neptune Rounds","slot":"Midway Tech","desc":"+20% Damage Dealt to Vehicles. Ignores 10% of Flat Damage Reduction. +30% Damage Dealt to Infantry."}]},{"slug":"baron-anansi-1166","name":"Baron Anansi","faction":"Unique","gen":10,"cat":"Units","cls":"Units • Unique • Gen 10 • Class 0","unitClass":0,"armor":2,"air":false,"atkAir":true,"atkLand":true,"maxLv":20,"levels":[{"lvl":1,"hp":437500,"dmg":1500,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":0,"prodT":942545},{"lvl":2,"hp":450000,"dmg":1516,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":3,"hp":462500,"dmg":1533,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":4,"hp":475000,"dmg":1549,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":5,"hp":487500,"dmg":1565,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":6,"hp":500000,"dmg":1581,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":7,"hp":512500,"dmg":1597,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":8,"hp":525000,"dmg":1613,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":9,"hp":537500,"dmg":1630,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":10,"hp":550000,"dmg":1646,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":11,"hp":562500,"dmg":1662,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":12,"hp":575000,"dmg":1678,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":13,"hp":587500,"dmg":1694,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":14,"hp":600000,"dmg":1710,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":15,"hp":612500,"dmg":1726,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":432000,"prodT":942545},{"lvl":16,"hp":625000,"dmg":1743,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":518400,"prodT":942545},{"lvl":17,"hp":637500,"dmg":1759,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":518400,"prodT":942545},{"lvl":18,"hp":650000,"dmg":1775,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":518400,"prodT":942545},{"lvl":19,"hp":662500,"dmg":1791,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":518400,"prodT":942545},{"lvl":20,"hp":675000,"dmg":1807,"fr":10,"rng":600,"spl":20,"spd":3,"sto":500,"repT":0,"repM":0,"repO":0,"upgT":518400,"prodT":942545}],"talents":[{"lvl":"","name":"","desc":"- Level 1 • Hot Swap Ports: Unit comes with 2 free tech slots that give him drones. Every Grade(Elite, Omega) increase, Baron Anansi gains a new slot. • • Doc Arack: Baron Anansi has 3 additional weapons by default, each with a variance angle, allowing him to hit multiple units as long as they are roughly in front of him. • • Tech Bubble: Turrets within 400 Range of Baron Anansi have their Damage halved."},{"lvl":"","name":"","desc":"- Level 10 • Unlocks an additional drone tech slot. • • Talent - Level 15 • Baron Anansi\u0027s drones gain 50% Temp HP upon dropping below 50% HP remaining. • • Talent - Level 20 • Unlocks an additional drone tech slot."}],"workshops":[{"name":"Equinox Treaty","slot":"Faction Tech","desc":"All Equinox units gain +15% Damage Dealt and -15% Damage Taken."},{"name":"Purple Tech Warrior","slot":"Baron Anansi Warpaint","desc":"Grants the Purple Tech Warrior Baron Anansi Warpaint"},{"name":"Rangers Enlistment","slot":"Faction Tech","desc":"All Rangers units gain +15% Damage Dealt and -15% Damage Taken."},{"name":"Red Tech Warrior","slot":"Baron Anansi Warpaint","desc":"Grants the Red Tech Warrior Baron Anansi Warpaint"}]}];
+
+  // Sample Buildings (Demonstrating unified Units + Buildings tab in the exact same interface)
+  const LIVE_GAME_BUILDINGS = [
+    {
+      slug: "command-center-22", name: "Command Center", faction: "BASE CORE", gen: 22, cat: "Buildings", branch: "HQ",
+      maxLv: 22, isBuilding: true,
+      quote: "Central command nexus unlocking maximum turret slots, platform tiers, and Arc 3 base upgrades.",
+      sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1022-command-center-22-briefing/",
+      levels: [
+        { lvl: 18, hp: 185000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 432000, prodT: 0 },
+        { lvl: 20, hp: 245000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 604800, prodT: 0 },
+        { lvl: 22, hp: 320000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 864000, prodT: 0 }
+      ],
+      talents: [{ desc: "Level 22 • Unlocks CC22 defensive platforms, updated Tech Center caps, and Gen 11 base economy." }],
+      workshops: []
+    },
+    {
+      slug: "war-factory-20", name: "War Factory", faction: "PRODUCTION", gen: 20, cat: "Buildings", branch: "PRODUCTION",
+      maxLv: 20, isBuilding: true,
+      quote: "Primary armored vehicle manufacturing bay — higher levels directly reduce Vehicle production & repair times.",
+      levels: [
+        { lvl: 16, hp: 112000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 259200, prodT: 0 },
+        { lvl: 18, hp: 148000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 345600, prodT: 0 },
+        { lvl: 20, hp: 192000, dmg: 0, fr: 0, rng: 0, spl: 0, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 518400, prodT: 0 }
+      ],
+      talents: [{ desc: "Base Reduction Bonus • Automatically feeds your My Base Repair & Production discount calculations." }],
+      workshops: []
+    },
+    {
+      slug: "heavy-turret-platform", name: "Heavy Turret Platform", faction: "DEFENSE", gen: 18, cat: "Buildings", branch: "TURRET",
+      maxLv: 18, isBuilding: true,
+      quote: "Reinforced defensive turret platform supporting multi-vector anti-armor and anti-air weapon systems.",
+      levels: [
+        { lvl: 14, hp: 165000, dmg: 2400, fr: 10, rng: 620, spl: 55, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 172800, prodT: 0 },
+        { lvl: 16, hp: 215000, dmg: 3100, fr: 10, rng: 640, spl: 60, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 259200, prodT: 0 },
+        { lvl: 18, hp: 275000, dmg: 3950, fr: 10, rng: 660, spl: 65, spd: 0, sto: 0, repT: 0, repM: 0, repO: 0, upgT: 345600, prodT: 0 }
+      ],
+      talents: [{ desc: "Fortified Mount • High-HP turret anchor compatible with Base Defense Platoon simulations." }],
+      workshops: []
+    }
+  ];
+
+  // LAYER 2: Curated WTR Editorial Overlay (Keyed by slug — merges seamlessly over Layer 1!)
+  const WTR_EDITORIAL_OVERLAY = {
+    "coalheart-1223": {
+      curated: true,
+      factionLabel: "RANGERS",
+      branch: "INFANTRY",
+      role: "SOLDIER",
+      eventName: "DEC 2026 OPERATION: COLD FRONT",
+      sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1080-operation-cold-front-december-2026-main-event/",
+      linkedSlug: "mama-burnes-1221",
+      linkedName: "MAMA BURNES (HERO)",
+      img: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/b82b8fda-12fa-43a5-b408-80736cb841c7",
+      quote: "Frontline Rangers flamethrower specialist advancing to 500 range while firing, deploying AD-3 slowing grenades and stacking Blue Flame for +25% burst."
+    },
+    "mama-burnes-1221": {
+      curated: true,
+      factionLabel: "RANGERS",
+      branch: "INFANTRY",
+      role: "HERO",
+      eventName: "NOV 2026 SKIRMISH / DEC COLD FRONT",
+      sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1079-skirmish-december-2026/",
+      linkedSlug: "coalheart-1223",
+      linkedName: "COALHEART (SOLDIER)",
+      img: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/b82b8fda-12fa-43a5-b408-80736cb841c7",
+      quote: "Arc 3 Rangers Hero projecting up to +30% Damage / -30% Damage Taken aura to all Coalhearts while piercing all Flat Damage Reduction at Level 15."
+    },
+    "broadside-1172": {
+      curated: true,
+      factionLabel: "RANGERS",
+      branch: "VEHICLE",
+      role: "SOLDIER",
+      eventName: "AUG 2026 SPLIT PROPHECY",
+      sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/986-operation-split-prophecy-august-2026-main-event/",
+      linkedSlug: "midway-1173",
+      linkedName: "MIDWAY (HERO)",
+      img: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/dd1b0170-7624-4ff7-b459-50c6ba041b5c",
+      quote: "Heavy-duty Rangers battle tank engineered under Midway's command, pairing a turret-slowing burst cannon with wall-ignoring Viral ballistic missiles."
+    },
+    "midway-1173": {
+      curated: true,
+      factionLabel: "RANGERS",
+      branch: "VEHICLE",
+      role: "HERO",
+      eventName: "AUG 2026 SPLIT PROPHECY",
+      sourceUrl: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/986-operation-split-prophecy-august-2026-main-event/",
+      linkedSlug: "broadside-1172",
+      linkedName: "BROADSIDE (SOLDIER)",
+      img: "https://d2duuy9yo5pldo.cloudfront.net/kixeyesupport/dd1b0170-7624-4ff7-b459-50c6ba041b5c",
+      quote: "Arc 2 Rangers Hero amplifying all Broadsides with up to +40 Range, -40% Damage Taken from Turrets, and a +30% Heroic combat aura."
+    },
+    "argus-1207": {
+      curated: false,
+      factionLabel: "EQUINOX",
+      branch: "AIRCRAFT",
+      role: "SOLDIER"
+    },
+    "baron-anansi-1166": {
+      curated: false,
+      factionLabel: "UNIQUE",
+      branch: "VEHICLE",
+      role: "UNIQUE"
+    }
+  };
+
+  function buildMergedCatalog() {
+    return LIVE_GAME_UNITS.map(u => {
+      const ov = WTR_EDITORIAL_OVERLAY[u.slug] || {};
+      const fac = (ov.factionLabel || (u.faction === "Survivors" ? "RANGERS" : u.faction || "UNFACTIONED")).toUpperCase();
+      const branch = ov.branch || (u.air ? "AIRCRAFT" : "VEHICLE");
+      return Object.assign({}, u, {
+        curated: Boolean(ov.curated),
+        factionLabel: fac,
+        branch: branch,
+        role: ov.role || "UNIT",
+        eventName: ov.eventName || "",
+        sourceUrl: ov.sourceUrl || "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/section/46-events/",
+        linkedSlug: ov.linkedSlug || "",
+        linkedName: ov.linkedName || "",
+        img: ov.img || "",
+        quote: ov.quote || ""
+      });
+    });
+  }
+
+  const MERGED_UNITS = buildMergedCatalog();
+  const ARMOR_MAP = { 1: "Light", 2: "Medium", 3: "Heavy" };
+
+  let deckMode = "units";
+  let sourceFilter = "ALL";
+  let factionFilter = "ALL";
+  let selectedSlug = MERGED_UNITS[0].slug;
+  let selectedLevel = 20;
+  let inspectorTab = "stats";
+  let baseDiscountPct = 25;
+  let compareSlugs = ["coalheart-1223", "broadside-1172"];
+
+  function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString("en-US"); }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    if (!sec) return "Instant";
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (d > 0) return `${d}d ${h}h ${m}m`;
+    if (h > 0) return `${h}h ${m}m ${s}s`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
+  }
+  function getActivePool() { return deckMode === "buildings" ? LIVE_GAME_BUILDINGS : MERGED_UNITS; }
+  function findAsset(slug) { return MERGED_UNITS.find(x => x.slug === slug) || LIVE_GAME_BUILDINGS.find(x => x.slug === slug) || MERGED_UNITS[0]; }
+  function getLevelRow(asset, lv) {
+    if (!asset.levels || !asset.levels.length) return {};
+    return asset.levels.find(x => x.lvl === lv) || asset.levels[asset.levels.length - 1];
+  }
+
+  function setDeckMode(mode) {
+    deckMode = mode;
+    document.getElementById("tabModeUnits").classList.toggle("active", mode === "units");
+    document.getElementById("tabModeBuildings").classList.toggle("active", mode === "buildings");
+    document.getElementById("tabModeCompare").classList.toggle("active", mode === "compare");
+    document.getElementById("filterStrip").style.display = mode === "compare" ? "none" : "flex";
+    document.getElementById("mainWorkspace").style.display = mode === "compare" ? "none" : "grid";
+    document.getElementById("comparePanel").classList.toggle("visible", mode === "compare");
+    if (mode === "compare") {
+      renderCompare();
+    } else {
+      const pool = getActivePool();
+      if (!pool.some(x => x.slug === selectedSlug)) {
+        selectedSlug = pool[0].slug;
+        selectedLevel = pool[0].maxLv || pool[0].levels[pool[0].levels.length - 1].lvl;
+      }
+      renderGallery();
+      renderInspector();
+    }
+  }
+
+  function setSourceFilter(val, btn) {
+    sourceFilter = val;
+    document.querySelectorAll("[data-src]").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderGallery();
+  }
+  function setFactionFilter(val, btn) {
+    factionFilter = val;
+    document.querySelectorAll("[data-fac]").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderGallery();
+  }
+  function onBaseDiscountChange(val) {
+    baseDiscountPct = Number(val) || 0;
+    document.getElementById("baseDiscVal").textContent = `-${baseDiscountPct}%`;
+    renderInspector();
+    if (deckMode === "compare") renderCompare();
+  }
+
+  function toggleCompare(slug, ev) {
+    if (ev) ev.stopPropagation();
+    const idx = compareSlugs.indexOf(slug);
+    if (idx >= 0) {
+      compareSlugs.splice(idx, 1);
+    } else {
+      if (compareSlugs.length >= 2) compareSlugs.shift();
+      compareSlugs.push(slug);
+    }
+    updateCompareBadge();
+    renderGallery();
+    if (deckMode === "compare") renderCompare();
+  }
+  function updateCompareBadge() {
+    document.getElementById("cmpCount").textContent = compareSlugs.length;
+    document.getElementById("tabModeCompare").classList.toggle("compare-ready", compareSlugs.length === 2);
+  }
+
+  function selectAsset(slug) {
+    selectedSlug = slug;
+    const a = findAsset(slug);
+    selectedLevel = a.levels[a.levels.length - 1].lvl;
+    renderGallery();
+    renderInspector();
+  }
+
+  function renderGallery() {
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const grpMode = document.getElementById("groupSelect").value;
+    let list = getActivePool().filter(a => {
+      if (deckMode === "units") {
+        if (sourceFilter === "CURATED" && !a.curated) return false;
+        if (sourceFilter === "GAME_ONLY" && a.curated) return false;
+        if (factionFilter !== "ALL" && a.factionLabel !== factionFilter) return false;
+      }
+      if (q) {
+        const hay = [a.name, a.factionLabel, a.branch, a.quote, ...(a.talents || []).map(t => t.desc), ...(a.workshops || []).map(w => w.name + " " + w.desc)].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const groups = new Map();
+    list.forEach(a => {
+      let gKey = "ALL ASSETS";
+      if (deckMode === "buildings") gKey = `🏗️ ${a.faction}`;
+      else if (grpMode === "GEN") gKey = `GEN ${a.gen} ▸ ${a.branch}`;
+      else if (grpMode === "FACTION") gKey = `${a.factionLabel} ▸ GEN ${a.gen}`;
+      if (!groups.has(gKey)) groups.set(gKey, []);
+      groups.get(gKey).push(a);
+    });
+
+    let html = "";
+    groups.forEach((items, gName) => {
+      html += `<div class="group-heading">${gName} (${items.length})</div><div class="cards-grid">`;
+      items.forEach(a => {
+        const lvMax = a.levels[a.levels.length - 1] || {};
+        const isSel = a.slug === selectedSlug;
+        const isCmp = compareSlugs.includes(a.slug);
+        const badge = a.isBuilding
+          ? `<span class="pill-badge pill-cyan">🏗️ BUILDING</span>`
+          : (a.curated
+              ? `<span class="pill-badge pill-wtr">★ WTR + LIVE JSON</span>`
+              : `<span class="pill-badge pill-live">📡 LIVE GAME DB</span>`);
+        const icon = a.isBuilding ? "🏗️" : (a.branch === "AIRCRAFT" ? "✈️" : (a.branch === "INFANTRY" ? "🪖" : "🚜"));
+        const thumb = a.img ? `<img src="${a.img}" alt="${a.name}">` : icon;
+        html += `
+          <div class="asset-card ${isSel ? "selected" : ""}" onclick="selectAsset('${a.slug}')">
+            <div class="card-top-row">
+              ${badge}
+              ${!a.isBuilding ? `<button type="button" class="cmp-btn ${isCmp ? "picked" : ""}" onclick="toggleCompare('${a.slug}', event)">${isCmp ? "✓ IN COMPARE" : "+ COMPARE"}</button>` : ""}
+            </div>
+            <div class="card-title-row">
+              <div class="card-thumb">${thumb}</div>
+              <div>
+                <div class="card-name">${a.name}</div>
+                <div class="card-meta">${a.isBuilding ? a.branch : `${a.factionLabel} • GEN ${a.gen} • ${a.branch}`}</div>
+              </div>
+            </div>
+            <div class="card-stat-mini">
+              <div class="mini-kv"><span>MAX HP</span><span>${fmtNum(lvMax.hp)}</span></div>
+              <div class="mini-kv"><span>${lvMax.dmg ? "MAX DMG" : "MAX LVL"}</span><span>${lvMax.dmg ? fmtNum(lvMax.dmg) : "LV " + a.maxLv}</span></div>
+              <div class="mini-kv"><span>RANGE</span><span>${lvMax.rng || "—"}</span></div>
+              <div class="mini-kv"><span>${a.isBuilding ? "UPGRADE" : "STORAGE"}</span><span>${a.isBuilding ? fmtTime(lvMax.upgT) : (lvMax.sto || "—")}</span></div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+
+    document.getElementById("galleryPane").innerHTML = html || `<div style="padding:30px; text-align:center; color:#7e9bb5;">No assets match current filters.</div>`;
+  }
+
+  function setInspectorTab(t) { inspectorTab = t; renderInspector(); }
+  function setSelectedLevel(lv) { selectedLevel = Number(lv) || 1; renderInspector(); }
+
+  function renderInspector() {
+    const a = findAsset(selectedSlug);
+    const lv = getLevelRow(a, selectedLevel);
+    const discMult = 1 - (baseDiscountPct / 100);
+    const effRepT = Math.round((lv.repT || 0) * discMult);
+    const effProdT = Math.round((lv.prodT || 0) * discMult);
+    const icon = a.isBuilding ? "🏗️" : (a.branch === "AIRCRAFT" ? "✈️" : (a.branch === "INFANTRY" ? "🪖" : "🚜"));
+    const portrait = a.img ? `<img src="${a.img}" alt="${a.name}">` : icon;
+    const targets = a.isBuilding ? "Base Structure" : ((a.atkLand && a.atkAir) ? "Ground + Air" : (a.atkAir ? "Air Only" : "Ground"));
+    const armorTxt = a.isBuilding ? "Fortified" : (ARMOR_MAP[a.armor] || "Standard");
+
+    let tabBody = "";
+    if (inspectorTab === "stats") {
+      const repHtml = baseDiscountPct > 0 && lv.repT > 0
+        ? `<span class="old">${fmtTime(lv.repT)}</span><span class="disc">${fmtTime(effRepT)}</span>`
+        : fmtTime(lv.repT);
+      const prodHtml = baseDiscountPct > 0 && lv.prodT > 0
+        ? `<span class="old">${fmtTime(lv.prodT)}</span><span class="disc">${fmtTime(effProdT)}</span>`
+        : fmtTime(lv.prodT);
+
+      const rows = a.levels.map(r => `
+        <tr class="${r.lvl === lv.lvl ? "active-lv" : ""}" onclick="setSelectedLevel(${r.lvl})">
+          <td>LV ${r.lvl}</td>
+          <td>${fmtNum(r.hp)}</td>
+          <td>${r.dmg ? fmtNum(r.dmg) : "—"}</td>
+          <td>${r.rng || "—"}</td>
+          <td>${r.spl || "—"}</td>
+          <td>${r.sto || "—"}</td>
+        </tr>
+      `).join("");
+
+      tabBody = `
+        <div class="stat-grid">
+          <div class="stat-tile"><span class="k">Health (HP)</span><span class="v">${fmtNum(lv.hp)}</span></div>
+          <div class="stat-tile"><span class="k">Damage / Shot</span><span class="v">${lv.dmg ? fmtNum(lv.dmg) : "—"}</span></div>
+          <div class="stat-tile"><span class="k">Range / Splash</span><span class="v">${lv.rng || "—"} / ${lv.spl || 0}</span></div>
+          <div class="stat-tile"><span class="k">Speed / Storage</span><span class="v">${lv.spd || "—"} / ${lv.sto || "—"}</span></div>
+          <div class="stat-tile"><span class="k">Repair Time (My Base)</span><span class="v">${repHtml}</span></div>
+          <div class="stat-tile"><span class="k">Build Time (My Base)</span><span class="v">${prodHtml}</span></div>
+          <div class="stat-tile"><span class="k">Repair Metal / Oil</span><span class="v">${lv.repM ? fmtNum(lv.repM) : "0"}</span></div>
+          <div class="stat-tile"><span class="k">Armor / Targets</span><span class="v">${armorTxt} • ${targets}</span></div>
+        </div>
+        <div class="prog-table-wrap">
+          <table class="prog-table">
+            <thead><tr><th>LVL</th><th>HP</th><th>DMG</th><th>RNG</th><th>SPL</th><th>STO</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    } else if (inspectorTab === "talents") {
+      tabBody = (a.talents && a.talents.length)
+        ? a.talents.map((t, idx) => `<div class="talent-card"><strong style="color:#4ade80;">TIER ${idx + 1}</strong><div>${t.desc}</div></div>`).join("")
+        : `<div class="talent-card">No talents listed in game JSON.</div>`;
+    } else {
+      const techs = (a.workshops || []).filter(w => !/warpaint/i.test(w.slot || ""));
+      const paints = (a.workshops || []).filter(w => /warpaint/i.test(w.slot || ""));
+      tabBody = (techs.length || paints.length)
+        ? techs.map(w => `<div class="ws-card"><div class="ws-card-hdr"><span class="ws-name">🔧 ${w.name}</span><span class="ws-slot">${w.slot}</span></div><div>${w.desc}</div></div>`).join("")
+          + (paints.length ? `<div style="font-family:monospace; font-size:11px; color:#94a3b8; margin-top:4px;">🎨 Warpaints (${paints.length}): ${paints.map(p => p.name).join(", ")}</div>` : "")
+        : `<div class="ws-card">No workshops/tech slots for this asset.</div>`;
+    }
+
+    const lvMin = a.levels[0].lvl;
+    const lvMax = a.levels[a.levels.length - 1].lvl;
+    const quickLvs = a.isBuilding ? a.levels.map(x => x.lvl) : [1, 5, 10, 15, 20].filter(x => x <= lvMax);
+
+    document.getElementById("inspectorPane").innerHTML = `
+      <div class="insp-hero">
+        <div class="insp-portrait">${portrait}</div>
+        <div style="min-width:0; flex:1;">
+          <div class="insp-name">${a.name}</div>
+          <div class="insp-chips">
+            ${a.curated ? `<span class="pill-badge pill-wtr">★ WTR CURATED</span>` : `<span class="pill-badge pill-live">📡 LIVE GAME DB</span>`}
+            <span class="pill-badge pill-cyan">${a.isBuilding ? a.branch : `${a.factionLabel} • GEN ${a.gen}`}</span>
+            ${!a.isBuilding ? `<span class="pill-badge pill-cyan">${a.branch}</span>` : ""}
+          </div>
+          <div class="insp-links">
+            <a class="insp-link-a" href="${a.sourceUrl}" target="_blank" rel="noopener noreferrer">KIXEYE DATA SOURCE LINK ↗</a>
+            ${a.linkedSlug ? `<button type="button" class="insp-link-btn" onclick="selectAsset('${a.linkedSlug}')">🔗 ${a.linkedName}</button>` : ""}
+          </div>
+        </div>
+      </div>
+      ${a.quote ? `<div class="insp-quote">${a.quote}</div>` : `<div class="insp-quote" style="border-left-color:#4ade80; font-style:normal;">📡 Auto-populated directly from captured Kixeye game JSON (<code>${a.slug}</code>). Drop a custom quote or portrait into <code>wtr-editorial-overlay.json</code> anytime to upgrade this card to a curated WTR Brief.</div>`}
+      <div class="level-box">
+        <div class="level-box-top">
+          <span style="color:#4ade80;">⚡ LIVE LEVEL SIMULATOR</span>
+          <span style="color:#ffffff;">LEVEL ${lv.lvl} / ${lvMax}</span>
+        </div>
+        ${!a.isBuilding ? `<input type="range" class="level-slider" min="${lvMin}" max="${lvMax}" value="${lv.lvl}" oninput="setSelectedLevel(this.value)">` : ""}
+        <div class="level-quick-btns">
+          ${quickLvs.map(q => `<button type="button" class="lv-qbtn ${q === lv.lvl ? "active" : ""}" onclick="setSelectedLevel(${q})">LV ${q}</button>`).join("")}
+        </div>
+      </div>
+      <div class="insp-tabs">
+        <button type="button" class="insp-tab ${inspectorTab === "stats" ? "active" : ""}" onclick="setInspectorTab('stats')">📊 STATS (${a.levels.length} LV)</button>
+        <button type="button" class="insp-tab ${inspectorTab === "talents" ? "active" : ""}" onclick="setInspectorTab('talents')">⚡ TALENTS (${(a.talents||[]).length})</button>
+        <button type="button" class="insp-tab ${inspectorTab === "ws" ? "active" : ""}" onclick="setInspectorTab('ws')">🔧 TECH (${(a.workshops||[]).length})</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">${tabBody}</div>
+    `;
+  }
+
+  function renderCompare() {
+    const panel = document.getElementById("comparePanel");
+    if (compareSlugs.length < 2) {
+      panel.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8;">Select any <strong>2 units</strong> using the <strong>+ COMPARE</strong> button on the cards to compare their live game JSON stats side by side.</div>`;
+      return;
+    }
+    const a = findAsset(compareSlugs[0]);
+    const b = findAsset(compareSlugs[1]);
+    const la = getLevelRow(a, a.maxLv);
+    const lb = getLevelRow(b, b.maxLv);
+    const discMult = 1 - (baseDiscountPct / 100);
+    function diff(x, y, lowerBetter) {
+      const d = x - y;
+      if (!d) return "";
+      const good = lowerBetter ? d < 0 : d > 0;
+      return ` <span class="${good ? "delta-pos" : "delta-neg"}">(${d > 0 ? "+" : ""}${fmtNum(d)})</span>`;
+    }
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="font-family:'Arial Black',sans-serif; font-size:18px; color:#fff;">⚖️ MAX-LEVEL HEAD-TO-HEAD COMPARISON (WITH -${baseDiscountPct}% MY BASE)</h2>
+        <button type="button" class="gal-pill" onclick="setDeckMode('units')">← BACK TO UNITS</button>
+      </div>
+      <div class="compare-grid">
+        ${[[a, la, lb], [b, lb, la]].map(([u, lu, other]) => `
+          <div class="cmp-col">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="insp-name">${u.name} <span style="font-size:13px; color:#4ade80;">LV ${lu.lvl}</span></div>
+              <span class="pill-badge pill-cyan">${u.factionLabel} • GEN ${u.gen}</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-tile"><span class="k">Max HP</span><span class="v">${fmtNum(lu.hp)}${diff(lu.hp, other.hp, false)}</span></div>
+              <div class="stat-tile"><span class="k">Damage / Shot</span><span class="v">${fmtNum(lu.dmg)}${diff(lu.dmg, other.dmg, false)}</span></div>
+              <div class="stat-tile"><span class="k">Range</span><span class="v">${fmtNum(lu.rng)}${diff(lu.rng, other.rng, false)}</span></div>
+              <div class="stat-tile"><span class="k">Splash</span><span class="v">${fmtNum(lu.spl)}${diff(lu.spl, other.spl, false)}</span></div>
+              <div class="stat-tile"><span class="k">Storage</span><span class="v">${fmtNum(lu.sto)}${diff(lu.sto, other.sto, true)}</span></div>
+              <div class="stat-tile"><span class="k">Repair Time (-${baseDiscountPct}%)</span><span class="v">${fmtTime(Math.round((lu.repT||0)*discMult))}</span></div>
+            </div>
+            <div style="font-size:12px; color:#94a3b8;"><strong>Tech Slots:</strong> ${(u.workshops||[]).filter(w => !/warpaint/i.test(w.slot)).map(w => w.name).join(" • ") || "None"}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  updateCompareBadge();
+  renderGallery();
+  renderInspector();
+</script>
+</body>
+</html>
