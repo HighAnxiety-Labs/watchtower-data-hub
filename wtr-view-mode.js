@@ -1525,9 +1525,9 @@
       : (inVault ? "../assets/images/" : "./assets/images/");
     return {
       wtr: imgDir + "wtr-logo.png",
-      ha: imgDir + "ha-logo.webp",
+      ha: imgDir + "ha-logo.webp?v=3",
       wtrFallback: "https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png",
-      haFallback: "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-logo.webp"
+      haFallback: "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-logo.webp?v=3"
     };
   }
 
