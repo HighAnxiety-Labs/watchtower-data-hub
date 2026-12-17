@@ -532,6 +532,14 @@
   const HUB_BASE = "https://highanxiety-labs.github.io/watchtower-data-hub/";
 
   const PAGE_CATALOG = {
+    "2026-dec-sector-breach-brief.html": {
+      icon: "💥", title: "DEC 2026 SECTOR BREACH BRIEF",
+      detail: "**Schedule:** Fri Dec 18 → Tue Dec 22 | **Store Closes:** Wed Dec 23 @ 10 AM PST",
+      extraLinks: [
+        { icon: "🧮", label: "Event Calculator", url: HUB_BASE + "event-calculator.html?mode=breach" },
+        { icon: "👑", label: "WARLORD ROCKSLIDE Asset Brief", url: HUB_BASE + "asset-briefs.html?unit=WARLORD%20ROCKSLIDE" }
+      ]
+    },
     "2026-nov-sector-breach-brief.html": {
       icon: "💥", title: "NOV 2026 SECTOR BREACH BRIEF",
       detail: "**Schedule:** Fri Nov 20 @ 10 AM PST → Tue Nov 24 @ 10 AM PST (Store Closes Wed Nov 25)",

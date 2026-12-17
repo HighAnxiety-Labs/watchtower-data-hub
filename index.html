@@ -2175,7 +2175,7 @@
         <div class="carousel-viewport">
           <div class="timers-track" id="timersTrack">
             <div class="timer-card breach card-inherited" id="carouselCardBreach" style="display: flex; --dir-target-key: var(--dir-btn4); order: 0; opacity: 1;">
-              <button type="button" class="timer-art-square" id="clockBtnBreach" data-url="./2026-nov-sector-breach-brief.html" data-clock-title="Sector Breach" onclick="openPopout(this.dataset.url, this.dataset.clockTitle)" title="Click artwork to open Sector Breach Brief" style="background: radial-gradient(circle at 50% 42%, #291605 0%, #070504 100%); --glow-color: var(--c-breach);">
+              <button type="button" class="timer-art-square" id="clockBtnBreach" data-url="./2026-dec-sector-breach-brief.html" data-clock-title="Sector Breach" onclick="openPopout(this.dataset.url, this.dataset.clockTitle)" title="Click artwork to open Sector Breach Brief" style="background: radial-gradient(circle at 50% 42%, #291605 0%, #070504 100%); --glow-color: var(--c-breach);">
                 <img src="./assets/images/EVENT ART/SECTOR BREACH.png" alt="Sector Breach" class="fit-contain" onerror="this.onerror=null;this.src='https://share1.cloudhq-mkt3.net/68d9b0761a1ffb.png';this.className='fit-logo';">
                 <span class="timer-art-corner-cue">↗</span>
                 <span class="timer-art-hover-pill">OPEN BREACH BRIEF ↗</span>
@@ -2806,7 +2806,7 @@
         { enabled: true, isSubPage: false, order: 4, symbol: "LIVE", title: "NOV–DEC 2026 • PVP SEASON 60 BRIEF", url: "./2026-pvp-season-60-brief.html", embedCode: "", openInIframe: true, eventCategory: "PVP_SEASON" },
         { enabled: true, isSubPage: false, order: 5, symbol: "LIVE", title: "DEC 2026 • HOLDOUT BRIEF", url: "./2026-dec-holdout-brief.html", embedCode: "", openInIframe: true, eventCategory: "HOLDOUT" },
         { enabled: true, isSubPage: false, order: 6, symbol: "UPCOMING", title: "DEC 2026 • SHADOW OPS: DRIFTING DRAGON CH.2", url: "./2026-dec-shadow-ops-brief.html", embedCode: "", openInIframe: true, eventCategory: "SHADOW_OPS" },
-        { enabled: true, isSubPage: false, order: 7, symbol: "LIVE", title: "NOV 2026 • SECTOR BREACH BRIEF", url: "./2026-nov-sector-breach-brief.html", embedCode: "", openInIframe: true, eventCategory: "SECTOR_BREACH" },
+        { enabled: true, isSubPage: false, order: 7, symbol: "UPCOMING", title: "DEC 2026 • SECTOR BREACH BRIEF", url: "./2026-dec-sector-breach-brief.html", embedCode: "", openInIframe: true, eventCategory: "SECTOR_BREACH" },
         { enabled: true, isSubPage: false, order: 8, symbol: "LIVE", title: "NOV 2026 • SKIRMISH BRIEF", url: "./2026-nov-skirmish-brief.html", embedCode: "", openInIframe: true, eventCategory: "SKIRMISH" }
       ]
     },
@@ -10204,6 +10204,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       "2026-nov-holdout-brief.html",
       "2026-dec-shadow-ops-brief.html",
       "2026-nov-shadow-ops-brief.html",
+      "2026-dec-sector-breach-brief.html",
       "2026-nov-sector-breach-brief.html",
       "2026-nov-skirmish-brief.html",
       "2026-pvp-season-60-brief.html",
@@ -11258,7 +11259,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
         { key: "nightmare", cardId: "carouselCardNightmare", titleId: "clockTitleNightmare", btnId: "clockBtnNightmare", fallback: "MAIN EVENT", brief: "2026-dec-operation-brief.html" },
         { key: "holdout",   cardId: "carouselCardHoldout",   titleId: "clockTitleHoldout",   btnId: "clockBtnHoldout",   fallback: "HOLDOUT",    brief: "2026-dec-holdout-brief.html" },
         { key: "shadowops", cardId: "carouselCardShadowOps", titleId: "clockTitleShadowOps", btnId: "clockBtnShadowOps", fallback: "SHADOW OPS", brief: "2026-dec-shadow-ops-brief.html" },
-        { key: "breach",    cardId: "carouselCardBreach",    titleId: "clockTitleBreach",    btnId: "clockBtnBreach",    fallback: "SECTOR BREACH", brief: "2026-nov-sector-breach-brief.html" },
+        { key: "breach",    cardId: "carouselCardBreach",    titleId: "clockTitleBreach",    btnId: "clockBtnBreach",    fallback: "SECTOR BREACH", brief: "2026-dec-sector-breach-brief.html" },
         { key: "skirmish",  cardId: "carouselCardSkirmish",  titleId: "clockTitleSkirmish",  btnId: "clockBtnSkirmish",  fallback: "SKIRMISH",   brief: "2026-nov-skirmish-brief.html" },
         { key: "warpath",   cardId: "carouselCardWarpath",   titleId: "clockTitleWarpath",   btnId: "clockBtnWarpath",   fallback: "WARPATH",    brief: "event-calendar.html" },
         { key: "future",    cardId: "carouselCardFuture",    titleId: "clockTitleFuture",    btnId: "clockBtnFuture",    fallback: "PVP SEASON", brief: "2026-pvp-season-60-brief.html" }
@@ -12437,7 +12438,7 @@ function formatOpBriefStackedTitleHtml(rawName) {
       if (storeCard && typeof eventSchedules === "object" && eventSchedules) {
         const evMeta = [
           { key: "holdout",   name: "Holdout",               calcMode: "holdout",    briefUrl: "./2026-dec-holdout-brief.html" },
-          { key: "breach",    name: "Sector Breach",         calcMode: "breach",     briefUrl: "./2026-nov-sector-breach-brief.html" },
+          { key: "breach",    name: "Sector Breach",         calcMode: "breach",     briefUrl: "./2026-dec-sector-breach-brief.html" },
           { key: "skirmish",  name: "Skirmish",              calcMode: "skirmish",   briefUrl: "./2026-nov-skirmish-brief.html" },
           { key: "nightmare", name: "Operation: Cold Front", calcMode: "operations", briefUrl: "./2026-dec-operation-brief.html" },
           { key: "warpath",   name: "Warpath",               calcMode: "",           briefUrl: "./vault/2026-oct-warpath.html" }
