@@ -9,6 +9,7 @@ window.WTR_DIRECTORY_MANIFEST = {
                         "2026-dec-operation-brief.html",
                         "2026-dec-sector-breach-brief.html",
                         "2026-dec-shadow-ops-brief.html",
+                        "2026-dec-warpath-brief.html",
                         "2026-nov-holdout-brief.html",
                         "2026-nov-sector-breach-brief.html",
                         "2026-nov-shadow-ops-brief.html",

@@ -1,26 +1,42 @@
 /* ============================================================================
    [-WTR-] WATCHTOWER MULTI-PLATFORM SHARE ENGINE (DISCORD • FACEBOOK • STEAM)
-   Renders WTR Logo scaled to exact 3 line heights (4.05em) + 1-Click Copy Text,
-   Copy Share Card PNG, and Copy 3-Line-Height Logo PNG
+   Renders compact quarter-sized HA Logo (44px) + 1-Click Copy Text,
+   Copy Share Card PNG, and Copy Quarter HA Logo PNG
    ============================================================================ */
 (function initWtrSocialShare() {
-  const WTR_LOGO_REMOTE = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png";
-  const WTR_BADGE_REMOTE = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo-badge.png";
-  const WTR_BADGE_LOCAL = "./assets/images/wtr-logo-badge.png";
+  const WTR_LOGO_REMOTE = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png";
+  const WTR_BADGE_REMOTE = "https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-logo-badge.png";
+  const WTR_BADGE_LOCAL = "./assets/images/ha-logo-badge.png";
+
+  function ensureMetaProperty(head, prop, content) {
+    let el = head.querySelector(`meta[property="${prop}"]`);
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute("property", prop);
+      head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
 
   function ensureOgImageFallback() {
     const head = document.head || document.getElementsByTagName("head")[0];
     if (!head) return;
     let ogImg = head.querySelector('meta[property="og:image"]');
     const currentOg = ogImg ? String(ogImg.getAttribute("content") || "").trim() : "";
-    const resolvedImg = (currentOg && !/^data:/i.test(currentOg)) ? currentOg : WTR_LOGO_REMOTE;
+    const isLegacySquare = /\/wtr-logo\.png(\?|$)/i.test(currentOg) || /\/ha-logo\.webp(\?|$)/i.test(currentOg);
+    const resolvedImg = (currentOg && !/^data:/i.test(currentOg) && !isLegacySquare) ? currentOg : WTR_LOGO_REMOTE;
     if (!ogImg) {
       ogImg = document.createElement("meta");
       ogImg.setAttribute("property", "og:image");
       head.appendChild(ogImg);
     }
-    if (!currentOg || /^data:/i.test(currentOg)) {
+    if (!currentOg || /^data:/i.test(currentOg) || isLegacySquare) {
       ogImg.setAttribute("content", resolvedImg);
+    }
+    if (resolvedImg === WTR_LOGO_REMOTE) {
+      ensureMetaProperty(head, "og:image:width", "1200");
+      ensureMetaProperty(head, "og:image:height", "630");
+      ensureMetaProperty(head, "og:image:type", "image/png");
     }
     let twCard = head.querySelector('meta[name="twitter:card"]');
     if (!twCard) {
@@ -31,12 +47,13 @@
     }
     let twImg = head.querySelector('meta[name="twitter:image"]');
     const currentTw = twImg ? String(twImg.getAttribute("content") || "").trim() : "";
+    const isLegacyTw = /\/wtr-logo\.png(\?|$)/i.test(currentTw) || /\/ha-logo\.webp(\?|$)/i.test(currentTw);
     if (!twImg) {
       twImg = document.createElement("meta");
       twImg.setAttribute("name", "twitter:image");
       head.appendChild(twImg);
     }
-    if (!currentTw || /^data:/i.test(currentTw)) {
+    if (!currentTw || /^data:/i.test(currentTw) || isLegacyTw) {
       twImg.setAttribute("content", resolvedImg);
     }
   }
@@ -142,15 +159,15 @@
         border-bottom: 1px solid #1f3b2b;
       }
       .wtr-share-brand {
-        display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;
+        display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1;
         font-size: 13px; line-height: 1.35;
       }
       .wtr-share-logo-3line {
-        height: 4.05em; width: 4.05em; min-width: 4.05em;
+        height: 46px; width: 46px; min-width: 46px;
         border-radius: 50%; object-fit: cover; display: block;
-        border: 2px solid #ffd700;
-        box-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
-        background: #05080c; flex-shrink: 0;
+        border: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        background: transparent; flex-shrink: 0;
       }
       .wtr-share-brand-lines { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .wtr-share-kicker {
@@ -190,13 +207,41 @@
         border-left: 3px solid #ffd700; padding: 7px 10px; border-radius: 4px; line-height: 1.45;
       }
       .wtr-share-textarea {
-        width: 100%; min-height: 185px; max-height: 300px; resize: vertical;
+        width: 100%; min-height: 130px; max-height: 220px; resize: vertical;
         background: #05080c; border: 1px solid #243b4f; border-radius: 5px;
         color: #e2e8f0; font-family: 'JetBrains Mono', Consolas, monospace;
         font-size: 12px; line-height: 1.48; padding: 10px 12px; outline: none;
         box-sizing: border-box;
       }
       .wtr-share-textarea:focus { border-color: #00e676; }
+      .wtr-share-preview-box {
+        background: #0d131b; border: 1px solid #1f3347; border-radius: 6px;
+        padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .wtr-share-preview-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-family: monospace; font-size: 10px; font-weight: 900;
+        letter-spacing: 0.7px; text-transform: uppercase; color: #7dd3fc;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 5px;
+      }
+      .wtr-share-preview-card {
+        display: flex; align-items: flex-start; gap: 10px;
+        font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12.5px;
+        line-height: 1.42; color: #e2e8f0;
+      }
+      .wtr-share-preview-logo {
+        width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+        flex-shrink: 0; display: block; border: none;
+      }
+      .wtr-share-preview-text {
+        flex: 1; min-width: 0; word-break: break-word;
+      }
+      .wtr-share-preview-text a { color: #38bdf8; text-decoration: underline; }
+      .wtr-share-preview-text .pv-h { font-weight: 900; color: #ffffff; font-size: 13.5px; margin-bottom: 2px; }
+      .wtr-share-preview-text .pv-quote { border-left: 3px solid #38bdf8; padding-left: 8px; color: #cbd5e1; margin: 3px 0; }
+      .wtr-share-preview-text .pv-tag { color: #60a5fa; font-size: 11.5px; margin-top: 4px; }
+      .wtr-share-preview-text ul { margin: 4px 0 0 16px; padding: 0; }
+      .wtr-share-preview-text li { margin-bottom: 2px; }
       .wtr-share-foot {
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
         padding: 10px 16px; background: #070c11; border-top: 1px solid #1a2d3d;
@@ -262,13 +307,20 @@
         </div>
         <div class="wtr-share-body">
           <div class="wtr-share-hint" id="wtrSharePlatformHint"></div>
+          <div class="wtr-share-preview-box" id="wtrSharePreviewBox">
+            <div class="wtr-share-preview-bar">
+              <span id="wtrSharePreviewLabel">LIVE OUTPUT SAMPLE</span>
+              <span style="color:#94a3b8;">HA LOGO • TEXT-HEIGHT MATCHED</span>
+            </div>
+            <div class="wtr-share-preview-card" id="wtrSharePreviewContent"></div>
+          </div>
           <textarea id="wtrShareOutputArea" class="wtr-share-textarea" aria-label="Formatted share text" spellcheck="false"></textarea>
         </div>
         <div class="wtr-share-foot">
           <span id="wtrShareCharStat" style="font-family:monospace; font-size:11px; color:#94a3b8;">0 chars</span>
           <div class="wtr-share-actions">
-            <button type="button" class="wtr-share-img-btn" id="wtrShareLogoBtn" title="Copy or download the 64x64 (3-line-height) WTR Logo PNG to paste into your post">🛡️ 3-LINE LOGO PNG</button>
-            <button type="button" class="wtr-share-img-btn" id="wtrShareCardBtn" title="Render this brief + 3-line-height WTR Logo as a graphic PNG card (Ctrl+V into Discord/Facebook)">🖼️ COPY CARD PNG</button>
+            <button type="button" class="wtr-share-img-btn" id="wtrShareLogoBtn" title="Copy or download the quarter-sized 44x44 HA Logo PNG to paste alongside your post">🛡️ QUARTER HA LOGO PNG</button>
+            <button type="button" class="wtr-share-img-btn" id="wtrShareCardBtn" title="Render this brief + compact quarter-sized HA Logo as a graphic PNG card (Ctrl+V into Discord/Facebook)">🖼️ COPY CARD PNG</button>
             <button type="button" class="wtr-share-copy-btn" id="wtrShareCopyBtn">📋 COPY FOR DISCORD</button>
           </div>
         </div>
@@ -286,10 +338,94 @@
     el.querySelector("#wtrShareCopyBtn").addEventListener("click", copyActiveText);
     el.querySelector("#wtrShareCardBtn").addEventListener("click", copyOrDownloadCardPng);
     el.querySelector("#wtrShareLogoBtn").addEventListener("click", copyOrDownloadBadgePng);
+    el.querySelector("#wtrShareOutputArea").addEventListener("input", () => renderLivePreview(currentFormat));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && el.classList.contains("open")) closeShareModal();
     });
     return el;
+  }
+
+  function escPreviewHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function syncShareLogoToTextHeight() {
+    const el = document.getElementById("wtrSocialShareBackdrop");
+    if (!el) return;
+    const logo = el.querySelector("#wtrShareLogoImg");
+    const lines = el.querySelector(".wtr-share-brand-lines");
+    if (logo && lines) {
+      const h = Math.round(lines.getBoundingClientRect().height);
+      if (h >= 24 && h <= 80) {
+        logo.style.height = h + "px";
+        logo.style.width = h + "px";
+        logo.style.minWidth = h + "px";
+      }
+    }
+  }
+
+  function renderLivePreview(fmt) {
+    const el = document.getElementById("wtrSocialShareBackdrop");
+    if (!el) return;
+    const box = el.querySelector("#wtrSharePreviewContent");
+    const lbl = el.querySelector("#wtrSharePreviewLabel");
+    const ta = el.querySelector("#wtrShareOutputArea");
+    if (!box) return;
+    const raw = (ta ? ta.value : "") || "";
+    const logoSrc = window.location.protocol === "file:" ? WTR_BADGE_LOCAL : WTR_BADGE_REMOTE;
+    const logoFallback = WTR_BADGE_LOCAL;
+    const names = { discord: "DISCORD SAMPLE", facebook: "FACEBOOK SAMPLE", steam: "STEAM BBCODE SAMPLE", link: "PAGE LINK SAMPLE" };
+    if (lbl) lbl.textContent = "LIVE PREVIEW — " + (names[fmt] || "OUTPUT");
+
+    if (fmt === "link") {
+      const url = raw.trim();
+      box.innerHTML = `
+        <img class="wtr-share-preview-logo" src="${logoSrc}" onerror="this.onerror=null;this.src='${logoFallback}';" alt="HA Logo">
+        <div class="wtr-share-preview-text">
+          <div class="pv-h">${escPreviewHtml(currentMeta.title || "WatchToweR Data Hub")}</div>
+          <div style="font-size:11.5px; color:#94a3b8; margin-bottom:2px;">Direct shareable URL (clean, zero clutter)</div>
+          <a href="${escPreviewHtml(url)}" target="_blank" rel="noopener">${escPreviewHtml(url)}</a>
+        </div>
+      `;
+      return;
+    }
+
+    const lines = raw.split(/\r?\n/);
+    let bodyHtml = "";
+    let inList = false;
+    lines.forEach((line) => {
+      const t = line.trim();
+      if (!t) return;
+      if (/^\[img\][^\[]+\[\/img\]$/i.test(t)) return;
+      if (/^\[list\]$/i.test(t)) { inList = true; bodyHtml += "<ul>"; return; }
+      if (/^\[\/list\]$/i.test(t)) { if (inList) { bodyHtml += "</ul>"; inList = false; } return; }
+      let htmlLine = escPreviewHtml(t)
+        .replace(/\[img\][^\[]+\[\/img\]\s*/gi, "")
+        .replace(/\[h3\](.*?)\[\/h3\]/gi, '<div class="pv-h">$1</div>')
+        .replace(/\[b\](.*?)\[\/b\]/gi, "<strong>$1</strong>")
+        .replace(/\[i\](.*?)\[\/i\]/gi, "<em>$1</em>")
+        .replace(/\[url=([^\]]+)\](.*?)\[\/url\]/gi, '<a href="$1" target="_blank" rel="noopener">$2</a>')
+        .replace(/^###\s+(.+)$/, '<div class="pv-h">$1</div>')
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/&lt;(https?:\/\/[^&]+)&gt;/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+        .replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+      if (/^\[\*\]\s*/.test(t)) {
+        htmlLine = htmlLine.replace(/^\[\*\]\s*/, "");
+        bodyHtml += `<li>${htmlLine}</li>`;
+      } else if (/^&gt;\s+/.test(htmlLine)) {
+        bodyHtml += `<div class="pv-quote">${htmlLine.replace(/^&gt;\s+/, "")}</div>`;
+      } else if (/^#/.test(t)) {
+        bodyHtml += `<div class="pv-tag">${htmlLine}</div>`;
+      } else {
+        bodyHtml += `<div>${htmlLine}</div>`;
+      }
+    });
+    if (inList) bodyHtml += "</ul>";
+
+    box.innerHTML = `
+      <img class="wtr-share-preview-logo" src="${logoSrc}" onerror="this.onerror=null;this.src='${logoFallback}';" alt="HA Logo">
+      <div class="wtr-share-preview-text">${bodyHtml}</div>
+    `;
   }
 
   function closeShareModal() {
@@ -308,7 +444,9 @@
     const ta = el.querySelector("#wtrShareOutputArea");
     if (ta) ta.value = txt;
     const stat = el.querySelector("#wtrShareCharStat");
-    if (stat) stat.textContent = `${txt.length} chars • 3-Line Logo Ready`;
+    if (stat) stat.textContent = `${txt.length} chars • Quarter HA Logo (44px) Ready`;
+    renderLivePreview(fmt);
+    requestAnimationFrame(syncShareLogoToTextHeight);
     const copyBtn = el.querySelector("#wtrShareCopyBtn");
     if (copyBtn) {
       copyBtn.textContent = fmt === "discord" ? "📋 COPY FOR DISCORD" : (fmt === "facebook" ? "📋 COPY FOR FACEBOOK" : (fmt === "steam" ? "📋 COPY FOR STEAM" : "🔗 COPY PAGE LINK"));
@@ -316,11 +454,11 @@
     const hint = el.querySelector("#wtrSharePlatformHint");
     if (hint) {
       if (fmt === "discord") {
-        hint.innerHTML = "💬 <strong>Discord Tip:</strong> Plain text cannot embed inline images. Click <strong>🖼️ COPY CARD PNG</strong> to paste a graphic card with the 3-line WTR Logo via <code>Ctrl+V</code>, or paste the Markdown text below.";
+        hint.innerHTML = "💬 <strong>Discord Tip:</strong> Plain text cannot embed inline images. Click <strong>🖼️ COPY CARD PNG</strong> to paste a clean card with the quarter-sized HA Logo via <code>Ctrl+V</code>, or paste the Markdown text below.";
       } else if (fmt === "facebook") {
-        hint.innerHTML = "📘 <strong>Facebook Tip:</strong> Facebook strips inline image tags from text. Use <strong>🖼️ COPY CARD PNG</strong> (or <strong>🛡️ 3-LINE LOGO PNG</strong>) to attach the branded graphic, then paste the text below.";
+        hint.innerHTML = "📘 <strong>Facebook Tip:</strong> Facebook strips inline image tags from text. Use <strong>🖼️ COPY CARD PNG</strong> (or <strong>🛡️ QUARTER HA LOGO PNG</strong>) to attach the compact badge, then paste the text below.";
       } else if (fmt === "steam") {
-        hint.innerHTML = "🎮 <strong>Steam Tip:</strong> Uses compact 64×64 <code>[img]wtr-logo-badge.png[/img]</code> (3-line height) for Steam Guides &amp; Announcements.";
+        hint.innerHTML = "🎮 <strong>Steam Tip:</strong> Uses compact quarter-sized 44×44 <code>[img]ha-logo-badge.png[/img]</code> so it never overpowers your post text.";
       } else {
         hint.innerHTML = "🔗 <strong>Direct Page Link:</strong> Clean URL only — paste anywhere (chat, SMS, email, or social) for a quick direct link.";
       }
@@ -394,23 +532,18 @@
     const btn = document.getElementById("wtrShareLogoBtn");
     const img = await loadLogoImage();
     const canvas = document.createElement("canvas");
-    canvas.width = 64; canvas.height = 64;
+    canvas.width = 44; canvas.height = 44;
     const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, 64, 64);
+    ctx.clearRect(0, 0, 44, 44);
     ctx.save();
     ctx.beginPath();
-    ctx.arc(32, 32, 30, 0, Math.PI * 2);
+    ctx.arc(22, 22, 22, 0, Math.PI * 2);
     ctx.closePath();
     ctx.clip();
-    if (img) ctx.drawImage(img, 2, 2, 60, 60);
+    if (img) ctx.drawImage(img, 0, 0, 44, 44);
     ctx.restore();
-    ctx.strokeStyle = "#ffd700";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(32, 32, 30, 0, Math.PI * 2);
-    ctx.stroke();
     canvas.toBlob((blob) => {
-      if (blob) writePngBlobOrDownload(blob, "wtr-logo-badge-64px.png", btn, "✅ LOGO COPIED (CTRL+V)!", "⬇️ LOGO PNG SAVED!");
+      if (blob) writePngBlobOrDownload(blob, "ha-logo-badge-44px.png", btn, "✅ HA LOGO COPIED (CTRL+V)!", "⬇️ HA LOGO PNG SAVED!");
     }, "image/png");
   }
 
@@ -431,7 +564,7 @@
     const width = 760;
     const padX = 24;
     const lineH = 22;
-    const headerH = 88; // exact 3-line-height logo header
+    const headerH = 62; // compact quarter-sized HA logo header
     const maxW = width - padX * 2;
 
     const canvas = document.createElement("canvas");
@@ -475,9 +608,9 @@
     ctx.fillStyle = "#1f3b2b";
     ctx.fillRect(3, headerH + 2, width - 6, 1.5);
 
-    // 3-line-height WTR Logo (62x62)
+    // Borderless HA Logo matched to exact combined height of the 3 header text lines (44x44)
     const img = await loadLogoImage();
-    const lx = 22, ly = 14, ls = 62;
+    const lx = 18, ly = 11, ls = 44;
     ctx.save();
     ctx.beginPath();
     ctx.arc(lx + ls / 2, ly + ls / 2, ls / 2, 0, Math.PI * 2);
@@ -485,24 +618,19 @@
     ctx.clip();
     if (img) ctx.drawImage(img, lx, ly, ls, ls);
     ctx.restore();
-    ctx.strokeStyle = "#ffd700";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(lx + ls / 2, ly + ls / 2, ls / 2, 0, Math.PI * 2);
-    ctx.stroke();
 
-    // Header 3 lines next to logo
+    // Header 3 lines next to logo (vertical span: 11px -> 55px = exact 44px match)
     ctx.fillStyle = "#00e676";
-    ctx.font = "bold 12px Consolas, monospace";
-    ctx.fillText("[-WTR-] WATCHTOWER TACTICAL DATA HUB", 98, 30);
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("[-WTR-] WATCHTOWER TACTICAL DATA HUB", 74, 21);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 18px 'Arial Black', Arial, sans-serif";
-    ctx.fillText(String(currentMeta.title || "WATCHTOWER BRIEF").toUpperCase().slice(0, 48), 98, 53);
+    ctx.font = "900 16px 'Arial Black', Arial, sans-serif";
+    ctx.fillText(String(currentMeta.title || "WATCHTOWER BRIEF").toUpperCase().slice(0, 52), 74, 39);
 
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "12px Consolas, monospace";
-    ctx.fillText(String(currentMeta.subtitle || "highanxiety-labs.github.io/watchtower-data-hub").slice(0, 74), 98, 72);
+    ctx.font = "11px Consolas, monospace";
+    ctx.fillText(String(currentMeta.subtitle || "highanxiety-labs.github.io/watchtower-data-hub").slice(0, 78), 74, 54);
 
     // Body lines
     let y = headerH + 28;
@@ -682,8 +810,8 @@
     const extras = Array.isArray(cfg.extraLinks) ? cfg.extraLinks : [];
 
     const discord = [
-      `${icon} **[-WTR-] ${title}**`,
-      ...(detail ? [`• ${detail}`] : []),
+      `### ${icon} [-WTR-] ${title}`,
+      ...(detail ? [`> ${detail}`] : []),
       `🔗 **Open Page:** ${pageUrl}`,
       ...extras.map(ex => `${ex.icon || "🔗"} **${ex.label}:** <${ex.url}>`)
     ].join("\n");
@@ -691,14 +819,15 @@
     const facebook = [
       `${icon} [-WTR-] ${title}`,
       ...(detail ? [`📌 ${detail.replace(/\*\*/g, "")}`] : []),
-      `🔗 Open Page: ${pageUrl}`,
+      `🔗 Direct Link: ${pageUrl}`,
       ...extras.map(ex => `${ex.icon || "🔗"} ${ex.label}: ${ex.url}`),
-      "#WarCommander #WatchToweR"
+      "",
+      "#WarCommander #WatchToweR #HighAnxietyLabs"
     ].join("\n");
 
     const steam = [
       `[img]${WTR_BADGE_REMOTE}[/img]`,
-      `[b]${icon} [-WTR-] ${title}[/b]`,
+      `[h3]${icon} [-WTR-] ${title}[/h3]`,
       "[list]",
       ...(detail ? [`  [*] ${detail.replace(/\*\*([^*]+)\*\*/g, "[b]$1[/b]")}`] : []),
       `  [*] 🔗 [url=${pageUrl}]Open ${title}[/url]`,
@@ -750,7 +879,7 @@
     },
     open: function(opts) {
       const el = ensureModal();
-      const steamFixed = String(opts.steam || "").replace(/wtr-logo\.png/gi, "wtr-logo-badge.png");
+      const steamFixed = String(opts.steam || "").replace(/wtr-logo(?:-badge)?\.png/gi, "ha-logo-badge.png");
       currentPayloads = {
         discord: opts.discord || "",
         facebook: opts.facebook || "",
@@ -767,6 +896,7 @@
       if (subEl) subEl.textContent = currentMeta.subtitle;
       switchFormat(opts.initialFormat || opts.defaultFormat || "discord");
       el.classList.add("open");
+      requestAnimationFrame(syncShareLogoToTextHeight);
     }
   };
 

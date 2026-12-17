@@ -32,9 +32,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" id="metaOgTitle" content="WatchToweR Hub — Asset Briefs | Gallery">
   <meta property="og:description" id="metaOgDesc" content="[-WTR-] WatchToweR Data Hub — Tactical Briefs, Visual Asset Gallery, Event Calculators & Intelligence.">
-  <meta property="og:image" id="metaOgImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <meta property="og:image" id="metaOgImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" id="metaTwitterImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <meta name="twitter:image" id="metaTwitterImage" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png">
   <script src="./wtr-view-mode.js?v=2.4"></script>
   <script src="./wtr-social-share.js?v=1.0"></script>
   <style>
@@ -1753,6 +1756,23 @@
             WORKSHOP_3_TAG: "LOW FLIGHT SYSTEM",
             WORKSHOP_3_DESC: "Effect: Warlord Rockslide and Legendary Escort take -30% less damage from ground units.\n(Defense Function • Lvl 1 • Weight 500)",
             UPGRADE_LVL_START: "1"
+          },
+          {
+            UNIT_NAME: "FROSTY TALVI",
+            CLASSIFICATION: "CONTRACTOR",
+            UNIT_DIVISION: "AGENCY",
+            RELEASE_DATE: "DEC 2026",
+            UNIT_IMAGE_URL: "./assets/images/AGENTS/FROSTY TALVI.png",
+            WTR_BRIEF_URL: "./asset-briefs.html?unit=FROSTY%20TALVI",
+            UNIT_QUOTE: "Guerilla Tactician — Debuted in December 2026 Warpath (Frost Thorium Store • 3 Frost Thorium).",
+            WC_EVENT_NAME: "DEC 2026 WARPATH",
+            WC_EVENT_URL: "https://kixeyesupport.helpshift.com/hc/en/6-war-commander/faq/1097-warpath-december-2026/",
+            STAT_GENERATION: "Contractor",
+            STAT_FACTION: "Requisitions",
+            STAT_TYPE: "Guerilla",
+            STAT_BUILDING: "Agency",
+            UPGRADE_LVL_TOTAL: "10",
+            TALENT: "Creates an Ice storm on defense, shards of ice will randomly fall from the sky, damaging attackers and leaving cryo aoes."
           }
         ];
         STAGED_LIVE_UNITS.forEach(staged => {
@@ -4453,7 +4473,7 @@
       const shortTalent = t1.length > 220 ? (t1.slice(0, 217) + '...') : t1;
       const shareUrl = `https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html?unit=${encodeURIComponent(uName)}`;
 
-      const logoUrl = 'https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png';
+      const logoUrl = 'https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png';
       const metaLine = [gen, cls, fac].filter(Boolean).join(' • ');
 
       const discord = [
@@ -4515,7 +4535,7 @@
       const spdA = cleanVal(recA.STAT_SPEED) || '—';
       const spdB = cleanVal(recB.STAT_SPEED) || '—';
       const hubUrl = 'https://highanxiety-labs.github.io/watchtower-data-hub/asset-briefs.html';
-      const logoUrl = 'https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png';
+      const logoUrl = 'https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png';
 
       const discord = [
         `⚖️ **[-WTR-] ASSET HEAD-TO-HEAD (${lvlTxt}) — ${recA.UNIT_NAME} vs ${recB.UNIT_NAME}**`,

@@ -17,9 +17,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="[-WTR-] Data Hub — Agency Contractors & Base Loadout Planner">
   <meta property="og:description" content="Browse all War Commander Agency Contractors by Faction with AI Tactical Rankings, Hover Overlays, Full Report Popouts, 2-per-Faction Base Planning Worksheet, and 1-Click A-Size Screen Capture.">
-  <meta property="og:image" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <meta property="og:image" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/wtr-logo.png">
+  <meta name="twitter:image" content="https://highanxiety-labs.github.io/watchtower-data-hub/assets/images/ha-og-preview-1200x630.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -1970,7 +1973,7 @@
       label: 'Requisitions',
       color: '#f59e0b',
       maxSlots: 2,
-      subtitle: '90% Resource Building Armor & Continuous Armory Decoy Swarms — Select 2'
+      subtitle: '90% Resource Building Armor, Armory Decoy Swarms & Ice Storm Cryo AoEs — Select 2'
     },
     {
       key: 'OPERATIONS',
@@ -2000,7 +2003,8 @@
     'IGNACIO DIAZ': './assets/images/AGENTS/IGNACIO DIAZ.png',
     'SLY HIGGINS': './assets/images/AGENTS/SLY HIGGINS.png',
     'DAWN SLATER': './assets/images/AGENTS/ScreenCapture Dawn Slater.png',
-    'FERNANDO TORRES': './assets/images/AGENTS/FERNANDO TORRES.png'
+    'FERNANDO TORRES': './assets/images/AGENTS/FERNANDO TORRES.png',
+    'FROSTY TALVI': './assets/images/AGENTS/FROSTY TALVI.png'
   };
 
   /* [-WTR-] Curated AI Tactical Rankings & Synergy Profiles */
@@ -2099,7 +2103,13 @@
       tier: 'A', score: 91, subTag: 'Armory Decoy Stream',
       impact: 91, counter: 92, uptime: 90,
       bestFor: 'Continuous Armory Decoy Soldiers that pull enemy targeting, waste burst cooldowns, and stall advances.',
-      synergy: 'Pairs with Ignacio Diaz in Requisitions + Johnny Bones zombie spawns for relentless decoy clutter.'
+      synergy: 'Pairs with Ignacio Diaz or Frosty Talvi in Requisitions + Johnny Bones zombie spawns for relentless decoy clutter.'
+    },
+    'FROSTY TALVI': {
+      tier: 'S', score: 93, subTag: 'Ice Storm Cryo AoE',
+      impact: 94, counter: 93, uptime: 92,
+      bestFor: 'Base-wide defensive pressure — raining ice shards damage attackers and blanket kill zones in Cryo AoEs.',
+      synergy: 'Pair with Ignacio Diaz (90% Storage DR wall) or Sly Higgins (Armory Decoys) in Requisitions to trap attackers inside Cryo AoEs.'
     },
     'DAWN SLATER': {
       tier: 'S', score: 93, subTag: 'Power Aura 20% Slow',
@@ -2133,6 +2143,7 @@
     { UNIT_NAME: 'Solomon Hamad', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: '45536', STAT_GENERATION: 'Contractor', STAT_FACTION: 'R & D', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', TALENT: 'Adds 40% Damage Resistance to all Power Plant types.' },
     { UNIT_NAME: 'Ignacio Diaz', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: '46023', STAT_GENERATION: 'Contractor', STAT_FACTION: 'Requisitions', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', TALENT: 'Resource Storage and Resource Production Buildings take 90% less damage and have 100 flat damage reduction.' },
     { UNIT_NAME: 'Sly Higgins', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: '46113', STAT_GENERATION: 'Contractor', STAT_FACTION: 'Requisitions', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', TALENT: 'The Armory spawns Decoy Soldiers continuously. Decoy Soldiers rush towards the enemy.' },
+    { UNIT_NAME: 'Frosty Talvi', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: 'DEC 2026', STAT_GENERATION: 'Contractor', STAT_FACTION: 'Requisitions', STAT_TYPE: 'Guerilla', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', UNIT_QUOTE: 'Guerilla Tactician — Debuted in December 2026 Warpath (Frost Thorium Store).', TALENT: 'Creates an Ice storm on defense, shards of ice will randomly fall from the sky, damaging attackers and leaving cryo aoes.' },
     { UNIT_NAME: 'Dawn Slater', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: 'Unknown', STAT_GENERATION: 'Contractor', STAT_FACTION: 'Operations', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', TALENT: 'Enemy units within 300 range of power plants are slowed by 20%.' },
     { UNIT_NAME: 'Fernando Torres', CLASSIFICATION: 'CONTRACTOR', RELEASE_DATE: '46023', STAT_GENERATION: 'Contractor', STAT_FACTION: 'Operations', STAT_BUILDING: 'Agency', UPGRADE_LVL_TOTAL: '10', TALENT: 'Mercenary Camp spawns random Arc 1 units when destroyed.' }
   ];
@@ -3192,6 +3203,14 @@
       }
     }
     if (liveContractors.length >= 4) {
+      const seenNames = new Set(liveContractors.map(c => cleanVal(c.UNIT_NAME).toUpperCase()));
+      FALLBACK_CONTRACTORS.forEach(fb => {
+        const k = cleanVal(fb.UNIT_NAME).toUpperCase();
+        if (k && !seenNames.has(k)) {
+          liveContractors.push(enrichContractor(fb));
+          seenNames.add(k);
+        }
+      });
       allContractors = liveContractors;
       document.getElementById('dbSyncStatus').textContent = `✅ MASTER_DB Live (${allContractors.length} Contractors)`;
       refreshAllViews();
